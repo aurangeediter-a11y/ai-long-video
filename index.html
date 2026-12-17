@@ -72,7 +72,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <body>
 <header>
 <h1>AI <b>Long Video</b> Generator</h1>
-<p style="font-size:13px;color:var(--sup)">Version 6 · never gets stuck · Gemini support</p>
+<p style="font-size:13px;color:var(--sup)">Version 7 · new Google key (AQ.) support</p>
 <button class="btn sup" id="installBtn">⬇ Install app</button>
 <p>Topic → Script → Consistent characters → Images → Voice → Full video. 100% free, on your phone.</p>
 </header>
@@ -238,6 +238,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <p class="note">Free: open <a href="https://aistudio.google.com/apikey" style="color:var(--sup)">aistudio.google.com/apikey</a> → sign in with Google → <b>Create API key</b> → copy it here. Writes scripts, characters and prompts in Urdu, Pashto &amp; English. Stored only on your phone.</p>
 <label for="apiKey">Pollinations API key (optional)</label>
 <input id="apiKey" class="ltr" placeholder="Leave empty to use the free limit">
+<p class="note warn" id="keyWarn" hidden>This is a Google key, not a Pollinations key. It is ignored here. Leave this box empty.</p>
 <p class="note">Everything works without a key. With a key from enter.pollinations.ai, images generate much faster. The key is stored only on your phone.</p>
 <label for="delay">Wait between images (seconds)</label>
 <input id="delay" type="number" min="1" value="46">
@@ -298,16 +299,19 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
 
 /* ---------- AI text ---------- */
-function headers(){const h={'Content-Type':'application/json'};const k=$('apiKey').value.trim();if(k)h.Authorization='Bearer '+k;return h}
+const polKey=()=>{const k=$('apiKey').value.trim();return /^(AIza|AQ\.)/.test(k)?'':k};
+function headers(){const h={'Content-Type':'application/json'};const k=polKey();if(k)h.Authorization='Bearer '+k;return h}
 const tfetch=(u,o={},ms=60000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 const say=(log,t)=>{log&&log(t);if(typeof autoRun!=='undefined'&&autoRun)$('autoMsg').textContent=($('autoMsg').dataset.base||'')+' · '+t};
 let aiDead=0;
+const kw=()=>{$('keyWarn').hidden=!/^(AIza|AQ\.)/.test($('apiKey').value.trim())};$('apiKey').addEventListener('input',kw);setTimeout(kw,500);
 async function ai(prompt,system,log){
   system=system||'You are a skilled writer.';
-  const gk=$('gemKey').value.trim(),pk=$('apiKey').value.trim();
+  const gk=$('gemKey').value.trim(),pk=polKey();
   const tries=[];
-  if(gk)for(const m of ['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'])tries.push(['Gemini',async()=>{
-    const r=await tfetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}]})},90000);
+  const gemUrls=m=>{const k=encodeURIComponent(gk),a=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${k}`,b=`https://aiplatform.googleapis.com/v1/publishers/google/models/${m}:generateContent?key=${k}`;return gk.startsWith('AQ.')?[b,a]:[a]};
+  if(gk)for(const m of ['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'])for(const gu of gemUrls(m))tries.push(['Gemini',async()=>{
+    const r=await tfetch(gu,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}]})},90000);
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
     return (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').trim()}]);
   const oa=(url,key)=>async()=>{const h={'Content-Type':'application/json'};if(key)h.Authorization='Bearer '+key;
@@ -469,7 +473,7 @@ function fullPrompt(i){
   return p.slice(0,1400);
 }
 async function makeImage(i,status){
-  const [w,h]=dims();const k=$('apiKey').value.trim();
+  const [w,h]=dims();const k=polKey();
   const url=IMG+encodeURIComponent(fullPrompt(i))+`?width=${w}&height=${h}&seed=${+$('seed').value||42}&nologo=true&model=flux`;
   const gurl=`https://gen.pollinations.ai/image/${encodeURIComponent(fullPrompt(i))}?width=${w}&height=${h}&seed=${+$('seed').value||42}&nologo=true&model=flux`;
   for(let a=0;a<6;a++){
@@ -514,7 +518,7 @@ let voRun=false;const vlog=t=>{const l=$('voLog');l.textContent=t+'\n'+l.textCon
 $('aiVoStart').onclick=async()=>{
   if(!P.scenes.length){vlog('Create scenes first.');return}
   voRun=true;$('aiVoStart').disabled=true;$('aiVoStop').disabled=false;keepAwake(true);
-  const k=$('apiKey').value.trim();let fails=0;
+  const k=polKey();let fails=0;
   for(let i=0;i<P.scenes.length&&voRun;i++){
     if(P.scenes[i].voice)continue;vlog(`Voice for scene ${i+1}…`);
     let ok=false;
