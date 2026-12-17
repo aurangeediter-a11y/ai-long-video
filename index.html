@@ -69,6 +69,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <body>
 <header>
 <h1>AI <b>Long Video</b> Generator</h1>
+<p style="font-size:13px;color:var(--sup)">Version 3 · with 🎬 Generate Video button</p>
 <button class="btn sup" id="installBtn">⬇ Install app</button>
 <p>Topic → Script → Consistent characters → Images → Voice → Full video. 100% free, on your phone.</p>
 </header>
@@ -609,7 +610,7 @@ $('resetBtn').onclick=async()=>{const b=$('resetBtn');if(!b.dataset.ok){b.datase
   if(P.musicName)$('musicInfo').textContent='✓ Music: '+P.musicName;
   voiceUI();drawChars();scriptStat();
 })();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&!rendering&&!imgRun&&!autoRun){rl=true;location.reload()}})}
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone())$('installBtn').hidden=true;
