@@ -72,7 +72,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <body>
 <header>
 <h1>AI <b>Long Video</b> Generator</h1>
-<p style="font-size:13px;color:var(--sup)">Version 7 · new Google key (AQ.) support</p>
+<p style="font-size:13px;color:var(--sup)">Version 8 · 🎨 Animation + 🎥 Real video clips</p>
 <button class="btn sup" id="installBtn">⬇ Install app</button>
 <p>Topic → Script → Consistent characters → Images → Voice → Full video. 100% free, on your phone.</p>
 </header>
@@ -90,6 +90,9 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <section id="story" class="on">
 <div class="card">
 <h2>Story / Script</h2>
+<label for="vis" style="margin-top:0">Video type</label>
+<select id="vis"><option value="anim">🎨 Animation – cartoon characters, no API needed</option><option value="clips">🎥 Real video clips – Pexels (free key)</option><option value="images">🖼 AI images</option></select>
+<p class="note" id="visNote"></p>
 <label class="auto"><input type="checkbox" id="autoSet" checked> 🤖 Auto settings from script (language, type, style, number of images)</label>
 <div id="autoInfo" class="stat"></div>
 <label for="topic">Video topic</label>
@@ -100,7 +103,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <div><label for="minutes">Length (minutes)</label>
 <input id="minutes" type="number" min="1" max="120" value="10"></div>
 <div><label for="genre">Genre</label>
-<select id="genre"><option value="documentary">Documentary</option><option value="emotional moral story">Moral story</option><option value="historical documentary">History documentary</option><option value="kids story">Kids story</option><option value="horror story">Horror story</option><option value="motivational story">Motivational</option><option value="islamic history story">Islamic history</option><option value="facts explainer">Facts / explainer</option></select></div>
+<select id="genre"><option value="comedy">Comedy</option><option value="documentary">Documentary</option><option value="emotional moral story">Moral story</option><option value="historical documentary">History documentary</option><option value="kids story">Kids story</option><option value="horror story">Horror story</option><option value="motivational story">Motivational</option><option value="islamic history story">Islamic history</option><option value="facts explainer">Facts / explainer</option></select></div>
 <div><label for="speed">Speed</label>
 <select id="speed"><option value="30">⚡ Fast (fewer images)</option><option value="15" selected>Balanced</option><option value="10">Detailed (more images)</option></select></div>
 </div>
@@ -233,6 +236,9 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <section id="settings">
 <div class="card">
 <h2>Settings</h2>
+<label for="pexKey">Pexels API key (free, for real video clips)</label>
+<input id="pexKey" class="ltr" placeholder="Paste your Pexels key" autocomplete="off">
+<p class="note">Free: open <a href="https://www.pexels.com/api/" style="color:var(--sup)">pexels.com/api</a> → sign up → <b>Your API key</b> → copy it here. Stored only on your phone.</p>
 <label for="gemKey">Google Gemini API key (free, recommended for script &amp; prompts)</label>
 <input id="gemKey" class="ltr" placeholder="AIza…" autocomplete="off">
 <p class="note">Free: open <a href="https://aistudio.google.com/apikey" style="color:var(--sup)">aistudio.google.com/apikey</a> → sign in with Google → <b>Create API key</b> → copy it here. Writes scripts, characters and prompts in Urdu, Pashto &amp; English. Stored only on your phone.</p>
@@ -270,6 +276,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <p class="note ltr" id="linkTxt">https://aurangeediter-a11y.github.io/ai-long-video/</p>
 </div></div>
 
+<script src="anim.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -286,7 +293,7 @@ const get=(st,k)=>tx(st,'readonly',s=>s.get(k));
 const del=(st,k)=>tx(st,'readwrite',s=>s.delete(k));
 const clear=st=>tx(st,'readwrite',s=>s.clear());
 
-const fields=['gemKey','autoSet','speed','topic','lang','minutes','genre','script','style','seed','secPer','aspect','voiceMode','aiVoice','musicVol','subs','motion','quality','apiKey','delay'];
+const fields=['vis','pexKey','gemKey','autoSet','speed','topic','lang','minutes','genre','script','style','seed','secPer','aspect','voiceMode','aiVoice','musicVol','subs','motion','quality','apiKey','delay'];
 let P={chars:[],scenes:[],voDur:0,voName:'',musicName:''};
 let saveT;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{fields.forEach(f=>P[f]=$(f).value);put('kv','proj',P).catch(()=>{})},400)}
@@ -304,6 +311,55 @@ function headers(){const h={'Content-Type':'application/json'};const k=polKey();
 const tfetch=(u,o={},ms=60000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 const say=(log,t)=>{log&&log(t);if(typeof autoRun!=='undefined'&&autoRun)$('autoMsg').textContent=($('autoMsg').dataset.base||'')+' · '+t};
 let aiDead=0;
+function visUI(){const v=$('vis').value;$('visNote').textContent=v==='anim'?'Fast. Cartoon characters with moving mouths, walking, laughing, crying; scenes like village, city, night, rain, war, school. Great for comedy & stories in Pashto, Urdu, English.':v==='clips'?($('pexKey').value.trim()?'Real HD video clips from Pexels, matched to each sentence. Best for documentaries.':'⚠ Add your free Pexels key in Settings first.'):'AI pictures with zoom & pan (slow: 1 image every 45 s).'}
+document.addEventListener('change',e=>{if(e.target.id==='vis'||e.target.id==='pexKey'){visUI();if(e.target.id==='vis')etaText()}});
+async function planScenes(log){
+  const todo=P.scenes.map((s,i)=>i).filter(i=>!P.scenes[i].plan);if(!todo.length)return;
+  const names=P.chars.map(c=>c.name).filter(Boolean),B=10;let ok=!aiDead;
+  for(let k=0;k<todo.length;k+=B){
+    const ids=todo.slice(k,k+B);$('promptBar').style.width=(k/todo.length*100)+'%';
+    let arr=null;
+    if(ok){try{const t=await ai(`Video type: ${$('genre').value}. Characters: ${names.join(', ')||'none'}.
+For each numbered narration line below, plan ONE animated scene. Return ONLY a JSON array of ${ids.length} objects with keys:
+"set": one of ${Anim.SETS.join(',')};
+"time": day|evening|night; "weather": clear|rain|snow|storm|wind;
+"who": array (max 3) of character names (exactly from the list) visible in the scene;
+"speaker": name of who is talking or doing the main action, or null;
+"emotion": neutral|happy|laugh|sad|angry|surprised|scared;
+"action": talk|walk|run|laugh|fight|fall|dance|sleep|eat|think;
+"q": 2-4 English words to search a stock video that matches this line (real places/objects, no names).
+Make comedy scenes funny and expressive.
+
+${ids.map((i,n)=>`${n+1}. ${P.scenes[i].text}`).join('\n')}`,'You return only valid JSON.',log);arr=jsonArr(t)}catch(e){ok=false}}
+    ids.forEach((i,n)=>{const prev=i?P.scenes[i-1].plan:null,f=Anim.parse(P.scenes[i].text,P.chars,prev),a=arr&&arr[n]||{};
+      const pl={set:Anim.SETS.includes(a.set)?a.set:f.set,time:['day','evening','night'].includes(a.time)?a.time:f.time,weather:a.weather||f.weather,
+        who:Array.isArray(a.who)?a.who.filter(w=>names.includes(w)).slice(0,3):f.who,speaker:names.includes(a.speaker)?a.speaker:f.speaker,emotion:a.emotion||f.emotion,action:a.action||f.action};
+      if(!pl.who.length&&f.who.length)pl.who=f.who;
+      P.scenes[i].plan=pl;if(!P.scenes[i].q)P.scenes[i].q=String(a.q||'').trim()||({village:'village countryside',city:'city street',market:'market bazaar',desert:'desert dunes',sea:'ocean waves',forest:'forest trees',mountain:'mountains landscape',room:'house interior',school:'classroom',palace:'palace architecture',battle:'fire smoke',road:'road journey',mosque:'mosque'})[pl.set]||'nature landscape'});
+    save();
+  }
+  $('promptBar').style.width='100%';
+}
+async function fetchClips(log){
+  const key=$('pexKey').value.trim();if(!key)throw new Error('Add your free Pexels key in Settings');
+  const [W,H]=dims(),orient=H>W?'portrait':W===H?'square':'landscape',used=new Set(P.scenes.map(s=>s.vid).filter(Boolean));
+  const cache=new Map();let done=0;
+  async function search(q){if(cache.has(q))return cache.get(q);const r=await tfetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&orientation=${orient}&size=medium&per_page=15`,{headers:{Authorization:key}},30000);
+    if(r.status===401||r.status===403)throw new Error('Pexels key not accepted – check it in Settings');if(!r.ok)throw new Error('Pexels HTTP '+r.status);const j=await r.json();cache.set(q,j.videos||[]);return j.videos||[]}
+  for(let i=0;i<P.scenes.length;i++){
+    if(typeof autoRun!=='undefined'&&!autoRun&&autoRunWas)break;
+    const s=P.scenes[i];if(s.clip){done++;continue}
+    say(log,`clip ${i+1}/${P.scenes.length}: "${s.q}"`);
+    try{let vids=await search(s.q);if(!vids.length)vids=await search(String(s.q).split(' ').slice(-1)[0]||'nature');if(!vids.length)vids=await search('nature landscape');
+      const v=vids.find(v=>!used.has(v.id)&&v.duration>=3)||vids[0];if(!v)continue;used.add(v.id);
+      const files=(v.video_files||[]).filter(f=>f.link&&/mp4/.test(f.file_type||'mp4')).sort((a,b)=>Math.abs(Math.max(a.width,a.height)-1280)-Math.abs(Math.max(b.width,b.height)-1280));
+      const f=files[0];if(!f)continue;const r=await tfetch(f.link,{},120000);if(!r.ok)continue;const bl=await r.blob();
+      await put('blobs','clip'+i,bl);s.clip=true;s.vid=v.id;s.credit=v.user&&v.user.name||'';save();done++;
+    }catch(e){if(/key/.test(e.message))throw e;say(log,`clip ${i+1}: ${e.message}`)}
+    $('promptBar').style.width=(done/P.scenes.length*100)+'%';
+  }
+}
+let autoRunWas=false;
 const kw=()=>{$('keyWarn').hidden=!/^(AIza|AQ\.)/.test($('apiKey').value.trim())};$('apiKey').addEventListener('input',kw);setTimeout(kw,500);
 async function ai(prompt,system,log){
   system=system||'You are a skilled writer.';
@@ -335,7 +391,7 @@ const wps=()=>['English','Spanish','French','German','Portuguese','Indonesian','
 /* ---------- auto settings from script ---------- */
 let anT;
 const has=(t,list)=>list.reduce((n,w)=>n+(t.split(w).length-1),0);
-const STYLE={documentary:'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed','historical documentary':'epic historical painting, ancient setting, cinematic composition, painterly, rich textures','islamic history story':'epic historical painting, ancient setting, cinematic composition, painterly, rich textures','kids story':'2D cartoon illustration, clean outlines, flat bright colors, storybook style','horror story':'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed','emotional moral story':'3D animated movie style, soft cinematic lighting, highly detailed, vibrant colors','motivational story':'3D animated movie style, soft cinematic lighting, highly detailed, vibrant colors','facts explainer':'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed'};
+const STYLE={comedy:'2D cartoon illustration, clean outlines, flat bright colors, storybook style',documentary:'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed','historical documentary':'epic historical painting, ancient setting, cinematic composition, painterly, rich textures','islamic history story':'epic historical painting, ancient setting, cinematic composition, painterly, rich textures','kids story':'2D cartoon illustration, clean outlines, flat bright colors, storybook style','horror story':'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed','emotional moral story':'3D animated movie style, soft cinematic lighting, highly detailed, vibrant colors','motivational story':'3D animated movie style, soft cinematic lighting, highly detailed, vibrant colors','facts explainer':'cinematic realistic photo, dramatic lighting, 35mm film, ultra detailed'};
 function detectLang(t){
   const L=(t.match(/\p{L}/gu)||[]).length||1,cnt=re=>(t.match(re)||[]).length;
   if(cnt(/[\u0900-\u097F]/g)/L>.3)return'Hindi';
@@ -347,10 +403,11 @@ function detectGenre(t){
   const x=t.toLowerCase(),sc={
    'historical documentary':has(x,['empire','century','king','sultan','dynasty','battle','war ','ancient','history','تاریخ','سلطنت','بادشاہ','جنگ','صدی','پاچا','جګړه','پېړۍ','इतिहास','साम्राज्य','युद्ध']),
    'islamic history story':has(x,['prophet','caliph','sahaba','islam','allah','نبی','صحاب','خلیف','اسلام','اللہ','الله','پیغمبر']),
-   documentary:has(x,['documentary','scientists','research','discovered','percent','million','billion','dokumentary','دستاویز','سائنسدان','تحقیق','ملین','ارب','مستند','ساینس']),
+   documentary:has(x,['was built','is located','tourists','wonders of the world','visit it','every year','emperor','mughal','built in','scientists','species','planet','تعمیر','واقع','سیاح','عجائب','دنیا کے','ہر سال','جوړ شو','موقعیت','documentary','scientists','research','discovered','percent','million','billion','dokumentary','دستاویز','سائنسدان','تحقیق','ملین','ارب','مستند','ساینس']),
    'horror story':has(x,['ghost','haunted','scream','dark night','blood','بھوت','چڑیل','خوف','ڈر','پېری','بلا','भूत','डर']),
    'kids story':has(x,['little rabbit','once upon','fairy','bunny','jungle animals','ننھ','خرگوش','پری','چوزہ','बच्चे']),
    'motivational story':has(x,['success','dream','never give up','motivation','کامیابی','محنت','ہمت','بریالیتوب','सफलता','मेहनत']),
+   comedy:has(x,['comedy','funny','joke','laugh','haha','hilarious','مزاحیہ','لطیفہ','ہنسی','ہنس','قہقہ','مذاق','ټوکه','ټوکې','خندا','خندل','مسخره','कॉमेडी','मज़ाक','हंसी']),
    'facts explainer':has(x,['did you know','fact','top 10','reasons why','حقائق','کیا آپ جانتے','حقیقت'])};
   const y=(t.match(/\b1[0-9]{3}\b|\b20[0-2][0-9]\b/g)||[]).length;sc['historical documentary']+=y;sc.documentary+=y/2;
   const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];
@@ -362,11 +419,13 @@ function analyze(force){
   const t=$('script').value.trim();if(words(t)<15){$('autoInfo').innerHTML='';return}
   const lg=detectLang(t);if(lg)$('lang').value=lg;else if(['Urdu','Pashto','Hindi','Arabic','Bengali'].includes($('lang').value))$('lang').value='English';
   const g=detectGenre(t);$('genre').value=g;$('style').value=STYLE[g]||$('style').value;
-  const dur=P.voDur&&$('voiceMode').value==='upload'?P.voDur:words(t)/wps(),sec=autoSec(dur);
+  const docu=['documentary','historical documentary','facts explainer','islamic history story'].includes(g);
+  $('vis').value=docu&&$('pexKey').value.trim()?'clips':'anim';visUI();
+  const dur=P.voDur&&$('voiceMode').value==='upload'?P.voDur:words(t)/wps(),sec=$('vis').value==='images'?autoSec(dur):Math.min(autoSec(dur),8);
   $('secPer').value=sec;if([...$('speed').options].some(o=>o.value==String(sec)))$('speed').value=sec;
   $('minutes').value=Math.max(1,Math.round(dur/60));
   const imgs=Math.max(1,Math.round(dur/sec)),dl=+$('delay').value||46;
-  $('autoInfo').innerHTML=`<span>🌐 ${esc($('lang').value)}</span><span>🎬 ${esc($('genre').selectedOptions[0].text)}</span><span>🖼 ≈ ${imgs} images</span><span>⏱ ${fmt(dur)} video</span><span>⌛ ready in ≈ ${Math.ceil((imgs*dl+dur)/60+2)} min</span>`;
+  $('autoInfo').innerHTML=`<span>🌐 ${esc($('lang').value)}</span><span>🎬 ${esc($('genre').selectedOptions[0].text)}</span><span>${$('vis').value==='anim'?'🎨 animation':$('vis').value==='clips'?'🎥 ≈ '+imgs+' clips':'🖼 ≈ '+imgs+' images'}</span><span>⏱ ${fmt(dur)} video</span><span>⌛ ready in ≈ ${Math.ceil(($('vis').value==='images'?imgs*dl:$('vis').value==='clips'?imgs*4:10)/60+dur/60+1)} min</span>`;
   scriptStat();save();etaText();
 }
 function scriptStat(){const w=words($('script').value);$('scriptStat').innerHTML=`<span>${w} words</span><span>≈ ${(w/wps()/60).toFixed(1)} min of narration</span>`}
@@ -416,20 +475,20 @@ $('genChars').onclick=async()=>{
 
 /* ---------- 3. scenes ---------- */
 let page=0;const PER=20;
-function splitScript(){
+function splitScript(force){
   const s=$('script').value.trim();if(!s){$('sceneMsg').textContent='Write a script first.';return}
-  if(P.scenes.length&&!document.getElementById('split').dataset.ok){$('split').dataset.ok=1;$('sceneMsg').textContent='Press again to confirm: old scenes and images will be erased.';return}
+  if(!force&&P.scenes.length&&!document.getElementById('split').dataset.ok){$('split').dataset.ok=1;$('sceneMsg').textContent='Press again to confirm: old scenes and images will be erased.';return}
   delete $('split').dataset.ok;
   const target=Math.max(6,Math.round(+$('secPer').value*wps()));
   const sent=s.replace(/\s+/g,' ').match(/[^.!?۔।؟]+[.!?۔।؟]*/g)||[s];
   const out=[];let cur='';
   for(const x of sent){const t=x.trim();if(!t)continue;if(cur&&words(cur)+words(t)>target*1.3){out.push(cur);cur=t}else cur=cur?cur+' '+t:t;if(words(cur)>=target){out.push(cur);cur=''}}
   if(cur)out.push(cur);
-  P.scenes=out.map(t=>({text:t,prompt:'',img:false,voice:false,vdur:0}));
-  clear('blobs').then(()=>{P.voDur=0;P.voName='';$('voInfo').textContent=''});
+  const old=P.scenes.length;for(let i=0;i<old;i++){dropURL(i);for(const k of['img','clip','vo'])del('blobs',k+i).catch(()=>{})}
+  P.scenes=out.map(t=>({text:t,prompt:'',img:false,voice:false,vdur:0}));P.splitFrom=s;
   page=0;save();drawScenes();$('sceneMsg').textContent=`${out.length} scenes created. Now press "AI image prompt for every scene".`;
 }
-$('split').onclick=splitScript;
+$('split').onclick=()=>splitScript();
 const urls=new Map();
 async function thumbURL(i){if(urls.has(i))return urls.get(i);const b=await get('blobs','img'+i);if(!b)return null;const u=URL.createObjectURL(b);urls.set(i,u);return u}
 function dropURL(i){if(urls.has(i)){URL.revokeObjectURL(urls.get(i));urls.delete(i)}}
@@ -437,7 +496,7 @@ function drawScenes(){
   const n=P.scenes.length,pages=Math.ceil(n/PER);page=Math.min(page,Math.max(0,pages-1));
   const st=$('sceneStat');st.innerHTML=n?`<span>${n} scenes</span><span>${P.scenes.filter(s=>s.prompt).length} prompts ready</span><span>${P.scenes.filter(s=>s.img).length} images ready</span>`:'';
   const a=page*PER,list=P.scenes.slice(a,a+PER);
-  $('sceneList').innerHTML=list.map((s,k)=>{const i=a+k;return `<div class="scene"><div><div class="thumb" id="th${i}">${s.img?'…':'No image'}</div><div class="note">Scene ${i+1}</div><button class="btn alt" data-regen="${i}" style="padding:6px 10px;font-size:13px">Redo image</button></div><div><textarea dir="auto" data-si="${i}" data-k="text" aria-label="Scene ${i+1} narration">${esc(s.text)}</textarea><textarea class="en" data-si="${i}" data-k="prompt" placeholder="image prompt (English)" aria-label="Scene ${i+1} prompt">${esc(s.prompt)}</textarea></div></div>`}).join('');
+  $('sceneList').innerHTML=list.map((s,k)=>{const i=a+k;return `<div class="scene"><div><div class="thumb" id="th${i}">${$('vis').value==='anim'?'🎨':$('vis').value==='clips'?(s.clip?'🎥 clip':'no clip'):s.img?'…':'No image'}</div><div class="note">Scene ${i+1}</div><button class="btn alt" data-regen="${i}" style="padding:6px 10px;font-size:13px">Redo image</button></div><div><textarea dir="auto" data-si="${i}" data-k="text" aria-label="Scene ${i+1} narration">${esc(s.text)}</textarea><textarea class="en" data-si="${i}" data-k="prompt" placeholder="image prompt (English)" aria-label="Scene ${i+1} prompt">${esc(s.prompt)}</textarea></div></div>`}).join('');
   list.forEach((s,k)=>{const i=a+k;if(s.img)thumbURL(i).then(u=>{const el=$('th'+i);if(u&&el)el.outerHTML=`<img class="thumb" id="th${i}" src="${u}" alt="Scene ${i+1}">`})});
   $('pager').innerHTML=pages>1?`<button class="btn alt" data-pg="-1">← Prev</button><span>${page+1} / ${pages}</span><button class="btn alt" data-pg="1">Next →</button>`:'';
 }
@@ -550,7 +609,7 @@ const fmt=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60)
 function renderStat(){const n=P.scenes.length;if(!n){$('renderStat').innerHTML='<span>No scenes yet</span>';return}
   if(+$('toS').value<=1||+$('toS').value>n)$('toS').value=n;$('toS').max=n;$('fromS').max=n;
   const T=timeline(),a=Math.max(1,+$('fromS').value)-1,b=Math.min(n,+$('toS').value)-1,len=T.st[b]+T.d[b]-T.st[a];
-  const miss=P.scenes.filter(s=>!s.img).length,m=$('voiceMode').value;
+  const miss=$('vis').value==='images'?P.scenes.filter(s=>!s.img).length:0,m=$('voiceMode').value;
   $('renderStat').innerHTML=`<span>Full video: ${fmt(T.total)}</span><span>This part: ${fmt(len)}</span>${miss?`<span class="warn">${miss} images missing</span>`:''}${m==='upload'&&!P.voDur?'<span class="warn">No voice file selected</span>':''}`;
 }
 ['fromS','toS','voiceMode'].forEach(id=>$(id).addEventListener('input',renderStat));
@@ -565,7 +624,7 @@ async function run(record){
   const T=timeline(),off=T.st[a],end=T.st[b]+T.d[b],len=end-off;
   const [W,H]=dims(),cv=$('cv');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
   const mode=$('voiceMode').value,rtl=['Urdu','Pashto','Arabic'].includes($('lang').value),subs=$('subs').value==='1',motion=$('motion').value==='1';
-  const ac=new (window.AudioContext||window.webkitAudioContext)();const dest=ac.createMediaStreamDestination();
+  const ac=new (window.AudioContext||window.webkitAudioContext)();const dest=ac.createMediaStreamDestination();const an=ac.createAnalyser();an.fftSize=512;{const zg=ac.createGain();zg.gain.value=0;an.connect(zg);zg.connect(ac.destination)}
   const state={stop:false};rendering=state;
   $('recBtn').disabled=$('prevBtn').disabled=true;$('stopBtn').disabled=false;keepAwake(true);$('out').innerHTML='';
   // images cache
@@ -573,12 +632,20 @@ async function run(record){
   async function bmp(i){if(bm.has(i))return bm.get(i);const p=(async()=>{const bl=await get('blobs','img'+i);if(!bl)return null;try{return await createImageBitmap(bl)}catch(_){return null}})();bm.set(i,p);return p}
   // audio
   let voEl=null,musEl=null;const out=ac.destination;
-  const conn=node=>{node.connect(dest);node.connect(out)};
+  const conn=node=>{node.connect(dest);node.connect(out);if(typeof an!=='undefined'&&node!==mgain)node.connect(an)};let mgain=null;
   if(mode==='upload'){const vb=await get('blobs','voiceover');if(vb){voEl=new Audio(URL.createObjectURL(vb));voEl.preload='auto';await new Promise(r=>{voEl.onloadedmetadata=r;voEl.onerror=r});voEl.currentTime=off;conn(ac.createMediaElementSource(voEl))}}
-  const mb=await get('blobs','music');if(mb){musEl=new Audio(URL.createObjectURL(mb));musEl.loop=true;const g=ac.createGain();g.gain.value=+$('musicVol').value;ac.createMediaElementSource(musEl).connect(g);conn(g)}
+  const mb=await get('blobs','music');if(mb){musEl=new Audio(URL.createObjectURL(mb));musEl.loop=true;const g=ac.createGain();mgain=g;g.gain.value=+$('musicVol').value;ac.createMediaElementSource(musEl).connect(g);conn(g)}
   const sched=new Set();
   async function schedVoice(i,t0){if(sched.has(i))return;sched.add(i);const bl=await get('blobs','vo'+i);if(!bl)return;try{const buf=await ac.decodeAudioData(await bl.arrayBuffer());const s=ac.createBufferSource();s.buffer=buf;conn(s);s.start(Math.max(ac.currentTime,t0+T.st[i]-off))}catch(_){}}
-  await bmp(a);if(a+1<=b)await bmp(a+1);
+  const vis=$('vis').value,chars=P.chars;Anim.reset();
+  P.scenes.forEach((s,i)=>{if(!s.plan)s.plan=Anim.parse(s.text,chars,i?P.scenes[i-1].plan:null)});
+  // video clips
+  const vids=new Map();
+  async function clipEl(i){if(vids.has(i))return vids.get(i);const pr=(async()=>{if(vis!=='clips'||!P.scenes[i].clip)return null;const bl=await get('blobs','clip'+i);if(!bl)return null;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.src=URL.createObjectURL(bl);await new Promise(r=>{v.onloadeddata=r;v.onerror=r;setTimeout(r,8000)});return v.readyState>=2?v:null})();vids.set(i,pr);return pr}
+  // mouth level from voice
+  const abuf=new Uint8Array(an.fftSize);let lvl=0;
+  const level=()=>{if(!(voEl||mode==='ai'))return null;an.getByteTimeDomainData(abuf);let m=0;for(const v of abuf)m=Math.max(m,Math.abs(v-128));lvl=lvl*.5+Math.min(1,m/50)*.5;return lvl};
+  if(vis==='images'){await bmp(a);if(a+1<=b)await bmp(a+1)}else{await clipEl(a)}
   // recorder
   let rec=null,chunks=[],mime='';
   if(record){
@@ -604,15 +671,27 @@ async function run(record){
       if(state.stop){done();return}
       const t=clock();if(t>=len){done();return}
       const gt=t+off;while(cur<b&&gt>=T.st[cur+1])cur++;
-      for(let k=cur;k<=Math.min(b,cur+2);k++){bmp(k);if(mode==='ai'&&T.st[k]-gt<4)schedVoice(k,t0)}
+      for(let k=cur;k<=Math.min(b,cur+2);k++){if(vis==='images')bmp(k);else if(k<=cur+1)clipEl(k);if(mode==='ai'&&T.st[k]-gt<4)schedVoice(k,t0)}
       for(const k of bm.keys())if(k<cur-1){bm.get(k).then(x=>x&&x.close&&x.close());bm.delete(k)}
+      for(const k of vids.keys())if(k<cur-1){vids.get(k).then(v=>{if(v){v.pause();URL.revokeObjectURL(v.src)}});vids.delete(k)}
       const lt=gt-T.st[cur],p=Math.min(1,lt/T.d[cur]);
       ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-      const img=await bmp(cur);
+      const sp=P.scenes[cur],chk=subChunks(sp.text),syn=subs||true?(Math.sin(t*17)*.5+.5)*(Math.sin(t*5.3)*.3+.7)*(((lt*3)%1)<.85?1:.1):0,lv=level();
+      const drawAnim=(k,ltk,pk,alpha)=>{ctx.globalAlpha=alpha;Anim.draw(ctx,W,H,{plan:P.scenes[k].plan,i:k,t:gt,lt:ltk,p:pk,chars,level:lv,talkSyn:syn});ctx.globalAlpha=1};
+      const drawClip=async(k,ltk,alpha)=>{const v=await clipEl(k);if(!v){drawAnim(k,ltk,Math.min(1,ltk/T.d[k]),alpha);return}
+        if(v.paused){try{v.currentTime=0;await v.play()}catch(_){}}const sc=Math.max(W/v.videoWidth,H/v.videoHeight)*(1.02+.06*Math.min(1,ltk/T.d[k]));const w=v.videoWidth*sc,h=v.videoHeight*sc;ctx.globalAlpha=alpha;ctx.drawImage(v,(W-w)/2,(H-h)/2,w,h);ctx.globalAlpha=1};
+      if(vis!=='images'){
+        const drawK=vis==='clips'?(k,ltk,al)=>drawClip(k,ltk,al):async(k,ltk,al)=>drawAnim(k,ltk,Math.min(1,ltk/T.d[k]),al);
+        if(cur>a&&lt<FADE){await drawK(cur-1,T.d[cur-1]+lt,1);await drawK(cur,lt,lt/FADE)}else await drawK(cur,lt,1);
+        if(vis==='clips'&&sp.credit&&lt<2.5){ctx.font=`600 ${Math.round(H*.022)}px Inter,sans-serif`;ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('Pexels · '+sp.credit,W-H*.02,H*.04)}
+      }
+      const img=vis==='images'?await bmp(cur):true;
       const [vk,pp,sf]=segOf(cur,lt);
+      if(vis==='images'){
       if(cur>a&&lt<FADE){const pi=await bmp(cur-1);kb(pi,segOf(cur-1,T.d[cur-1]-0.01)[0],1);ctx.globalAlpha=lt/FADE;kb(img,vk,pp);ctx.globalAlpha=1}
       else if(sf){kb(img,sf[0],1);ctx.globalAlpha=sf[1];kb(img,vk,pp);ctx.globalAlpha=1}else kb(img,vk,pp);
-      if(!img){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('Scene '+(cur+1),W/2,H/2)}
+      if(!img)drawAnim(cur,lt,p,1);
+      }
       if(subs){const ch=subChunks(P.scenes[cur].text),ci=Math.min(ch.length-1,Math.floor(p*ch.length));
         ctx.font=`700 ${fs}px "Noto Naskh Arabic",Inter,sans-serif`;ctx.direction=rtl?'rtl':'ltr';ctx.textAlign='center';
         const lines=wrap(ctx,ch[ci],W*0.86),lh=fs*1.55,by=H-lh*lines.length-H*0.06;
@@ -631,13 +710,13 @@ async function run(record){
     $('recMsg').textContent=state.stop?'Stopped. The recorded part is below.':'✓ Video ready!';
   }else $('recMsg').textContent='Preview finished.';
   finish();
-  function finish(){ac.close().catch(()=>{});rendering=null;$('recBtn').disabled=$('prevBtn').disabled=false;$('stopBtn').disabled=true;keepAwake(false);bm.forEach(p=>p.then(x=>x&&x.close&&x.close()))}
+  function finish(){vids.forEach(pr=>pr.then(v=>{if(v){v.pause();URL.revokeObjectURL(v.src)}}));ac.close().catch(()=>{});rendering=null;$('recBtn').disabled=$('prevBtn').disabled=false;$('stopBtn').disabled=true;keepAwake(false);bm.forEach(p=>p.then(x=>x&&x.close&&x.close()))}
 }
 $('recBtn').onclick=()=>run(true);
 
 /* ---------- one-click Generate Video ---------- */
 let autoRun=false,stage='',pollT=null;
-const W8={script:[0,12],chars:[12,15],prompts:[15,22],images:[22,78],voice:[78,82],render:[82,100]};
+const W8x={script:[0,12],chars:[12,15],prompts:[15,22],images:[22,78],voice:[78,82],render:[82,100]},W8y={script:[0,15],chars:[15,20],prompts:[20,45],images:[45,45],voice:[45,50],render:[50,100]};let W8=W8x;
 const pct=el=>parseFloat($(el).style.width)||0;
 function poll(){
   if(!stage)return;const [a,b]=W8[stage];let f=0,eta='';
@@ -650,7 +729,7 @@ function poll(){
   const v=Math.min(99,Math.round(a+(b-a)*f));$('allBar').style.width=v+'%';$('allPct').textContent=v+'%';$('allW').setAttribute('aria-valuenow',v);
   const base=$('autoMsg').dataset.base||'';$('autoMsg').textContent=base+(eta?' · '+eta:'');
 }
-function etaText(){const w=words($('script').value),m=w>=15?w/wps()/60:(+$('minutes').value||10),sp=+$('speed').value||15,imgs=Math.max(1,Math.round(m*60/sp)),dl=+$('delay').value||46;
+function etaText(){if($('vis').value!=='images'){const w=words($('script').value),m=w>=15?w/wps()/60:(+$('minutes').value||1);$('eta').textContent=`Estimated total time: ≈ ${Math.ceil(m+($('vis').value==='clips'?m*60/8*4/60:0)+1)} min (recording takes as long as the video).`;return}const w=words($('script').value),m=w>=15?w/wps()/60:(+$('minutes').value||10),sp=+$('speed').value||15,imgs=Math.max(1,Math.round(m*60/sp)),dl=+$('delay').value||46;
   $('eta').textContent=`About ${imgs} images. Estimated total time: ≈ ${Math.ceil((imgs*dl+m*60)/60+2)} min (free image service: 1 image / ${dl}s). Choose ⚡ Fast or a shorter length to finish sooner.`}
 ['minutes','speed','delay'].forEach(id=>$(id).addEventListener('input',etaText));
 $('speed').addEventListener('change',()=>{$('secPer').value=$('speed').value;save();etaText()});
@@ -660,17 +739,22 @@ $('genAll').onclick=async()=>{
   const g=$('genAll');
   if(autoRun){autoRun=false;imgRun=false;voRun=false;if(rendering)rendering.stop=true;amsg('Stopping…');return}
   if(!$('script').value.trim()&&!$('topic').value.trim()){tab('story');amsg('Type a video topic (or paste a script) first, then press Generate Video.');$('topic').focus();return}
-  autoRun=true;g.textContent='■ Stop';keepAwake(true);$('allW').classList.add('on');$('allBar').style.width='0%';$('allPct').textContent='0%';pollT=setInterval(poll,700);
+  W8=$('vis').value==='images'?W8x:W8y;autoRun=true;g.textContent='■ Stop';keepAwake(true);$('allW').classList.add('on');$('allBar').style.width='0%';$('allPct').textContent='0%';pollT=setInterval(poll,700);
   if(!P.scenes.length){$('secPer').value=$('speed').value;if($('script').value.trim())analyze()}
   try{
     if(!$('script').value.trim()){tab('story');stage='script';amsg('Step 1/5: writing script…');await $('genScript').onclick();if(!$('script').value.trim())throw new Error('Script could not be written. Paste a script and press again.')}
     if(!autoRun)throw 0;
+    if(P.scenes.length&&P.splitFrom!==$('script').value.trim()){P.chars=[];drawChars()}
     if(!P.chars.length&&!aiDead){tab('chars');stage='chars';amsg('Step 2/5: finding characters…');await $('genChars').onclick()}
     if(!autoRun)throw 0;
-    if(!P.scenes.length){tab('scenes');amsg('Step 3/5: splitting into scenes…');splitScript();await sleep(300)}
-    if(P.scenes.some(s=>!s.prompt)&&!aiDead){tab('scenes');stage='prompts';amsg('Step 3/5: writing image prompts…');await $('genPrompts').onclick()}
+    if(P.scenes.length&&P.splitFrom!==$('script').value.trim()){P.chars=[];drawChars();P.scenes.length&&splitScript(true)}
+    if(!P.scenes.length){tab('scenes');amsg('Step 3/5: splitting into scenes…');splitScript(true);await sleep(300)}
+    const vis=$('vis').value;autoRunWas=true;
+    if(vis!=='images'){tab('scenes');stage='prompts';amsg('Step 3/5: planning scenes…');await planScenes(t=>{});drawScenes()}
+    if(vis==='clips'){stage='prompts';amsg('Step 4/5: downloading real video clips…');$('promptBarW').hidden=false;$('promptBar').style.width='0%';await fetchClips(t=>{});drawScenes()}
+    if(vis==='images'&&P.scenes.some(s=>!s.prompt)&&!aiDead){tab('scenes');stage='prompts';amsg('Step 3/5: writing image prompts…');await $('genPrompts').onclick()}
     if(!autoRun)throw 0;
-    for(let pass=0;pass<2&&autoRun&&P.scenes.some(s=>!s.img);pass++){stage='images';tab('images');amsg(`Step 4/5: generating images (${P.scenes.filter(s=>s.img).length}/${P.scenes.length})… keep the screen on`);await $('imgStart').onclick()}
+    for(let pass=0;pass<2&&autoRun&&vis==='images'&&P.scenes.some(s=>!s.img);pass++){stage='images';tab('images');amsg(`Step 4/5: generating images (${P.scenes.filter(s=>s.img).length}/${P.scenes.length})… keep the screen on`);await $('imgStart').onclick()}
     if(!autoRun)throw 0;
     const vm=$('voiceMode').value;
     if(vm==='upload'&&!P.voDur){$('voiceMode').value='none';voiceUI();save();amsg('No voice file uploaded: making the video with subtitles only.');await sleep(1500)}
@@ -699,7 +783,7 @@ $('resetBtn').onclick=async()=>{const b=$('resetBtn');if(!b.dataset.ok){b.datase
   P.chars=P.chars||[];P.scenes=P.scenes||[];
   if(P.voName)$('voInfo').textContent=`✓ ${P.voName} — ${(P.voDur/60).toFixed(1)} min`;
   if(P.musicName)$('musicInfo').textContent='✓ Music: '+P.musicName;
-  voiceUI();drawChars();scriptStat();etaText();
+  voiceUI();drawChars();scriptStat();etaText();visUI();
 })();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&!rendering&&!imgRun&&!autoRun){rl=true;location.reload()}})}
 let deferred=null;
