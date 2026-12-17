@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16131d">
 <meta name="claude:search" content="A free mobile tool that turns a topic into a long narrated story video: AI script, consistent characters, AI scene images, voiceover, subtitles and Ken Burns motion, recorded to MP4 in the browser. Similar to text-to-video apps.">
 <title>AI Long Video Generator</title>
@@ -22,7 +22,16 @@ header p{margin:0;color:var(--dim);font-size:14px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
 nav button{flex:none;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px}
 nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-main{max-width:820px;margin:auto;padding:12px 12px 80px}
+main{max-width:820px;margin:auto;padding:12px 12px 120px}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(22,19,29,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#dock .in{max-width:820px;margin:auto}
+#genAll{width:100%;margin:0;font-size:18px;min-height:52px}
+#autoMsg{margin:6px 0 0;font-size:13px;color:var(--dim);text-align:center}
+#autoMsg:empty{display:none}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .card{max-width:440px;width:100%}
+.modal ol{padding-left:22px;margin:8px 0}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 h2{font-size:20px;margin:0 0 8px}
@@ -60,7 +69,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <body>
 <header>
 <h1>AI <b>Long Video</b> Generator</h1>
-<button class="btn sup" id="installBtn" hidden>⬇ Install app</button>
+<button class="btn sup" id="installBtn">⬇ Install app</button>
 <p>Topic → Script → Consistent characters → Images → Voice → Full video. 100% free, on your phone.</p>
 </header>
 <nav id="tabs">
@@ -69,7 +78,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <button data-t="scenes">3. Scenes</button>
 <button data-t="images">4. Images</button>
 <button data-t="voice">5. Voice</button>
-<button data-t="render">6. Video</button>
+<button data-t="render">6. 🎬 Generate Video</button>
 <button data-t="settings">Settings</button>
 </nav>
 <main>
@@ -190,7 +199,7 @@ video{width:100%;border-radius:10px;margin-top:10px}
 
 <section id="render">
 <div class="card">
-<h2>Make video</h2>
+<h2>🎬 Generate video</h2>
 <div class="row">
 <div><label for="subs">Subtitles</label><select id="subs"><option value="1">On</option><option value="0">Off</option></select></div>
 <div><label for="motion">Motion (zoom / pan)</label><select id="motion"><option value="1">On</option><option value="0">Off</option></select></div>
@@ -235,6 +244,17 @@ video{width:100%;border-radius:10px;margin-top:10px}
 </div>
 </section>
 </main>
+<div id="dock"><div class="in"><button class="btn" id="genAll">🎬 Generate Video</button><p id="autoMsg" aria-live="polite"></p></div></div>
+<div class="modal" id="instModal" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="card">
+<h2 id="instT">Install the app</h2>
+<p class="note" id="instWhy">Your browser did not show the install window. Do it from Chrome in 3 taps:</p>
+<ol><li>Open this page in <b>Chrome</b> (button below).</li><li>Tap Chrome's menu <b>⋮</b> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.</li></ol>
+<p class="note">If you opened the link inside another app (Claude, WhatsApp, Gmail…), the install option is hidden there. It only works in Chrome itself.</p>
+<a class="btn sup" id="openChrome" href="intent://aurangeediter-a11y.github.io/ai-long-video/#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>
+<button class="btn alt" id="copyLink">Copy link</button>
+<button class="btn alt" id="instClose">Close</button>
+<p class="note ltr" id="linkTxt">https://aurangeediter-a11y.github.io/ai-long-video/</p>
+</div></div>
 
 <script>
 {
@@ -541,6 +561,37 @@ async function run(record){
   function finish(){ac.close().catch(()=>{});rendering=null;$('recBtn').disabled=$('prevBtn').disabled=false;$('stopBtn').disabled=true;keepAwake(false);bm.forEach(p=>p.then(x=>x&&x.close&&x.close()))}
 }
 $('recBtn').onclick=()=>run(true);
+
+/* ---------- one-click Generate Video ---------- */
+let autoRun=false;
+const amsg=t=>$('autoMsg').textContent=t;
+$('genAll').onclick=async()=>{
+  const g=$('genAll');
+  if(autoRun){autoRun=false;imgRun=false;voRun=false;if(rendering)rendering.stop=true;amsg('Stopping…');return}
+  if(!$('script').value.trim()&&!$('topic').value.trim()){tab('story');amsg('Type a video topic (or paste a script) first, then press Generate Video.');$('topic').focus();return}
+  autoRun=true;g.textContent='■ Stop';keepAwake(true);
+  try{
+    if(!$('script').value.trim()){tab('story');amsg('Step 1/5: writing script…');await $('genScript').onclick();if(!$('script').value.trim())throw new Error('Script could not be written. Paste a script and press again.')}
+    if(!autoRun)throw 0;
+    if(!P.chars.length){tab('chars');amsg('Step 2/5: finding characters…');await $('genChars').onclick()}
+    if(!autoRun)throw 0;
+    if(!P.scenes.length){tab('scenes');amsg('Step 3/5: splitting into scenes…');splitScript();await sleep(300)}
+    if(P.scenes.some(s=>!s.prompt)){tab('scenes');amsg('Step 3/5: writing image prompts…');await $('genPrompts').onclick()}
+    if(!autoRun)throw 0;
+    for(let pass=0;pass<2&&autoRun&&P.scenes.some(s=>!s.img);pass++){tab('images');amsg(`Step 4/5: generating images (${P.scenes.filter(s=>s.img).length}/${P.scenes.length})… keep the screen on`);await $('imgStart').onclick()}
+    if(!autoRun)throw 0;
+    const vm=$('voiceMode').value;
+    if(vm==='upload'&&!P.voDur){$('voiceMode').value='none';voiceUI();save();amsg('No voice file uploaded: making the video with subtitles only.');await sleep(1500)}
+    if(vm==='ai'&&P.scenes.some(s=>!s.voice)){tab('voice');amsg('Step 5/5: generating AI voices…');await $('aiVoStart').onclick()}
+    if(!autoRun)throw 0;
+    tab('render');$('fromS').value=1;$('toS').value=P.scenes.length;renderStat();
+    amsg('Recording video… keep the app open and the screen on.');
+    await run(true);
+    amsg('✓ Done! Tap the Download button above to save your video.');
+    $('out').scrollIntoView({behavior:'smooth'});
+  }catch(e){amsg(e&&e.message?'❌ '+e.message:'Stopped.')}
+  autoRun=false;g.textContent='🎬 Generate Video';keepAwake(false);
+};
 $('prevBtn').onclick=()=>run(false);
 $('stopBtn').onclick=()=>{if(rendering)rendering.stop=true};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(rendering||imgRun))document.title='⚠ Come back to the app';else document.title='AI Long Video Generator'});
@@ -559,8 +610,20 @@ $('resetBtn').onclick=async()=>{const b=$('resetBtn');if(!b.dataset.ok){b.datase
   voiceUI();drawChars();scriptStat();
 })();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true};
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone())$('installBtn').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{$('installBtn').hidden=true;$('instModal').hidden=true;deferred=null});
+const showGuide=why=>{if(why)$('instWhy').textContent=why;$('instModal').hidden=false};
+$('installBtn').onclick=async()=>{
+  if(deferred){try{deferred.prompt();const c=await deferred.userChoice;deferred=null;if(c.outcome==='accepted'){$('installBtn').hidden=true;return}showGuide('Install was cancelled. You can also install from Chrome\'s menu:')}catch(_){deferred=null;showGuide()}}
+  else showGuide();
+};
+$('instClose').onclick=()=>$('instModal').hidden=true;
+$('instModal').onclick=e=>{if(e.target.id==='instModal')$('instModal').hidden=true};
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);$('copyLink').textContent='Copied ✓'}catch(_){$('copyLink').textContent='Copy failed'}};
+if(!/Android/i.test(navigator.userAgent))$('openChrome').hidden=true;
 }
 </script>
 </body>
