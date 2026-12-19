@@ -53,6 +53,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .btn:disabled{opacity:.45}
 .note{font-size:14px;color:var(--dim);margin:6px 0 0}
 .warn{color:var(--warn)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.seg button{background:#15111b;border:2px solid var(--line);border-radius:12px;color:inherit;padding:14px 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.seg button b{font-size:17px}.seg button small{opacity:.7;font-size:12.5px}.seg button.on{border-color:var(--sup);background:rgba(45,196,182,.14)}small.auto{display:inline-block;width:auto;font-size:11px;background:rgba(45,196,182,.18);color:var(--sup);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:600}
 .stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .stat span{background:#15111b;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
 .bar{height:10px;background:#15111b;border-radius:99px;overflow:hidden;margin:10px 0 4px}
@@ -76,10 +77,9 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <body>
 <header>
 <h1>AI <b>Long Video</b> Generator</h1>
-<p style="font-size:13px;color:var(--sup)">Version 10 · AI voice · all languages · Pexels + Coverr clips</p>
+<p style="font-size:13px;color:var(--sup)">Version 11 · everything automatic · Long &amp; Short videos</p>
 <button class="btn sup" id="installBtn">⬇ Install app</button>
-<a class="btn" href="film/" style="text-decoration:none">🎬 NEW: Short Film Studio · شارٹ فلم اسٹوڈیو</a>
-<p>Paste a script → choose a style → tap Generate Video. Voice, scenes &amp; video are made for you.</p>
+<p>Paste your script → tap Generate Video. Language, style, voice &amp; scenes are chosen automatically.</p>
 </header>
 <nav id="tabs" hidden>
 <button data-t="story" class="on">1. Story</button>
@@ -94,18 +94,19 @@ video{width:100%;border-radius:10px;margin-top:10px}
 
 <section id="story" class="on">
 <div class="card">
-<h2>1. Paste your script</h2>
+<h2>Your script</h2>
 <textarea id="script" dir="auto" style="min-height:200px" placeholder="Paste your full script here – any language…"></textarea>
-<div class="stat" id="scriptStat"></div>
-<div id="autoInfo" class="stat"></div>
+<div id="autoInfo" class="stat"></div><div id="scriptStat" hidden></div>
+<label style="margin-top:12px">Video type <small class="auto">auto</small></label>
+<div class="seg" id="lenSeg"><button type="button" data-len="16:9"><b>🖥 Long video</b><small>16:9 · YouTube</small></button><button type="button" data-len="9:16"><b>📱 Short video</b><small>9:16 · Shorts · Reels · TikTok</small></button></div>
 <div class="row" style="margin-top:6px">
-<div><label for="lang">Language (auto-detected)</label><select id="lang"><option value="English">English</option><option value="Urdu">Urdu – اردو</option><option value="Pashto">Pashto – پښتو</option><option value="Hindi">Hindi – हिन्दी</option><option value="Arabic">Arabic – العربية</option><option value="Persian">Persian – فارسی</option><option value="Punjabi">Punjabi – ਪੰਜਾਬੀ</option><option value="Sindhi">Sindhi – سنڌي</option><option value="Bengali">Bengali – বাংলা</option><option value="Spanish">Spanish – Español</option><option value="French">French – Français</option><option value="German">German – Deutsch</option><option value="Portuguese">Portuguese – Português</option><option value="Italian">Italian – Italiano</option><option value="Turkish">Turkish – Türkçe</option><option value="Indonesian">Indonesian – Bahasa</option><option value="Malay">Malay – Melayu</option><option value="Russian">Russian – Русский</option><option value="Ukrainian">Ukrainian – Українська</option><option value="Chinese">Chinese – 中文</option><option value="Japanese">Japanese – 日本語</option><option value="Korean">Korean – 한국어</option><option value="Thai">Thai – ไทย</option><option value="Vietnamese">Vietnamese – Tiếng Việt</option><option value="Tamil">Tamil – தமிழ்</option><option value="Telugu">Telugu – తెలుగు</option><option value="Marathi">Marathi – मराठी</option><option value="Gujarati">Gujarati – ગુજરાતી</option><option value="Kannada">Kannada – ಕನ್ನಡ</option><option value="Malayalam">Malayalam – മലയാളം</option><option value="Nepali">Nepali – नेपाली</option><option value="Dutch">Dutch – Nederlands</option><option value="Polish">Polish – Polski</option><option value="Greek">Greek – Ελληνικά</option><option value="Hebrew">Hebrew – עברית</option><option value="Swahili">Swahili – Kiswahili</option><option value="Filipino">Filipino – Tagalog</option></select></div>
-<div><label for="vis">2. Video style</label><select id="vis"><option value="anim">🎨 Animation (cartoon)</option><option value="clips">🎥 Real video clips</option><option value="images">🖼 AI images</option></select></div>
-<div><label for="voiceSel">3. Voice</label><select id="voiceSel"><option value="ai-m">🎙 AI voice – male</option><option value="ai-f">🎙 AI voice – female</option><option value="upload">🎤 My own recording</option><option value="none">🔇 No voice (subtitles)</option></select></div>
+<div><label for="lang">Language <small class="auto">auto</small></label><select id="lang"><option value="English">English</option><option value="Urdu">Urdu</option><option value="Pashto">Pashto</option><option value="Hindi">Hindi</option><option value="Arabic">Arabic</option><option value="Persian">Persian</option><option value="Punjabi">Punjabi</option><option value="Sindhi">Sindhi</option><option value="Bengali">Bengali</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Portuguese">Portuguese</option><option value="Italian">Italian</option><option value="Turkish">Turkish</option><option value="Indonesian">Indonesian</option><option value="Malay">Malay</option><option value="Russian">Russian</option><option value="Ukrainian">Ukrainian</option><option value="Chinese">Chinese</option><option value="Japanese">Japanese</option><option value="Korean">Korean</option><option value="Thai">Thai</option><option value="Vietnamese">Vietnamese</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Marathi">Marathi</option><option value="Gujarati">Gujarati</option><option value="Kannada">Kannada</option><option value="Malayalam">Malayalam</option><option value="Nepali">Nepali</option><option value="Dutch">Dutch</option><option value="Polish">Polish</option><option value="Greek">Greek</option><option value="Hebrew">Hebrew</option><option value="Swahili">Swahili</option><option value="Filipino">Filipino</option></select></div>
+<div><label for="vis">Style <small class="auto">auto</small></label><select id="vis"><option value="anim">🎨 Animation (cartoon)</option><option value="clips">🎥 Real video clips</option><option value="images">🖼 AI images</option></select></div>
+<div><label for="voiceSel">Voice</label><select id="voiceSel"><option value="ai-m">🎙 AI voice – male</option><option value="ai-f">🎙 AI voice – female</option><option value="upload">🎤 My own recording</option><option value="none">🔇 No voice (subtitles)</option></select></div>
 </div>
 <p class="note" id="visNote"></p>
 <div id="upWrap" hidden></div>
-<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--sup)">No script? Let AI write one from a topic</summary>
+<details hidden style="margin-top:10px"><summary style="cursor:pointer;color:var(--sup)">No script? Let AI write one from a topic</summary>
 <label for="topic">Video topic</label>
 <input id="topic" dir="auto" placeholder="e.g. A funny story of a lazy shopkeeper">
 <div class="row">
@@ -122,7 +123,8 @@ video{width:100%;border-radius:10px;margin-top:10px}
 <div class="card" id="liveCard" hidden><h2>Making your video…</h2><div id="liveWrap"></div></div>
 <div class="card" id="resultCard" hidden><h2>✅ Your video is ready</h2><div id="result"></div></div>
 <div class="card"><h2>📁 My videos</h2><p class="note">Every video you make is kept here. Tap <b>Save to gallery</b> or <b>Download</b> to keep it on your phone (Download goes to your phone's <b>Downloads</b> folder).</p><div id="myVids"><p class="note">No videos yet.</p></div></div>
-<button class="btn alt" id="openSettings">⚙ Settings (keys, video size, music)</button>
+<button class="btn alt" id="openSettings">⚙ Settings (keys, music)</button>
+<a class="btn alt" href="film/" style="text-decoration:none">🎬 Short Film Studio</a>
 </section>
 
 <section id="chars">
@@ -322,9 +324,11 @@ function headers(){const h={'Content-Type':'application/json'};const k=polKey();
 const tfetch=(u,o={},ms=60000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 const say=(log,t)=>{log&&log(t);if(typeof autoRun!=='undefined'&&autoRun)$('autoMsg').textContent=($('autoMsg').dataset.base||'')+' · '+t};
 let aiDead=0;
-document.addEventListener('input',e=>{if(e.target.id==='script'){P.langManual=false;P.visManual=false}});
+document.addEventListener('input',e=>{if(e.target.id==='script'){P.langManual=false;P.visManual=false;P.lenManual=false}});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='lang')P.langManual=true;if(id==='vis')P.visManual=true;if(id==='voiceSel'){P.voiceSel=e.target.value;visUI()}if(['lang','vis','voiceSel'].includes(id))save()});
 $('openSettings').onclick=()=>tab('settings');$('backHome').onclick=()=>tab('story');
+function lenUI(){const a=$('aspect').value;document.querySelectorAll('#lenSeg button').forEach(b=>b.classList.toggle('on',b.dataset.len===a))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lenSeg button');if(!b)return;$('aspect').value=b.dataset.len;P.lenManual=true;lenUI();save()});
 function visUI(){const v=$('vis').value;$('visNote').textContent=v==='anim'?'🎨 Cartoon characters with moving mouths – great for comedy & stories. No key needed.':v==='clips'?(clipKey()?'🎥 Real HD video clips matched to each sentence – best for documentaries.':'⚠ Real clips need a free Pexels or Coverr key: ⚙ Settings.'):'🖼 AI pictures with zoom & pan (slow: about 1 picture every 45 seconds).';$('upWrap').hidden=$('voiceSel').value!=='upload'}
 document.addEventListener('change',e=>{if(e.target.id==='vis'||e.target.id==='pexKey'||e.target.id==='covKey'){visUI();if(e.target.id==='vis')etaText()}});
 async function planScenes(log){
@@ -453,6 +457,7 @@ function analyze(force){
   const g=detectGenre(t);$('genre').value=g;$('style').value=STYLE[g]||$('style').value;
   const docu=['documentary','historical documentary','facts explainer','islamic history story'].includes(g);
   if(!P.visManual)$('vis').value=docu&&clipKey()?'clips':'anim';visUI();
+  if(!P.lenManual){$('aspect').value=words(t)/wps()<=60?'9:16':'16:9';lenUI()}
   const dur=words(t)/wps(),sec=$('vis').value==='images'?autoSec(dur):Math.min(autoSec(dur),8);
   $('secPer').value=sec;if([...$('speed').options].some(o=>o.value==String(sec)))$('speed').value=sec;
   $('minutes').value=Math.max(1,Math.round(dur/60));
@@ -885,7 +890,7 @@ $('myVids').addEventListener('click',vidAction);$('result').addEventListener('cl
 $('genAll').onclick=async()=>{
   const g=$('genAll');
   if(autoRun){autoRun=false;imgRun=false;voRun=false;if(rendering)rendering.stop=true;amsg('Stopping…');return}
-  if(!$('script').value.trim()&&!$('topic').value.trim()){tab('story');amsg('Paste your script first (or open "No script? Let AI write one").');$('script').focus();return}
+  if(!$('script').value.trim()&&!$('topic').value.trim()){tab('story');amsg('Paste your script first.');$('script').focus();return}
   const vis0=$('vis').value;
   if(vis0==='clips'&&!clipKey()){amsg('Real video clips need a free Pexels or Coverr key: open ⚙ Settings, or choose 🎨 Animation.');return}
   tab('story');$('resultCard').hidden=true;
@@ -919,6 +924,7 @@ $('genAll').onclick=async()=>{
     }else{$('fromS').value=1;$('toS').value=P.scenes.length;amsg('Recording video… keep the app open and the screen on.');const blob=await run(true);if(!blob)throw new Error('Recording failed');res={blob,dur:timeline().total}}
     $('liveCard').hidden=true;
     const id=await saveVid(res.blob,res.dur);const L=await listVids(),v=L.find(x=>x.id===id);
+    $('script').value='';P.langManual=P.visManual=P.lenManual=false;$('autoInfo').innerHTML='';P.scenes=[];P.chars=[];drawChars();P.splitFrom='';save();
     $('result').innerHTML=vidCard(v,true);$('resultCard').hidden=false;hydrate($('result'));drawVids();
     stage='';$('allBar').style.width='100%';$('allPct').textContent='100%';amsg('✓ Done! Your video is ready below and saved in 📁 My videos.');
     $('resultCard').scrollIntoView({behavior:'smooth'});
@@ -941,9 +947,9 @@ $('resetBtn').onclick=async()=>{const b=$('resetBtn');if(!b.dataset.ok){b.datase
   P.chars=P.chars||[];P.scenes=P.scenes||[];
   if(P.voName)$('voInfo').textContent=`✓ ${P.voName} — ${(P.voDur/60).toFixed(1)} min`;
   if(P.musicName)$('musicInfo').textContent='✓ Music: '+P.musicName;
-  voiceUI();drawChars();scriptStat();etaText();
+  voiceUI();drawChars();scriptStat();etaText();lenUI();
   const mv=(id,dest)=>{const el=$(id);if(!el)return;const box=el.closest('.row>div')||el;const lab=document.querySelector(`label[for="${id}"]`);const w=document.createElement('div');if(lab&&!box.contains(lab))w.appendChild(lab);w.appendChild(box);dest.appendChild(w)};
-  ['aspect','subs','motion','quality','music','musicVol'].forEach(id=>mv(id,$('setMore')));
+  ['subs','motion','quality','music','musicVol'].forEach(id=>mv(id,$('setMore')));
   $('upWrap').append($('voFile'),$('voInfo'));
   if(!P.voiceSel){P.voiceSel='ai-m'}$('voiceSel').value=P.voiceSel;
   visUI();drawVids();
