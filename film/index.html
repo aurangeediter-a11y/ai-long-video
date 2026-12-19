@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -96,7 +96,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0}footer a
 <body>
 <header>
   <div class="t"><h1>🎬 <b data-i="app">Short Film Studio</b></h1><p data-i="sub"></p></div>
-  <div class="langs" id="langs"><button data-l="ps">پښتو</button><button data-l="ur">اردو</button><button data-l="en">EN</button><button class="gear" id="gear" aria-label="Settings">⚙️</button></div>
+  <div class="langs" id="langs"><button data-l="en">English</button><button data-l="ur">اردو</button><button data-l="ps">پښتو</button><button class="gear" id="gear" aria-label="Settings">⚙️</button></div>
 </header>
 <main>
 <!-- 1. SCRIPT -->
@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0}footer a
     <label for="sScript" data-i="scriptLbl"></label>
     <textarea id="sScript" data-s="script" data-ph="scriptPh" dir="auto"></textarea>
     <div class="grid2">
-      <div><label data-i="langLbl"></label><select data-s="flang"><option value="Urdu">اردو Urdu</option><option value="Pashto">پښتو Pashto</option><option value="English">English</option></select></div>
+      <div><label data-i="langLbl"></label><select data-s="flang"><option value="Urdu">Urdu</option><option value="Pashto">Pashto</option><option value="English">English</option></select></div>
       <div><label data-i="aspectLbl"></label><select data-s="aspect"><option value="9:16" data-i="vertical"></option><option value="16:9" data-i="wide"></option></select></div>
       <div><label data-i="epsLbl"></label><select data-s="eps"><option>1</option><option>2</option><option>3</option><option>5</option><option>7</option><option>10</option></select></div>
       <div><label data-i="lenLbl"></label><select data-s="len"><option value="32">30 s</option><option value="56">60 s</option><option value="88">90 s</option><option value="120">2 min</option><option value="176">3 min</option></select></div>
@@ -286,7 +286,7 @@ makeAll:'🎬 بشپړه ویډیو جوړه کړئ (وړیا)',settings:'ترت
 copied:'✓ کاپي شو! په اپ کې یې پیسټ کړئ.',needScript:'لومړی سکرېپټ، نظر یا سرلیک ولیکئ.',planOk:'✓ د فلم پلان چمتو دی!',aiFail:'وړیا اې آی بوخت دی، نو ستاسو له سکرېپټ نه ساده پلان جوړ شو.',badJson:'دا ځواب ونه لوستل شو. د اې آی ټول ځواب کاپي کړئ.',scriptIn:'✓ سکرېپټ پورته خانې ته واچول شو.',
 step_plan:'د فلم پلان لیکل کېږي',step_img:'انځورونه جوړېږي',step_vo:'غږونه جوړېږي',step_rec:'ویډیو ثبتېږي',ready:'✓ ویډیو چمتو ده! لاندې یې ښکته کړئ.',chrome:'دا براوزر ویډیو نشي ثبتولی. کروم وکاروئ.',failed:'ناکام',waiting:'انتظار',done:'بشپړ',backLink:'← د اې آی اوږدې ویډیو اپ',
 minutes:'دقیقې',imgs:'انځورونه',lines:'خبرې',shots:'شاټونه',dur:'اوږدوالی',micNo:'مایک ته اجازه ونه شوه.'}};
-let UI=localStorage.sfsUI||'ur';
+let UI=localStorage.sfsUI||'en';
 const t=k=>(T[UI]&&T[UI][k])||T.en[k]||k;
 
 /* ================= settings ================= */
