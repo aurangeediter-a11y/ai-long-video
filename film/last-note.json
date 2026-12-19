@@ -1,0 +1,1860 @@
+{
+ "title": "The Last Note",
+ "logline": "A proud Lahore schoolteacher who never forgave her father for stealing the lane’s committee money has 48 hours to find nine lakh rupees for her mother’s heart surgery, and the only money within reach is the committee’s.",
+ "lang": "English",
+ "aspect": "9:16",
+ "style": "Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade",
+ "characters": [
+  {
+   "tag": "Zara",
+   "name": "Zara Rashid",
+   "role": "Protagonist",
+   "age": "27",
+   "look": "27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat",
+   "refPrompt": "Character reference sheet of @Zara: a 27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat. A thin pale vertical scar starts just below her throat, mostly hidden by her collar. Top row: front view, three-quarter left, left profile, back view, full body. Bottom row: close-up portraits showing neutral, tired, afraid, ashamed, angry and quietly relieved expressions. Plain light-grey background, soft even studio light, photorealistic, the same face and outfit in every view, no text.",
+   "voice": "@Zara's voice: female, late 20s, low and clear, measured teacher's pace, Lahori Pakistani accent in English; gets quieter and more precise when upset, never shouts.",
+   "gender": "female"
+  },
+  {
+   "tag": "Bilal",
+   "name": "Bilal Rashid",
+   "role": "Mirror and catalyst; the one wrongly blamed",
+   "age": "22",
+   "look": "22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos",
+   "refPrompt": "Character reference sheet of @Bilal: a 22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos. Top row: front view, three-quarter right, right profile, back view, full body. Bottom row: close-up portraits showing neutral, desperate, angry, hurt, pleading and determined expressions. Plain light-grey background, soft even studio light, photorealistic, the same face and outfit in every view, no text.",
+   "voice": "@Bilal's voice: male, early 20s, quick and slightly husky, clipped sentences, Lahori Pakistani accent in English; his voice cracks a little when he pleads.",
+   "gender": "male"
+  },
+  {
+   "tag": "Ammi",
+   "name": "Nasreen Rashid, \"Ammi\"",
+   "role": "Catalyst and keeper of the secret",
+   "age": "52",
+   "look": "52-year-old Pakistani woman, small and thin, round face with deep lines, grey-streaked hair under a white cotton dupatta, pale-blue hospital gown, oxygen tube at her nose, one thin gold bangle",
+   "refPrompt": "Character reference sheet of @Ammi: a 52-year-old Pakistani woman, small and thin, round face with deep lines, grey-streaked hair under a white cotton dupatta, pale-blue hospital gown, oxygen tube at her nose, one thin gold bangle. Top row: front view, three-quarter left, left profile, lying propped up in a hospital bed, half body. Bottom row: close-up portraits showing exhausted, worried, stern, heartbroken, tender and peaceful expressions. Plain light-grey background, soft even studio light, photorealistic, the same face and outfit in every view, no text.",
+   "voice": "@Ammi's voice: female, early 50s, very soft and breathy from illness, slow, gentle Lahori Punjabi accent in English.",
+   "gender": "female"
+  },
+  {
+   "tag": "Ruqayya",
+   "name": "Ruqayya Begum, \"Khala\"",
+   "role": "Opponent with reasons",
+   "age": "56",
+   "look": "56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand",
+   "refPrompt": "Character reference sheet of @Ruqayya: a 56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand. Top row: front view, three-quarter right, right profile, back view, full body. Bottom row: close-up portraits showing suspicious, stern, counting, shocked, guilty and softened expressions. Plain light-grey background, soft even studio light, photorealistic, the same face and outfit in every view, no text.",
+   "voice": "@Ruqayya's voice: female, mid 50s, firm and slightly nasal, brisk, Lahori Punjabi accent in English; drops to a rough whisper when she is moved.",
+   "gender": "female"
+  },
+  {
+   "tag": "Abbu",
+   "name": "Rashid Ahmed, \"Abbu\"",
+   "role": "The absent father; the past the story is about",
+   "age": "Died at 49, thirteen years ago",
+   "look": "Man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours",
+   "refPrompt": "Reference image of @Abbu as an old framed photograph: a man in his late forties, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours, a plain studio backdrop, in a thin dark wooden frame with a dusty glass, hanging on a lime-washed blue wall. Photorealistic, no text.",
+   "voice": "@Abbu's voice: male, late 40s, soft and slightly hoarse, slow, warm Lahori Punjabi accent in English; heard only reading his own note.",
+   "gender": "male"
+  }
+ ],
+ "locations": [
+  {
+   "id": "L1",
+   "name": "The Rashid house, Ammi’s room",
+   "desc": "A narrow two-storey brick house in an old lane of inner Lahore, its blue wooden front door opening straight onto the lane. Ammi’s room says everything about her: lime-washed blue walls with damp patches, a black hand-crank sewing machine by the barred window on the left, a single bed with a block-printed quilt on the right, and against the back wall a big grey steel trunk with a brass padlock on a low wooden stand, under the framed photo of @Abbu. The trunk has a loose steel bottom plate. At night one warm bare bulb burns overhead; by day, grey fog light comes through the window.",
+   "refs": [
+    "Location reference: Ammi's room in an old brick house in inner Lahore, Pakistan, at night. Small room, lime-washed blue walls with damp patches, a black hand-crank sewing machine with no logo by a barred window on the left, a single bed with a red-and-white block-printed quilt on the right, and against the back wall a big grey steel trunk with a brass padlock on a low wooden stand, under a framed photo of a moustached man. A single warm bare bulb overhead, cold blue fog light through the window. No people. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade.",
+    "Location reference: the same room by day. Lime-washed blue walls with damp patches, black hand-crank sewing machine by the barred window on the left, single bed with a red-and-white block-printed quilt on the right, grey steel trunk with a brass padlock on a low wooden stand against the back wall under a framed photo. The bulb is off; soft grey winter fog light through the window on the left. No people. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+   ]
+  },
+  {
+   "id": "L2",
+   "name": "The heart hospital: cash window, corridor and cardiac ward",
+   "desc": "A private heart hospital a short rickshaw ride from the lane, clean but tired. The cash window is a counter behind thick glass with a slot at the bottom and a note-counting machine. The corridor has steel benches along the left wall where families sleep, a green speckled floor and double doors with round windows at the far end. The cardiac ward is a curtained bay with a heart monitor on the left of the bed and a bedside lamp on the right.",
+   "refs": [
+    "Location reference: the cash window of a private hospital in Lahore, Pakistan, in the early morning. A counter behind thick glass with a small slot at the bottom, a note-counting machine and a rubber stamp on the far side, printed forms, a queue rope. Cool white tube light overhead, grey winter daylight from a corridor window on the left. No people, no signs, no logos. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade.",
+    "Location reference: a long hospital corridor in Lahore at night. Steel benches along the left wall, a folded blanket on one, green speckled floor, pale green walls, double doors with round windows at the far end, cold blue-white tube lights, one flickering. No people, no signs, no logos. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade.",
+    "Location reference: a curtained cardiac ward bay in a Lahore hospital. A hospital bed with white sheets, a heart monitor glowing green on the left, a drip stand, a small bedside lamp giving warm light on the right, pale blue curtains, grey daylight through blinds behind. No people, no logos. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+   ]
+  },
+  {
+   "id": "L3",
+   "name": "The lane",
+   "desc": "A lane in inner Lahore barely wide enough for a motorbike, with tangled electric wires overhead and old brick houses with carved wooden doors. The Rashid house’s blue door is on the left; @Ruqayya’s bottle-green door, with a brass knocker and a lace curtain at the window beside it, is directly opposite on the right. Everyone sees everyone’s door. Fog fills it at dawn; at night one yellow bulb hangs over Ruqayya’s door.",
+   "refs": [
+    "Location reference: a narrow lane in the old city of Lahore, Pakistan, at dawn in winter fog. Old brick houses with carved wooden doors, tangled electric wires overhead, a faded blue door on the left, a bottle-green door with a brass knocker on the right directly opposite, a lace curtain in the window beside it, a broom leaning on the green door's step. Soft grey fog light, no harsh shadows. No people, no signs. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade.",
+    "Location reference: the same narrow Lahore lane at night in thick fog. Faded blue door on the left, bottle-green door with a brass knocker on the right, a lace curtain in the window beside it, a single yellow bulb hanging above the green door, tangled wires overhead lost in the fog. No people, no signs. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "title": "Nine Lakh",
+   "card": "DEPOSIT DUE IN 48 HOURS",
+   "screenplay": "Scene 1 | INT. | Heart hospital, cash window | DAY\n\n  SUPER: DEPOSIT DUE IN 48 HOURS\n\nA printed bill slides out under a glass slot.\nINSERT: \"Deposit: Rs 9,00,000. Due Wednesday, 9:00 AM.\"\n\nCASHIER (O.S.)\nNine lakh, by Wednesday nine a.m. No deposit, no surgery.\n\nZARA (27), a schoolteacher in a grey wool shawl who hasn't slept, holds\nthe bill in both hands.\n\nZARA\nCan we pay in parts?\n\nCASHIER (O.S.)\nNine lakh. Wednesday.\n\nA nurse's hand sets a plastic bag on the counter: glass bangles, a white\ndupatta, a brass key on a red thread.\n\nAt the ICU door, Zara looks through the round window. AMMI (52), tiny\nunder the sheet, an oxygen tube at her nose. A monitor beeps.\nZara slips the red thread over her own head. The key settles at her\nthroat.\n\nScene 2 | INT. | Rashid house, Ammi's room | NIGHT\n\nA grey steel trunk under the framed photo of ABBU, a moustached man in\nwhite. Zara turns the key. The brass padlock clicks open.\nThe lid rises: bundles of banknotes in rubber bands, a cloth ledger on\ntop.\nINSERT: \"COMMITTEE: 12 MEMBERS.\"\n\nBILAL (22), her brother, in a black puffer jacket, kneels and lifts a\nbundle before she can stop him.\n\nBILAL\nTwelve lakh. We need nine. Take it.\n\nZara takes the bundle out of his hand and puts it back.\n\nZARA\nIt's the committee's. We swore at Abbu's grave.\n\nBILAL\nAbbu would've taken it.\n\nThree hard knocks. The door swings open on RUQAYYA (56), henna-red hair\nunder a green dupatta, prayer beads in her fist.\n\nRUQAYYA\nI saw your light. I've come to count my money.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Heart hospital, cash window | DAY",
+     "place": "Heart hospital, cash window",
+     "time": "DAY",
+     "loc": "L2",
+     "keyframe": "Medium close-up of @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, no key at her throat yet) standing at a hospital cash window behind thick glass, holding a printed bill in both hands and staring at it. A clear plastic bag with glass bangles and a brass key on a red thread lies on the counter beside her. Cool white tube light overhead, grey winter daylight from a window on the left. Tense, exhausted mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade, shallow depth of field. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [],
+       "action": "A printed hospital bill slides out under the slot of a thick glass cash window onto a worn counter (text added in editing: \"Deposit: Rs 9,00,000. Due Wednesday, 9:00 AM\"). A man's hand behind the glass pulls back.",
+       "dialogueText": "CASHIER (off-screen, flat bored male voice behind glass): \"Nine lakh, by Wednesday nine a.m. No deposit, no surgery.\"",
+       "dialogue": [
+        {
+         "who": "CASHIER",
+         "tone": "off-screen, flat bored male voice behind glass",
+         "line": "Nine lakh, by Wednesday nine a.m. No deposit, no surgery.",
+         "off": true
+        }
+       ],
+       "camera": "static close angle on the slot, then a slight tilt up to the glass.",
+       "light": "cool white tube light overhead, grey daylight from the left.",
+       "sound": "hospital hum, a distant announcement chime, a note-counting machine whirring somewhere. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Insert | no characters Action: A printed hospital bill slides out under the slot of a thick glass cash window onto a worn counter (text added in editing: \"Deposit: Rs 9,00,000. Due Wednesday, 9:00 AM\"). A man's hand behind the glass pulls back. Dialogue: CASHIER (off-screen, flat bored male voice behind glass): \"Nine lakh, by Wednesday nine a.m. No deposit, no surgery.\" Camera: static close angle on the slot, then a slight tilt up to the glass. Light: cool white tube light overhead, grey daylight from the left. Sound: hospital hum, a distant announcement chime, a note-counting machine whirring somewhere. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara, no key at her throat yet, grips the bill and leans towards the glass. A nurse's hand enters from the right edge of frame and sets a clear plastic bag on the counter: glass bangles, a folded white dupatta, a brass key on a red thread.",
+       "dialogueText": "@Zara (quiet, controlled, low female voice): \"Can we pay in parts?\" / CASHIER (off-screen, flat male voice): \"Nine lakh. Wednesday.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "quiet, controlled, low female voice",
+         "line": "Can we pay in parts?",
+         "off": false
+        },
+        {
+         "who": "CASHIER",
+         "tone": "off-screen, flat male voice",
+         "line": "Nine lakh. Wednesday.",
+         "off": true
+        }
+       ],
+       "camera": "slow push-in, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "hospital hum, a plastic bag rustling. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Medium close-up | @Zara Action: @Zara, no key at her throat yet, grips the bill and leans towards the glass. A nurse's hand enters from the right edge of frame and sets a clear plastic bag on the counter: glass bangles, a folded white dupatta, a brass key on a red thread. Dialogue: @Zara (quiet, controlled, low female voice): \"Can we pay in parts?\" / CASHIER (off-screen, flat male voice): \"Nine lakh. Wednesday.\" Camera: slow push-in, eye level, steady. Light: as in SHOT 1.1. Sound: hospital hum, a plastic bag rustling. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara",
+        "Ammi"
+       ],
+       "action": "@Zara stands at a ward door and looks through its round window; beyond the glass, softly focused, @Ammi lies in an ICU bed with an oxygen tube at her nose. @Zara slips the red thread with the brass key over her own head, and the key settles at her throat.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "over-the-shoulder from behind @Zara towards the round window, then a slow drift to her profile as the key settles; steady.",
+       "light": "cool tube light in the corridor, a soft green monitor glow through the window.",
+       "sound": "a heart monitor beeping, muffled through the door. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Medium | @Zara, @Ammi Action: @Zara stands at a ward door and looks through its round window; beyond the glass, softly focused, @Ammi lies in an ICU bed with an oxygen tube at her nose. @Zara slips the red thread with the brass key over her own head, and the key settles at her throat. Dialogue: none Camera: over-the-shoulder from behind @Zara towards the round window, then a slow drift to her profile as the key settles; steady. Light: cool tube light in the corridor, a soft green monitor glow through the window. Sound: a heart monitor beeping, muffled through the door. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Rashid house, Ammi’s room | NIGHT",
+     "place": "Rashid house, Ammi’s room",
+     "time": "NIGHT",
+     "loc": "L1",
+     "keyframe": "Medium shot in a small room at night: @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) standing on the left, and @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) kneeling on the right, before an open grey steel trunk on a low wooden stand, full of rubber-banded bundles of banknotes with a cloth ledger on top. @Bilal holds up one bundle; @Zara reaches to take it. On the lime-washed blue wall above hangs a framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours). Single warm bare bulb overhead, cold blue fog light through a barred window on the left. Tense, hushed mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara's hand turns the brass key in the padlock of the grey steel trunk. The padlock clicks open and the lid rises on rubber-banded bundles of banknotes, denominations not legible, and a cloth-bound ledger on top (text added in editing: \"COMMITTEE: 12 MEMBERS\").",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "static close-up on the padlock, then a tilt down into the trunk as the lid rises.",
+       "light": "single warm bare bulb overhead, cold blue fog light from the window on the left.",
+       "sound": "padlock click, steel hinge creak, a dog barking far off. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Close-up | @Zara Action: @Zara's hand turns the brass key in the padlock of the grey steel trunk. The padlock clicks open and the lid rises on rubber-banded bundles of banknotes, denominations not legible, and a cloth-bound ledger on top (text added in editing: \"COMMITTEE: 12 MEMBERS\"). Dialogue: none Camera: static close-up on the padlock, then a tilt down into the trunk as the lid rises. Light: single warm bare bulb overhead, cold blue fog light from the window on the left. Sound: padlock click, steel hinge creak, a dog barking far off. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal kneels on the right of the trunk and lifts out one bundle before @Zara, standing on the left, can stop him.",
+       "dialogueText": "@Bilal (urgent, husky young male voice): \"Twelve lakh. We need nine. Take it.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "urgent, husky young male voice",
+         "line": "Twelve lakh. We need nine. Take it.",
+         "off": false
+        }
+       ],
+       "camera": "eye-level two-shot, slight push-in on @Bilal, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "room tone, the snap of a rubber band. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Medium | @Bilal, @Zara Action: @Bilal kneels on the right of the trunk and lifts out one bundle before @Zara, standing on the left, can stop him. Dialogue: @Bilal (urgent, husky young male voice): \"Twelve lakh. We need nine. Take it.\" Camera: eye-level two-shot, slight push-in on @Bilal, steady. Light: as in SHOT 2.1. Sound: room tone, the snap of a rubber band. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Bilal",
+        "Abbu"
+       ],
+       "action": "@Zara takes the bundle from @Bilal's hand and puts it back in the trunk, her eyes flicking up to @Abbu's framed photo on the wall. @Bilal, soft in the right foreground, shakes his head.",
+       "dialogueText": "@Zara (firm, low): \"It's the committee's. We swore at Abbu's grave.\" / @Bilal (bitter, husky): \"Abbu would've taken it.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "firm, low",
+         "line": "It's the committee's. We swore at Abbu's grave.",
+         "off": false
+        },
+        {
+         "who": "Bilal",
+         "tone": "bitter, husky",
+         "line": "Abbu would've taken it.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara on the left of frame, @Bilal out of focus on the right; steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "room tone, distant traffic. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Close-up | @Zara, @Bilal, @Abbu Action: @Zara takes the bundle from @Bilal's hand and puts it back in the trunk, her eyes flicking up to @Abbu's framed photo on the wall. @Bilal, soft in the right foreground, shakes his head. Dialogue: @Zara (firm, low): \"It's the committee's. We swore at Abbu's grave.\" / @Bilal (bitter, husky): \"Abbu would've taken it.\" Camera: close-up on @Zara on the left of frame, @Bilal out of focus on the right; steady. Light: as in SHOT 2.1. Sound: room tone, distant traffic. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.4",
+       "dur": 8,
+       "type": "Medium wide",
+       "chars": [
+        "Ruqayya",
+        "Zara",
+        "Bilal"
+       ],
+       "action": "Three hard knocks. @Zara and @Bilal freeze and turn. The door swings open on @Ruqayya standing in the doorway, prayer beads in her right fist, a fog-filled courtyard behind her.",
+       "dialogueText": "@Ruqayya (firm, slightly nasal older female voice): \"I saw your light. I've come to count my money.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "firm, slightly nasal older female voice",
+         "line": "I saw your light. I've come to count my money.",
+         "off": false
+        }
+       ],
+       "camera": "from behind the trunk towards the door, the siblings dark in the foreground; static, steady.",
+       "light": "warm bulb on the siblings, cold blue fog light behind @Ruqayya in the doorway.",
+       "sound": "three hard knocks, a door creak, foggy night outside. No music. No subtitles.",
+       "prompt": "SHOT 2.4 | 8s | Medium wide | @Ruqayya, @Zara, @Bilal Action: Three hard knocks. @Zara and @Bilal freeze and turn. The door swings open on @Ruqayya standing in the doorway, prayer beads in her right fist, a fog-filled courtyard behind her. Dialogue: @Ruqayya (firm, slightly nasal older female voice): \"I saw your light. I've come to count my money.\" Camera: from behind the trunk towards the door, the siblings dark in the foreground; static, steady. Light: warm bulb on the siblings, cold blue fog light behind @Ruqayya in the doorway. Sound: three hard knocks, a door creak, foggy night outside. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Thief’s Key",
+   "card": "DEPOSIT DUE IN 34 HOURS",
+   "screenplay": "Scene 1 | INT. | Rashid house, Ammi's room | NIGHT\n\nSUPER: DEPOSIT DUE IN 34 HOURS\n\nRuqayya sits on Ammi's bed, licks her thumb and counts notes fast. The\nledger lies open beside her.\n\nRUQAYYA\nTwelve lakh. Thursday, nine a.m., it's mine. My Hina marries on Friday.\n\nZara and Bilal stand against the wall.\n\nZARA\nAmmi's in hospital, Khala. Her heart.\n\nRUQAYYA\n(not looking up)\nHearts run in this house.\n\nShe stops counting. Her eyes rest on the key at Zara's throat.\n\nRUQAYYA\nLast time a Rashid wore that key, the whole pot vanished.\n\nZara's hand closes over the key.\n\nZARA\nAmmi paid back every rupee.\n\nRUQAYYA\nTwelve years of sewing. Not a note less, Zara.\n\nScene 2 | EXT. | The lane | NIGHT\n\nFog. Ruqayya crosses the lane to her green door and shuts it behind her.\nZara stands on her own doorstep. Bilal steps out beside her, phone held\nup.\nINSERT: a property dealer's message: \"House: 40 lakh cash. Advance\nThursday 8 AM.\"\n\nBILAL\n\nTake the box now. Sell the house Thursday. Put it back by nine.\n\nZARA\nSell Ammi's roof to hide a theft?\n\nAcross the lane, the lace curtain beside the green door moves. A glint\nof gold-rimmed glasses, then nothing.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Rashid house, Ammi’s room | NIGHT",
+     "place": "Rashid house, Ammi’s room",
+     "time": "NIGHT",
+     "loc": "L1",
+     "keyframe": "Close-up of @Ruqayya (56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand) sitting on a bed with a red-and-white block-printed quilt, licking her thumb and counting banknotes fast, a cloth ledger open beside her. Behind her, softly focused, @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) and @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) stand against a lime-washed blue wall. Single warm bare bulb overhead, cold blue fog light from a barred window on the left. Suspicious, heavy mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya licks her thumb and counts banknotes fast on the quilt, lips moving, the cloth ledger open beside her.",
+       "dialogueText": "@Ruqayya (brisk, firm, slightly nasal): \"Twelve lakh. Thursday, nine a.m., it's mine. My Hina marries on Friday.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "brisk, firm, slightly nasal",
+         "line": "Twelve lakh. Thursday, nine a.m., it's mine. My Hina marries on Friday.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on her hands and face, static, steady.",
+       "light": "warm bare bulb overhead, blue fog light from the left.",
+       "sound": "the crisp flick of notes, a wall clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Close-up | @Ruqayya Action: @Ruqayya licks her thumb and counts banknotes fast on the quilt, lips moving, the cloth ledger open beside her. Dialogue: @Ruqayya (brisk, firm, slightly nasal): \"Twelve lakh. Thursday, nine a.m., it's mine. My Hina marries on Friday.\" Camera: close-up on her hands and face, static, steady. Light: warm bare bulb overhead, blue fog light from the left. Sound: the crisp flick of notes, a wall clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara",
+        "Bilal",
+        "Ruqayya"
+       ],
+       "action": "@Zara (left) and @Bilal (right) stand against the wall; @Ruqayya keeps counting in the foreground without looking up.",
+       "dialogueText": "@Zara (quiet, controlled): \"Ammi's in hospital, Khala. Her heart.\" / @Ruqayya (dry, not looking up): \"Hearts run in this house.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "quiet, controlled",
+         "line": "Ammi's in hospital, Khala. Her heart.",
+         "off": false
+        },
+        {
+         "who": "Ruqayya",
+         "tone": "dry, not looking up",
+         "line": "Hearts run in this house.",
+         "off": false
+        }
+       ],
+       "camera": "over @Ruqayya's shoulder towards the siblings, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "notes flicking, the clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Medium | @Zara, @Bilal, @Ruqayya Action: @Zara (left) and @Bilal (right) stand against the wall; @Ruqayya keeps counting in the foreground without looking up. Dialogue: @Zara (quiet, controlled): \"Ammi's in hospital, Khala. Her heart.\" / @Ruqayya (dry, not looking up): \"Hearts run in this house.\" Camera: over @Ruqayya's shoulder towards the siblings, eye level, steady. Light: as in SHOT 1.1. Sound: notes flicking, the clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya",
+        "Zara"
+       ],
+       "action": "@Ruqayya stops counting and raises her eyes over her gold-rimmed glasses to the brass key at @Zara's throat.",
+       "dialogueText": "@Ruqayya (low, pointed): \"Last time a Rashid wore that key, the whole pot vanished.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "low, pointed",
+         "line": "Last time a Rashid wore that key, the whole pot vanished.",
+         "off": false
+        }
+       ],
+       "camera": "slow push-in on @Ruqayya, eye level.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the counting stops; only the clock. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Ruqayya, @Zara Action: @Ruqayya stops counting and raises her eyes over her gold-rimmed glasses to the brass key at @Zara's throat. Dialogue: @Ruqayya (low, pointed): \"Last time a Rashid wore that key, the whole pot vanished.\" Camera: slow push-in on @Ruqayya, eye level. Light: as in SHOT 1.1. Sound: the counting stops; only the clock. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.4",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Ruqayya"
+       ],
+       "action": "@Zara's hand closes over the key at her throat and she holds @Ruqayya's gaze. Off the left edge of frame, @Ruqayya snaps a rubber band onto the last bundle.",
+       "dialogueText": "@Zara (tight, quiet): \"Ammi paid back every rupee.\" / @Ruqayya (off-screen, flat): \"Twelve years of sewing. Not a note less, Zara.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "tight, quiet",
+         "line": "Ammi paid back every rupee.",
+         "off": false
+        },
+        {
+         "who": "Ruqayya",
+         "tone": "off-screen, flat",
+         "line": "Twelve years of sewing. Not a note less, Zara.",
+         "off": true
+        }
+       ],
+       "camera": "close-up on @Zara, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "a rubber band snapping, the clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 1.4 | 8s | Close-up | @Zara, @Ruqayya Action: @Zara's hand closes over the key at her throat and she holds @Ruqayya's gaze. Off the left edge of frame, @Ruqayya snaps a rubber band onto the last bundle. Dialogue: @Zara (tight, quiet): \"Ammi paid back every rupee.\" / @Ruqayya (off-screen, flat): \"Twelve years of sewing. Not a note less, Zara.\" Camera: close-up on @Zara, static. Light: as in SHOT 1.1. Sound: a rubber band snapping, the clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | EXT. | The lane | NIGHT",
+     "place": "The lane",
+     "time": "NIGHT",
+     "loc": "L3",
+     "keyframe": "Wide shot of a narrow lane in old Lahore at night in thick fog: @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) on the step of a faded blue door on the left, @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) beside her holding up a phone. Across the lane on the right, a bottle-green door with a brass knocker under a single yellow bulb, and a lace curtain slightly parted in the window beside it. Tangled electric wires overhead. Cold, watchful mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Ruqayya",
+        "Zara"
+       ],
+       "action": "@Ruqayya crosses the foggy lane from left to right to her bottle-green door and shuts it behind her. @Zara stands on her blue doorstep on the left, watching.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide, static, from down the lane.",
+       "light": "a single yellow bulb above the green door, thick fog, a faint warm spill from the blue doorway.",
+       "sound": "footsteps on brick, a door bolt sliding, a dog barking far off. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Wide | @Ruqayya, @Zara Action: @Ruqayya crosses the foggy lane from left to right to her bottle-green door and shuts it behind her. @Zara stands on her blue doorstep on the left, watching. Dialogue: none Camera: wide, static, from down the lane. Light: a single yellow bulb above the green door, thick fog, a faint warm spill from the blue doorway. Sound: footsteps on brick, a door bolt sliding, a dog barking far off. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal steps out beside @Zara on the blue doorstep and holds up his phone so she can see it (text added in editing: \"House: 40 lakh cash. Advance Thursday 8 AM.\").",
+       "dialogueText": "@Bilal (low, urgent): \"Take the box now. Sell the house Thursday. Put it back by nine.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "low, urgent",
+         "line": "Take the box now. Sell the house Thursday. Put it back by nine.",
+         "off": false
+        }
+       ],
+       "camera": "medium close-up two-shot, @Zara on the left, @Bilal on the right, steady.",
+       "light": "yellow bulb from across the lane on the right, a warm spill from behind them.",
+       "sound": "the hush of fog, distant traffic. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Medium close-up | @Bilal, @Zara Action: @Bilal steps out beside @Zara on the blue doorstep and holds up his phone so she can see it (text added in editing: \"House: 40 lakh cash. Advance Thursday 8 AM.\"). Dialogue: @Bilal (low, urgent): \"Take the box now. Sell the house Thursday. Put it back by nine.\" Camera: medium close-up two-shot, @Zara on the left, @Bilal on the right, steady. Light: yellow bulb from across the lane on the right, a warm spill from behind them. Sound: the hush of fog, distant traffic. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Ruqayya"
+       ],
+       "action": "@Zara turns to her brother. Behind her, out of focus across the lane, the lace curtain beside the green door twitches and a glint of @Ruqayya's gold-rimmed glasses shows, then the curtain falls still.",
+       "dialogueText": "@Zara (cold, quiet): \"Sell Ammi's roof to hide a theft?\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "cold, quiet",
+         "line": "Sell Ammi's roof to hide a theft?",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara, rack focus to the curtain behind her at the end.",
+       "light": "as in SHOT 2.2.",
+       "sound": "the hush of fog, the faint rattle of curtain rings. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Close-up | @Zara, @Ruqayya Action: @Zara turns to her brother. Behind her, out of focus across the lane, the lace curtain beside the green door twitches and a glint of @Ruqayya's gold-rimmed glasses shows, then the curtain falls still. Dialogue: @Zara (cold, quiet): \"Sell Ammi's roof to hide a theft?\" Camera: close-up on @Zara, rack focus to the curtain behind her at the end. Light: as in SHOT 2.2. Sound: the hush of fog, the faint rattle of curtain rings. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Five Lakh Sixty Short",
+   "card": "DEPOSIT DUE IN 22 HOURS",
+   "screenplay": "Scene 1 | INT. | Rashid house, Ammi's room | DAY\n\nSUPER: DEPOSIT DUE IN 22 HOURS\n\nThree small piles of cash on Ammi's quilt, each with a paper slip.\nINSERT: \"Gold earrings 1,60,000\" / \"Motorbike 1,20,000\" / \"Salary\nadvance 60,000\"\nZara's earlobes are bare. Bilal holds a helmet with no bike key on it.\n\nBILAL\nYour earrings. My bike. Your salary. Three lakh forty.\n\nZara writes in a school exercise book.\nINSERT: \"Short: 5,60,000\"\n\nZARA\nFive lakh sixty short.\n\nBILAL\nThe box has twelve.\n\nZARA\nThe box stays shut.\n\nScene 2 | INT. | Heart hospital, cardiac ward | NIGHT\n\nAmmi lies propped up, the monitor glowing green beside her. Zara holds\nher hand.\n\nAMMI\n(barely a breath)\nThe committee... is it safe?\n\nZARA\nIt's safe, Ammi.\n\nAmmi's thin fingers tighten round Zara's wrist\nAmmi s thin fingers tighten round Zara s wrist.\n\nAMMI\nIf I don't wake up, there's a note. Under the box.\n\nZara stares at her.\n\nAMMI\nYour Abbu wrote it.\n\nZARA\nAbbu?\n\nAmmi's eyes close. The monitor alarm shrieks. Running footsteps.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Rashid house, Ammi’s room | DAY",
+     "place": "Rashid house, Ammi’s room",
+     "time": "DAY",
+     "loc": "L1",
+     "keyframe": "Medium shot by day: @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat, earlobes bare) sits on a bed with a red-and-white block-printed quilt, writing in a school exercise book; three small piles of banknotes with paper slips lie on the quilt. @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) sits on the right holding a motorbike helmet. The grey steel trunk stands against the back wall. Soft grey winter fog light through a barred window on the left, bulb off. Weary, tense mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Zara"
+       ],
+       "action": "Three small piles of banknotes on the quilt, each with a paper slip (text added in editing: \"Gold earrings 1,60,000\" / \"Motorbike 1,20,000\" / \"Salary advance 60,000\"). @Zara's hand lays down the last pile.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "top-down insert, static.",
+       "light": "soft grey fog light from the left.",
+       "sound": "paper rustling, a pressure cooker whistling in a neighbour's house. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Insert | @Zara Action: Three small piles of banknotes on the quilt, each with a paper slip (text added in editing: \"Gold earrings 1,60,000\" / \"Motorbike 1,20,000\" / \"Salary advance 60,000\"). @Zara's hand lays down the last pile. Dialogue: none Camera: top-down insert, static. Light: soft grey fog light from the left. Sound: paper rustling, a pressure cooker whistling in a neighbour's house. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal turns an empty motorbike helmet in his hands; @Zara, on the left, touches her bare earlobe.",
+       "dialogueText": "@Bilal (flat, tired): \"Your earrings. My bike. Your salary. Three lakh forty.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "flat, tired",
+         "line": "Your earrings. My bike. Your salary. Three lakh forty.",
+         "off": false
+        }
+       ],
+       "camera": "medium two-shot across the bed, @Zara on the left, @Bilal on the right, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "room tone, a street hawker calling outside. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Medium | @Bilal, @Zara Action: @Bilal turns an empty motorbike helmet in his hands; @Zara, on the left, touches her bare earlobe. Dialogue: @Bilal (flat, tired): \"Your earrings. My bike. Your salary. Three lakh forty.\" Camera: medium two-shot across the bed, @Zara on the left, @Bilal on the right, eye level, steady. Light: as in SHOT 1.1. Sound: room tone, a street hawker calling outside. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Zara writes in a school exercise book (text added in editing: \"Short: 5,60,000\") and snaps it shut. @Bilal's eyes slide to the steel trunk.",
+       "dialogueText": "@Zara (precise): \"Five lakh sixty short.\" / @Bilal (off-screen): \"The box has twelve.\" / @Zara (hard): \"The box stays shut.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "precise",
+         "line": "Five lakh sixty short.",
+         "off": false
+        },
+        {
+         "who": "Bilal",
+         "tone": "off-screen",
+         "line": "The box has twelve.",
+         "off": true
+        },
+        {
+         "who": "Zara",
+         "tone": "hard",
+         "line": "The box stays shut.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara, slow push-in, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "a pen scratching, the book snapping shut. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Zara, @Bilal Action: @Zara writes in a school exercise book (text added in editing: \"Short: 5,60,000\") and snaps it shut. @Bilal's eyes slide to the steel trunk. Dialogue: @Zara (precise): \"Five lakh sixty short.\" / @Bilal (off-screen): \"The box has twelve.\" / @Zara (hard): \"The box stays shut.\" Camera: close-up on @Zara, slow push-in, steady. Light: as in SHOT 1.1. Sound: a pen scratching, the book snapping shut. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Heart hospital, cardiac ward | NIGHT",
+     "place": "Heart hospital, cardiac ward",
+     "time": "NIGHT",
+     "loc": "L2",
+     "keyframe": "Close-up of @Ammi (52-year-old Pakistani woman, small and thin, round face with deep lines, grey-streaked hair under a white cotton dupatta, pale-blue hospital gown, oxygen tube at her nose, one thin gold bangle) propped up in a hospital bed, gripping the wrist of @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat), who sits beside her. A heart monitor glows green on the left, a small bedside lamp gives warm light on the right, pale-blue curtains behind. Fragile, urgent mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Medium wide",
+       "chars": [
+        "Ammi",
+        "Zara"
+       ],
+       "action": "@Zara sits beside @Ammi's bed holding her hand; @Ammi turns her head slowly towards her.",
+       "dialogueText": "@Ammi (barely a breath, soft older female voice): \"The committee... is it safe?\" / @Zara (gentle): \"It's safe, Ammi.\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "barely a breath, soft older female voice",
+         "line": "The committee... is it safe?",
+         "off": false
+        },
+        {
+         "who": "Zara",
+         "tone": "gentle",
+         "line": "It's safe, Ammi.",
+         "off": false
+        }
+       ],
+       "camera": "medium wide from the foot of the bed, static.",
+       "light": "green monitor glow on the left, warm bedside lamp on the right.",
+       "sound": "a steady monitor beep, the hiss of oxygen. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Medium wide | @Ammi, @Zara Action: @Zara sits beside @Ammi's bed holding her hand; @Ammi turns her head slowly towards her. Dialogue: @Ammi (barely a breath, soft older female voice): \"The committee... is it safe?\" / @Zara (gentle): \"It's safe, Ammi.\" Camera: medium wide from the foot of the bed, static. Light: green monitor glow on the left, warm bedside lamp on the right. Sound: a steady monitor beep, the hiss of oxygen. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Extreme close-up",
+       "chars": [
+        "Ammi",
+        "Zara"
+       ],
+       "action": "@Ammi's thin fingers, one gold bangle on the wrist, tighten hard around @Zara's wrist.",
+       "dialogueText": "@Ammi (urgent whisper): \"If I don't wake up, there's a note. Under the box.\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "urgent whisper",
+         "line": "If I don't wake up, there's a note. Under the box.",
+         "off": false
+        }
+       ],
+       "camera": "extreme close-up on the two hands, static.",
+       "light": "as in SHOT 2.1.",
+       "sound": "the monitor beep slightly faster. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Extreme close-up | @Ammi, @Zara Action: @Ammi's thin fingers, one gold bangle on the wrist, tighten hard around @Zara's wrist. Dialogue: @Ammi (urgent whisper): \"If I don't wake up, there's a note. Under the box.\" Camera: extreme close-up on the two hands, static. Light: as in SHOT 2.1. Sound: the monitor beep slightly faster. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ammi"
+       ],
+       "action": "@Ammi holds her daughter's eyes, then her own eyes begin to close.",
+       "dialogueText": "@Ammi (fading whisper): \"Your Abbu wrote it.\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "fading whisper",
+         "line": "Your Abbu wrote it.",
+         "off": false
+        }
+       ],
+       "camera": "close-up, slow push-in, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "the monitor beep quickening. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Close-up | @Ammi Action: @Ammi holds her daughter's eyes, then her own eyes begin to close. Dialogue: @Ammi (fading whisper): \"Your Abbu wrote it.\" Camera: close-up, slow push-in, steady. Light: as in SHOT 2.1. Sound: the monitor beep quickening. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.4",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Ammi"
+       ],
+       "action": "@Zara stares at her mother as @Ammi's hand goes slack on her wrist; behind @Zara the monitor's numbers flash.",
+       "dialogueText": "@Zara (stunned, quiet): \"Abbu?\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "stunned, quiet",
+         "line": "Abbu?",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara, @Ammi soft in the foreground; steady.",
+       "light": "the green monitor glow starts to flash on the left; warm lamp on the right.",
+       "sound": "the monitor alarm shrieks, running footsteps approach. No music. No subtitles.",
+       "prompt": "SHOT 2.4 | 8s | Close-up | @Zara, @Ammi Action: @Zara stares at her mother as @Ammi's hand goes slack on her wrist; behind @Zara the monitor's numbers flash. Dialogue: @Zara (stunned, quiet): \"Abbu?\" Camera: close-up on @Zara, @Ammi soft in the foreground; steady. Light: the green monitor glow starts to flash on the left; warm lamp on the right. Sound: the monitor alarm shrieks, running footsteps approach. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Four A.M.",
+   "card": "DEPOSIT DUE IN 10 HOURS",
+   "screenplay": "Scene 1 | INT. | Heart hospital, corridor | NIGHT\n\nSUPER: DEPOSIT DUE IN 10 HOURS\n\nBilal sleeps on a steel bench, a folded hospital blanket under his head.\nZara sits upright beside him, wide awake.\n\nNURSE (O.S.)\nHer heart's getting weaker. Pay by six a.m., and the doctor operates at\ndawn.\n\nZara types on her phone. A reply lands.\nINSERT: \"Dealer: Advance Thursday 8 AM. Not before.\"\nSUPER: DEPOSIT DUE IN 7 HOURS\nShe looks at her sleeping brother.\n\nScene 2 | INT. | Rashid house, Ammi's room | NIGHT\n\nSUPER: DEPOSIT DUE IN 2 HOURS\n\nOne bare bulb. Zara kneels and shines her phone torch under the trunk's\nstand. Only dust.\nShe stands. Her fingers find the key at her throat, and stop.\nThe padlock clicks open.\nShe counts bundles into a black cloth bag, lips moving.\n\nZARA\n(whispering)\nNine. I'll put it back by Thursday.\n\nShe looks up at Abbu's photo.\n\nZARA\n(whispering)\nDon't look at me like that.\n\nShe drops the lid. The padlock hangs open, swinging.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Heart hospital, corridor | NIGHT",
+     "place": "Heart hospital, corridor",
+     "time": "NIGHT",
+     "loc": "L2",
+     "keyframe": "Medium shot of a hospital corridor at night: @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) asleep on a steel bench along the left wall a folded hospital blanket under his head; @Zara (27 year old wall, a folded hospital blanket under his head; @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) sits upright beside him, her face lit by her phone. Green speckled floor, pale green walls, double doors with round windows at the far end. Cold blue-white tube lights, one flickering. Lonely, sleepless mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal sleeps on a steel bench, a folded blanket under his head; @Zara sits upright beside him, wide awake, staring at the double doors.",
+       "dialogueText": "NURSE (off-screen, brisk, kind female voice): \"Her heart's getting weaker. Pay by six a.m., and the doctor operates at dawn.\"",
+       "dialogue": [
+        {
+         "who": "NURSE",
+         "tone": "off-screen, brisk, kind female voice",
+         "line": "Her heart's getting weaker. Pay by six a.m., and the doctor operates at dawn.",
+         "off": true
+        }
+       ],
+       "camera": "medium, eye level, static.",
+       "light": "cold blue-white tube lights, one flickering.",
+       "sound": "tube light buzz, a distant trolley, a cough down the corridor. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Medium | @Bilal, @Zara Action: @Bilal sleeps on a steel bench, a folded blanket under his head; @Zara sits upright beside him, wide awake, staring at the double doors. Dialogue: NURSE (off-screen, brisk, kind female voice): \"Her heart's getting weaker. Pay by six a.m., and the doctor operates at dawn.\" Camera: medium, eye level, static. Light: cold blue-white tube lights, one flickering. Sound: tube light buzz, a distant trolley, a cough down the corridor. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Zara types on her phone; a reply lands (text added in editing: \"Dealer: Advance Thursday 8 AM. Not before.\"). She lowers the phone and looks at her sleeping brother.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "close-up over her shoulder on the phone, then rack focus to her face as she turns to @Bilal; steady.",
+       "light": "phone glow on her face, cold tube light above.",
+       "sound": "a message ping, tube light buzz. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Close-up | @Zara, @Bilal Action: @Zara types on her phone; a reply lands (text added in editing: \"Dealer: Advance Thursday 8 AM. Not before.\"). She lowers the phone and looks at her sleeping brother. Dialogue: none Camera: close-up over her shoulder on the phone, then rack focus to her face as she turns to @Bilal; steady. Light: phone glow on her face, cold tube light above. Sound: a message ping, tube light buzz. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Rashid house, Ammi’s room | NIGHT",
+     "place": "Rashid house, Ammi’s room",
+     "time": "NIGHT",
+     "loc": "L1",
+     "keyframe": "Wide shot of a small dark room at 4 a.m.: @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) kneels before a grey steel trunk on a low wooden stand, lid open, counting rubber-banded bundles of banknotes into a black cloth bag. On the lime-washed blue wall above, the framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours) looks down at her. Single warm bare bulb overhead, cold blue fog light through a barred window on the left. Guilty, silent mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Zara",
+        "Abbu"
+       ],
+       "action": "@Zara kneels and shines her phone torch under the trunk's wooden stand: only dust. She stands up slowly beneath @Abbu's framed photo.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide from the doorway, static.",
+       "light": "single warm bare bulb, blue fog light from the window on the left, the white beam of the phone torch.",
+       "sound": "deep night silence, a night watchman's whistle far away. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Wide | @Zara, @Abbu Action: @Zara kneels and shines her phone torch under the trunk's wooden stand: only dust. She stands up slowly beneath @Abbu's framed photo. Dialogue: none Camera: wide from the doorway, static. Light: single warm bare bulb, blue fog light from the window on the left, the white beam of the phone torch. Sound: deep night silence, a night watchman's whistle far away. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara's fingers lift the brass key on the red thread from her throat, and stop, trembling.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "close-up on her hand and chin, slow push-in, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "her breathing, a wall clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Close-up | @Zara Action: @Zara's fingers lift the brass key on the red thread from her throat, and stop, trembling. Dialogue: none Camera: close-up on her hand and chin, slow push-in, steady. Light: as in SHOT 2.1. Sound: her breathing, a wall clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Zara"
+       ],
+       "action": "The key turns in the brass padlock; it clicks open, and @Zara's hand lifts it off the hasp.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "very close insert, static.",
+       "light": "as in SHOT 2.1.",
+       "sound": "a loud padlock click in the silence. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Insert | @Zara Action: The key turns in the brass padlock; it clicks open, and @Zara's hand lifts it off the hasp. Dialogue: none Camera: very close insert, static. Light: as in SHOT 2.1. Sound: a loud padlock click in the silence. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.4",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara counts bundles out of the trunk into a black cloth bag, lips moving.",
+       "dialogueText": "@Zara (whispering, shaky): \"Nine. I'll put it back by Thursday.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "whispering, shaky",
+         "line": "Nine. I'll put it back by Thursday.",
+         "off": false
+        }
+       ],
+       "camera": "medium close-up, eye level, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "bundles thudding softly into the bag. No music. No subtitles.",
+       "prompt": "SHOT 2.4 | 8s | Medium close-up | @Zara Action: @Zara counts bundles out of the trunk into a black cloth bag, lips moving. Dialogue: @Zara (whispering, shaky): \"Nine. I'll put it back by Thursday.\" Camera: medium close-up, eye level, steady. Light: as in SHOT 2.1. Sound: bundles thudding softly into the bag. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.5",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Abbu"
+       ],
+       "action": "@Zara looks up at @Abbu's framed photo, then drops the lid. The open padlock hangs on the hasp, swinging.",
+       "dialogueText": "@Zara (whispering, bitter): \"Don't look at me like that.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "whispering, bitter",
+         "line": "Don't look at me like that.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara from just below the photo, then tilt down to the swinging padlock; steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "the lid thuds shut, the padlock creaks as it swings. No music. No subtitles.",
+       "prompt": "SHOT 2.5 | 8s | Close-up | @Zara, @Abbu Action: @Zara looks up at @Abbu's framed photo, then drops the lid. The open padlock hangs on the hasp, swinging. Dialogue: @Zara (whispering, bitter): \"Don't look at me like that.\" Camera: close-up on @Zara from just below the photo, then tilt down to the swinging padlock; steady. Light: as in SHOT 2.1. Sound: the lid thuds shut, the padlock creaks as it swings. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Paid",
+   "card": "DEPOSIT DUE IN 5 MINUTES",
+   "screenplay": "Scene 1 | INT. | Heart hospital, cash window | DAWN\n\nSUPER: DEPOSIT DUE IN 5 MINUTES\n\nBundles slide under the glass, one after another. A note-counting\nmachine whirs. A stamp thumps.\nINSERT: \"PAID IN CASH: Rs 9,00,000\"\n\nCASHIER (O.S.)\nNine lakh. Paid.\n\nDown the corridor behind her, Bilal sits up on his bench, blinking.\n\nBILAL\nPaid? Where'd you get nine lakh?\n\nZARA\n(not turning round)\nThe school gave me a loan.\n\nThe doors swing open. A trolley wheels Ammi towards theatre. Zara walks\nbeside it, touches the rail, and the doors close in her face.\nSUPER: DEPOSIT PAID\nSUPER: COMMITTEE PAYOUT IN 27 HOURS\n\nScene 2 | INT./EXT. | The lane and Ammi's room | DAWN\n\nFog. Ruqayya sweeps her step. She stops. Across the lane, the Rashids'\nblue door stands ajar.\nIn Ammi's room, the padlock hangs open on the trunk.\nRuqayya lifts the lid: three bundles and the ledger. Her lips move as\nshe counts. She dials.\n\nScene 3 | INT. | Heart hospital, corridor | DAWN\n\nZara's phone buzzes in her hand.\n\nINSERT: \"Ruqayya Khala calling\"\nShe answers.\n\nRUQAYYA (V.O.)\nZara. Nine lakh is missing from your mother's box.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Heart hospital, cash window | DAWN",
+     "place": "Heart hospital, cash window",
+     "time": "DAWN",
+     "loc": "L2",
+     "keyframe": "Medium shot at a hospital cash window at dawn: @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) pushes rubber-banded bundles of banknotes under the thick glass; behind the glass, a note-counting machine and a man's hands, face not visible. In the corridor behind her, softly focused, @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) sits up on a steel bench. Cool white tube light, pale blue dawn light from a window on the left. Tense, hollow mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara pushes bundles under the glass one after another. Behind the glass, a note-counting machine whirs and a rubber stamp thumps down on a receipt (text added in editing: \"PAID IN CASH: Rs 9,00,000\").",
+       "dialogueText": "CASHIER (off-screen, flat male voice): \"Nine lakh. Paid.\"",
+       "dialogue": [
+        {
+         "who": "CASHIER",
+         "tone": "off-screen, flat male voice",
+         "line": "Nine lakh. Paid.",
+         "off": true
+        }
+       ],
+       "camera": "close-up on the slot and the machine through the glass, static.",
+       "light": "cool white tube light, pale blue dawn light from the left.",
+       "sound": "the counting machine whirring, the stamp thumping. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Close-up | @Zara Action: @Zara pushes bundles under the glass one after another. Behind the glass, a note-counting machine whirs and a rubber stamp thumps down on a receipt (text added in editing: \"PAID IN CASH: Rs 9,00,000\"). Dialogue: CASHIER (off-screen, flat male voice): \"Nine lakh. Paid.\" Camera: close-up on the slot and the machine through the glass, static. Light: cool white tube light, pale blue dawn light from the left. Sound: the counting machine whirring, the stamp thumping. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "Down the corridor behind @Zara, @Bilal sits up on his bench, blinking. @Zara keeps facing the window, her back to him.",
+       "dialogueText": "@Bilal (sleepy, confused): \"Paid? Where'd you get nine lakh?\" / @Zara (flat, not turning round): \"The school gave me a loan.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "sleepy, confused",
+         "line": "Paid? Where'd you get nine lakh?",
+         "off": false
+        },
+        {
+         "who": "Zara",
+         "tone": "flat, not turning round",
+         "line": "The school gave me a loan.",
+         "off": false
+        }
+       ],
+       "camera": "medium, from beside the cash window looking down the corridor, @Zara sharp in the right foreground, @Bilal on the bench on the left; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "corridor hum. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Medium | @Bilal, @Zara Action: Down the corridor behind @Zara, @Bilal sits up on his bench, blinking. @Zara keeps facing the window, her back to him. Dialogue: @Bilal (sleepy, confused): \"Paid? Where'd you get nine lakh?\" / @Zara (flat, not turning round): \"The school gave me a loan.\" Camera: medium, from beside the cash window looking down the corridor, @Zara sharp in the right foreground, @Bilal on the bench on the left; steady. Light: as in SHOT 1.1. Sound: corridor hum. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Ammi",
+        "Zara"
+       ],
+       "action": "Double doors swing open and a trolley wheels @Ammi towards the operating theatre. @Zara walks beside it, touches the rail, and the doors close in her face.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide, steady tracking alongside the trolley, stopping as the doors close.",
+       "light": "cool tube light, a warm white glow from the theatre beyond the doors.",
+       "sound": "trolley wheels rattling, the doors thudding shut. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Wide | @Ammi, @Zara Action: Double doors swing open and a trolley wheels @Ammi towards the operating theatre. @Zara walks beside it, touches the rail, and the doors close in her face. Dialogue: none Camera: wide, steady tracking alongside the trolley, stopping as the doors close. Light: cool tube light, a warm white glow from the theatre beyond the doors. Sound: trolley wheels rattling, the doors thudding shut. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT./EXT. | The lane and Ammi’s room | DAWN",
+     "place": "The lane and Ammi’s room",
+     "time": "DAWN",
+     "loc": "L1",
+     "keyframe": "Close-up of @Ruqayya (56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand) lifting the lid of a grey steel trunk in a small lime-washed blue room at dawn and finding only three rubber-banded bundles of banknotes and a cloth ledger; the open brass padlock hangs on the hasp. Soft grey dawn fog light through a barred window on the left, the bulb off. Shocked, cold mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya sweeps the step of her bottle-green door on the right, then stops and stares across the foggy lane at the blue door on the left, standing ajar.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide, static, down the lane.",
+       "light": "soft grey dawn fog light, no harsh shadows.",
+       "sound": "broom bristles on brick, a distant call to prayer, a rooster. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Wide | @Ruqayya Action: @Ruqayya sweeps the step of her bottle-green door on the right, then stops and stares across the foggy lane at the blue door on the left, standing ajar. Dialogue: none Camera: wide, static, down the lane. Light: soft grey dawn fog light, no harsh shadows. Sound: broom bristles on brick, a distant call to prayer, a rooster. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya steps into Ammi's room and stops: the brass padlock hangs open on the grey steel trunk.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "medium, from inside the room towards the door as she enters; steady.",
+       "light": "soft grey dawn light through the barred window on the left, bulb off.",
+       "sound": "her slippers on the floor, the door creaking. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Medium | @Ruqayya Action: @Ruqayya steps into Ammi's room and stops: the brass padlock hangs open on the grey steel trunk. Dialogue: none Camera: medium, from inside the room towards the door as she enters; steady. Light: soft grey dawn light through the barred window on the left, bulb off. Sound: her slippers on the floor, the door creaking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya lifts the lid: three bundles and the ledger. Her lips move as she counts; she pulls out her phone and dials.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "close-up from inside the trunk looking up at her face, static.",
+       "light": "as in SHOT 2.2.",
+       "sound": "the hinge creaking, phone keypad beeps. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Close-up | @Ruqayya Action: @Ruqayya lifts the lid: three bundles and the ledger. Her lips move as she counts; she pulls out her phone and dials. Dialogue: none Camera: close-up from inside the trunk looking up at her face, static. Light: as in SHOT 2.2. Sound: the hinge creaking, phone keypad beeps. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 3 | INT. | Heart hospital, corridor | DAWN",
+     "place": "Heart hospital, corridor",
+     "time": "DAWN",
+     "loc": "L2",
+     "keyframe": "Close-up of @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) in a hospital corridor at dawn, a phone at her ear, her face frozen; double doors with round windows behind her. Cool tube light, pale dawn light from the left. Dread. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "3.1",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Ruqayya"
+       ],
+       "action": "@Zara's phone buzzes in her hand (text added in editing: \"Ruqayya Khala calling\"). She answers, and freezes.",
+       "dialogueText": "@Ruqayya (off-screen, through the phone, cold and precise): \"Zara. Nine lakh is missing from your mother's box.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "off-screen, through the phone, cold and precise",
+         "line": "Zara. Nine lakh is missing from your mother's box.",
+         "off": true
+        }
+       ],
+       "camera": "close-up, slow push-in, steady.",
+       "light": "cool tube light, pale dawn light from the left.",
+       "sound": "the phone buzzing, then the voice through a phone speaker. No music. No subtitles.",
+       "prompt": "SHOT 3.1 | 8s | Close-up | @Zara, @Ruqayya Action: @Zara's phone buzzes in her hand (text added in editing: \"Ruqayya Khala calling\"). She answers, and freezes. Dialogue: @Ruqayya (off-screen, through the phone, cold and precise): \"Zara. Nine lakh is missing from your mother's box.\" Camera: close-up, slow push-in, steady. Light: cool tube light, pale dawn light from the left. Sound: the phone buzzing, then the voice through a phone speaker. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Robbed",
+   "card": "COMMITTEE PAYOUT IN 25 HOURS",
+   "screenplay": "Scene 1 | INT. | Rashid house, Ammi's room | DAY\n\nSUPER: COMMITTEE PAYOUT IN 25 HOURS\n\nRuqayya stands by the open trunk. Zara and Bilal burst into the doorway,\nout of breath.\n\nZARA\nSomeone broke in, Khala.\n\nRuqayya taps the unbroken padlock with her prayer beads.\n\nRUQAYYA\nA thief who counts out nine and leaves three?\n\nHer eyes go to the key at Zara's throat, then slide to Bilal.\n\nRUQAYYA\nMonday night, under my window, a boy said, 'Take the box.'\n\nBILAL\nKhala, I swear on Ammi—\n\nRUQAYYA\nThursday, nine a.m. Every rupee. Or his name goes to the police.\n\nBilal turns to his sister.\n\nBILAL\nZara. Tell her.\n\nZara says nothing. Her eyes drop to the floor.\nRuqayya's slippers slap away into the lane.\nBilal's gaze falls on Zara's handbag. A receipt sticks out of it.\nINSERT: \"PAID IN CASH: Rs 9,00,000\"\n\nBILAL\n(quiet)\n\nCash, Zara?",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Rashid house, Ammi’s room | DAY",
+     "place": "Rashid house, Ammi’s room",
+     "time": "DAY",
+     "loc": "L1",
+     "keyframe": "Medium wide shot by day in a small lime-washed blue room: @Ruqayya (56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand) stands on the right beside an open grey steel trunk, tapping its unbroken brass padlock with her prayer beads. In the doorway on the left, out of breath, stand @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) and @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble messy short black hair restless eyes faded black puffer light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos). On the wall above the trunk, the framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours). Soft grey winter fog light through a barred window, bulb off. Accusing mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Medium wide",
+       "chars": [
+        "Ruqayya",
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Ruqayya stands by the open trunk on the right; @Zara and @Bilal burst into the doorway on the left, out of breath.",
+       "dialogueText": "@Zara (breathless, too quick): \"Someone broke in, Khala.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "breathless, too quick",
+         "line": "Someone broke in, Khala.",
+         "off": false
+        }
+       ],
+       "camera": "medium wide from the side of the room, eye level, steady.",
+       "light": "soft grey fog light from the window, bulb off.",
+       "sound": "hurried footsteps, the door banging open. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Medium wide | @Ruqayya, @Zara, @Bilal Action: @Ruqayya stands by the open trunk on the right; @Zara and @Bilal burst into the doorway on the left, out of breath. Dialogue: @Zara (breathless, too quick): \"Someone broke in, Khala.\" Camera: medium wide from the side of the room, eye level, steady. Light: soft grey fog light from the window, bulb off. Sound: hurried footsteps, the door banging open. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya taps the unbroken brass padlock with her prayer beads, unimpressed.",
+       "dialogueText": "@Ruqayya (dry, slightly nasal): \"A thief who counts out nine and leaves three?\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "dry, slightly nasal",
+         "line": "A thief who counts out nine and leaves three?",
+         "off": false
+        }
+       ],
+       "camera": "close-up, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "wooden beads clicking on brass. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Close-up | @Ruqayya Action: @Ruqayya taps the unbroken brass padlock with her prayer beads, unimpressed. Dialogue: @Ruqayya (dry, slightly nasal): \"A thief who counts out nine and leaves three?\" Camera: close-up, static. Light: as in SHOT 1.1. Sound: wooden beads clicking on brass. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya",
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Ruqayya's eyes go to the brass key at @Zara's throat, then slide to @Bilal.",
+       "dialogueText": "@Ruqayya (low, certain): \"Monday night, under my window, a boy said, 'Take the box.'\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "low, certain",
+         "line": "Monday night, under my window, a boy said, 'Take the box.'",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Ruqayya, then a slow pan following her eyes to @Bilal; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "room tone, a motorbike passing in the lane. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Ruqayya, @Zara, @Bilal Action: @Ruqayya's eyes go to the brass key at @Zara's throat, then slide to @Bilal. Dialogue: @Ruqayya (low, certain): \"Monday night, under my window, a boy said, 'Take the box.'\" Camera: close-up on @Ruqayya, then a slow pan following her eyes to @Bilal; steady. Light: as in SHOT 1.1. Sound: room tone, a motorbike passing in the lane. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.4",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Ruqayya"
+       ],
+       "action": "@Bilal (left) steps forward, palms open; @Ruqayya (right) raises one finger and cuts him off.",
+       "dialogueText": "@Bilal (pleading, voice cracking): \"Khala, I swear on Ammi—\" / @Ruqayya (hard): \"Thursday, nine a.m. Every rupee. Or his name goes to the police.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "pleading, voice cracking",
+         "line": "Khala, I swear on Ammi—",
+         "off": false
+        },
+        {
+         "who": "Ruqayya",
+         "tone": "hard",
+         "line": "Thursday, nine a.m. Every rupee. Or his name goes to the police.",
+         "off": false
+        }
+       ],
+       "camera": "medium two-shot, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "room tone. No music. No subtitles.",
+       "prompt": "SHOT 1.4 | 8s | Medium | @Bilal, @Ruqayya Action: @Bilal (left) steps forward, palms open; @Ruqayya (right) raises one finger and cuts him off. Dialogue: @Bilal (pleading, voice cracking): \"Khala, I swear on Ammi—\" / @Ruqayya (hard): \"Thursday, nine a.m. Every rupee. Or his name goes to the police.\" Camera: medium two-shot, eye level, steady. Light: as in SHOT 1.1. Sound: room tone. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.5",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal turns to his sister, desperate.",
+       "dialogueText": "@Bilal (urgent whisper): \"Zara. Tell her.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "urgent whisper",
+         "line": "Zara. Tell her.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Bilal, @Zara soft in the right foreground; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "room tone. No music. No subtitles.",
+       "prompt": "SHOT 1.5 | 8s | Close-up | @Bilal, @Zara Action: @Bilal turns to his sister, desperate. Dialogue: @Bilal (urgent whisper): \"Zara. Tell her.\" Camera: close-up on @Bilal, @Zara soft in the right foreground; steady. Light: as in SHOT 1.1. Sound: room tone. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.6",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara says nothing. Her eyes drop to the floor.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "close-up, static, holding on her silence.",
+       "light": "as in SHOT 1.1.",
+       "sound": "@Ruqayya's slippers slapping away into the lane, a door banging. No music. No subtitles.",
+       "prompt": "SHOT 1.6 | 8s | Close-up | @Zara Action: @Zara says nothing. Her eyes drop to the floor. Dialogue: none Camera: close-up, static, holding on her silence. Light: as in SHOT 1.1. Sound: @Ruqayya's slippers slapping away into the lane, a door banging. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.7",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal's eyes fall on @Zara's handbag on the bed; a hospital receipt sticks out of it (text added in editing: \"PAID IN CASH: Rs 9,00,000\"). He looks up at her.",
+       "dialogueText": "@Bilal (quiet, stunned): \"Cash, Zara?\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "quiet, stunned",
+         "line": "Cash, Zara?",
+         "off": false
+        }
+       ],
+       "camera": "insert on the receipt, then tilt up to @Bilal's face; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "silence, a pressure cooker whistling next door. No music. No subtitles.",
+       "prompt": "SHOT 1.7 | 8s | Insert | @Bilal, @Zara Action: @Bilal's eyes fall on @Zara's handbag on the bed; a hospital receipt sticks out of it (text added in editing: \"PAID IN CASH: Rs 9,00,000\"). He looks up at her. Dialogue: @Bilal (quiet, stunned): \"Cash, Zara?\" Camera: insert on the receipt, then tilt up to @Bilal's face; steady. Light: as in SHOT 1.1. Sound: silence, a pressure cooker whistling next door. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Then What Are You?",
+   "card": "COMMITTEE PAYOUT IN 18 HOURS",
+   "screenplay": "Scene 1 | INT. | Heart hospital, corridor | DAY\n\nSUPER: COMMITTEE PAYOUT IN 18 HOURS\n\nZara and Bilal sit on the steel bench, a body's width apart.\n\nBILAL\nYou let her think it was me.\n\nZARA\nJust till tomorrow. I sign the house at eight. The box is full by nine.\n\nBILAL\nAbbu took the blame himself. He never let anyone else take the fall.\n\nZara's hand goes to her collar. The top of a thin old scar shows.\n\nZARA\nAbbu was a thief.\n\nBILAL\nThen what are you?\n\nNURSE (O.S.)\nRashid family? She's awake. She's asking for Zara.\n\nZara stands.\n\nScene 2 | INT. | Heart hospital, cardiac ward | DAY\n\nZara slips through the curtain. Ammi, a fresh dressing showing at the\nneck of her gown, turns her head on the pillow.\n\nAMMI\n(a whisper)\nWhere did the money come from?",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Heart hospital, corridor | DAY",
+     "place": "Heart hospital, corridor",
+     "time": "DAY",
+     "loc": "L2",
+     "keyframe": "Medium two-shot in a hospital corridor by day: @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) and @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) sit on a steel bench along the left wall, a body's width apart, not looking at each other; @Zara's hand rests at her collar. Green speckled floor, pale green walls, double doors with round windows at the far end. Flat white tube light, grey winter daylight from a window at the far end. Cold, wounded mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal and @Zara sit on the steel bench a body's width apart; @Bilal stares straight ahead.",
+       "dialogueText": "@Bilal (low, hurt): \"You let her think it was me.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "low, hurt",
+         "line": "You let her think it was me.",
+         "off": false
+        }
+       ],
+       "camera": "medium two-shot, eye level, static.",
+       "light": "flat white tube light, grey daylight from the far end of the corridor.",
+       "sound": "corridor hum, distant footsteps. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Medium | @Bilal, @Zara Action: @Bilal and @Zara sit on the steel bench a body's width apart; @Bilal stares straight ahead. Dialogue: @Bilal (low, hurt): \"You let her think it was me.\" Camera: medium two-shot, eye level, static. Light: flat white tube light, grey daylight from the far end of the corridor. Sound: corridor hum, distant footsteps. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara keeps her eyes on the double doors and speaks fast and flat, as if reading out a plan.",
+       "dialogueText": "@Zara (precise, flat): \"Just till tomorrow. I sign the house at eight. The box is full by nine.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "precise, flat",
+         "line": "Just till tomorrow. I sign the house at eight. The box is full by nine.",
+         "off": false
+        }
+       ],
+       "camera": "close-up, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "corridor hum. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Close-up | @Zara Action: @Zara keeps her eyes on the double doors and speaks fast and flat, as if reading out a plan. Dialogue: @Zara (precise, flat): \"Just till tomorrow. I sign the house at eight. The box is full by nine.\" Camera: close-up, static. Light: as in SHOT 1.1. Sound: corridor hum. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Bilal"
+       ],
+       "action": "@Bilal turns his head and looks at her.",
+       "dialogueText": "@Bilal (quiet, cutting): \"Abbu took the blame himself. He never let anyone else take the fall.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "quiet, cutting",
+         "line": "Abbu took the blame himself. He never let anyone else take the fall.",
+         "off": false
+        }
+       ],
+       "camera": "close-up, slow push-in, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "corridor hum. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Bilal Action: @Bilal turns his head and looks at her. Dialogue: @Bilal (quiet, cutting): \"Abbu took the blame himself. He never let anyone else take the fall.\" Camera: close-up, slow push-in, steady. Light: as in SHOT 1.1. Sound: corridor hum. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.4",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Zara's hand goes to her collar, and the top of a thin pale vertical scar shows just below her throat.",
+       "dialogueText": "@Zara (hard): \"Abbu was a thief.\" / @Bilal (off-screen, quiet): \"Then what are you?\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "hard",
+         "line": "Abbu was a thief.",
+         "off": false
+        },
+        {
+         "who": "Bilal",
+         "tone": "off-screen, quiet",
+         "line": "Then what are you?",
+         "off": true
+        }
+       ],
+       "camera": "close-up on @Zara, slow push-in towards her hand at her collar; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the corridor goes quiet. No music. No subtitles.",
+       "prompt": "SHOT 1.4 | 8s | Close-up | @Zara, @Bilal Action: @Zara's hand goes to her collar, and the top of a thin pale vertical scar shows just below her throat. Dialogue: @Zara (hard): \"Abbu was a thief.\" / @Bilal (off-screen, quiet): \"Then what are you?\" Camera: close-up on @Zara, slow push-in towards her hand at her collar; steady. Light: as in SHOT 1.1. Sound: the corridor goes quiet. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.5",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "A nurse calls from the double doors. @Zara stands; @Bilal stays seated, looking at the floor.",
+       "dialogueText": "NURSE (off-screen, brisk, kind female voice): \"Rashid family? She's awake. She's asking for Zara.\"",
+       "dialogue": [
+        {
+         "who": "NURSE",
+         "tone": "off-screen, brisk, kind female voice",
+         "line": "Rashid family? She's awake. She's asking for Zara.",
+         "off": true
+        }
+       ],
+       "camera": "medium, eye level, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the double doors swinging. No music. No subtitles.",
+       "prompt": "SHOT 1.5 | 8s | Medium | @Zara, @Bilal Action: A nurse calls from the double doors. @Zara stands; @Bilal stays seated, looking at the floor. Dialogue: NURSE (off-screen, brisk, kind female voice): \"Rashid family? She's awake. She's asking for Zara.\" Camera: medium, eye level, static. Light: as in SHOT 1.1. Sound: the double doors swinging. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Heart hospital, cardiac ward | DAY",
+     "place": "Heart hospital, cardiac ward",
+     "time": "DAY",
+     "loc": "L2",
+     "keyframe": "Medium shot of a curtained cardiac ward bay by day: @Ammi (52-year-old Pakistani woman, small and thin, round face with deep lines, grey-streaked hair under a white cotton dupatta, pale-blue hospital gown, oxygen tube at her nose, one thin gold bangle), a fresh white dressing showing at the neck of her gown, turns her head on the pillow towards @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat), who stands at the parted curtain. Heart monitor glowing green on the left, grey daylight through blinds behind, soft warm lamp on the right. Quiet, exposed mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Zara",
+        "Ammi"
+       ],
+       "action": "@Zara slips through the curtain. @Ammi, a fresh dressing showing at the neck of her gown, turns her head on the pillow.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide from the corner of the bay, static.",
+       "light": "grey daylight through blinds behind, green monitor glow on the left, warm lamp on the right.",
+       "sound": "a steady monitor beep, curtain rings sliding. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Wide | @Zara, @Ammi Action: @Zara slips through the curtain. @Ammi, a fresh dressing showing at the neck of her gown, turns her head on the pillow. Dialogue: none Camera: wide from the corner of the bay, static. Light: grey daylight through blinds behind, green monitor glow on the left, warm lamp on the right. Sound: a steady monitor beep, curtain rings sliding. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ammi"
+       ],
+       "action": "@Ammi looks straight at her daughter and doesn't blink.",
+       "dialogueText": "@Ammi (a whisper, soft older female voice): \"Where did the money come from?\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "a whisper, soft older female voice",
+         "line": "Where did the money come from?",
+         "off": false
+        }
+       ],
+       "camera": "close-up, slow push-in, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "monitor beep, the hiss of oxygen. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Close-up | @Ammi Action: @Ammi looks straight at her daughter and doesn't blink. Dialogue: @Ammi (a whisper, soft older female voice): \"Where did the money come from?\" Camera: close-up, slow push-in, steady. Light: as in SHOT 2.1. Sound: monitor beep, the hiss of oxygen. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "The Last Note",
+   "card": "COMMITTEE PAYOUT IN 18 HOURS",
+   "screenplay": "Scene 1 | INT. | Heart hospital, cardiac ward | DAY\n\nSUPER: COMMITTEE PAYOUT IN 18 HOURS\n\nZara can't answer. Ammi's eyes move to the key at Zara's throat, then\nback to her face.\n\nAMMI\nOh, Zara.\n\nAmmi breathes in. Every word costs her.\n\nAMMI\nGo home. Lift the box's bottom plate. Read your Abbu's note.\n\nScene 2 | INT. | Rashid house, Ammi's room | NIGHT\n\nSUPER: COMMITTEE PAYOUT IN 11 HOURS\n\nZara kneels inside the near-empty trunk and prises up its steel bottom\nplate with a butter knife.\nTaped underneath: a yellowed, folded sheet of paper. She unfolds it.\nINSERT: Abbu's note in blue ink, the same words we hear.\n\nABBU (V.O.)\nNasreen. I asked Ruqayya for her turn, for Zara's heart. She said no.\n\nZara's fingers find the scar under her collar.\n\nABBU (V.O.)\nSo I took it. Let them call me a thief. Never tell Zara.\n\nZara folds over the note. No sound comes out of her.\nHer phone lights up on the floor beside her.\nINSERT: \"Dealer: Papers ready. 8 AM. Bring the deed.\"",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Heart hospital, cardiac ward | DAY",
+     "place": "Heart hospital, cardiac ward",
+     "time": "DAY",
+     "loc": "L2",
+     "keyframe": "Close-up of @Ammi (52-year-old Pakistani woman, small and thin, round face with deep lines, grey-streaked hair under a white cotton dupatta, pale-blue hospital gown, oxygen tube at her nose, one thin gold bangle) in a hospital bed by day, her eyes on the brass key at the throat of @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat), who sits beside her, unable to speak. Green monitor glow on the left, grey daylight through blinds behind, warm lamp on the right. Sorrowful, knowing mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara",
+        "Ammi"
+       ],
+       "action": "@Zara can't answer. @Ammi's eyes move to the brass key at @Zara's throat, then back to her face.",
+       "dialogueText": "@Ammi (soft, heartbroken): \"Oh, Zara.\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "soft, heartbroken",
+         "line": "Oh, Zara.",
+         "off": false
+        }
+       ],
+       "camera": "medium two-shot over @Zara's shoulder onto @Ammi in the bed, eye level, steady.",
+       "light": "grey daylight through blinds, green monitor glow on the left, warm lamp on the right.",
+       "sound": "monitor beep, the hiss of oxygen. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Medium | @Zara, @Ammi Action: @Zara can't answer. @Ammi's eyes move to the brass key at @Zara's throat, then back to her face. Dialogue: @Ammi (soft, heartbroken): \"Oh, Zara.\" Camera: medium two-shot over @Zara's shoulder onto @Ammi in the bed, eye level, steady. Light: grey daylight through blinds, green monitor glow on the left, warm lamp on the right. Sound: monitor beep, the hiss of oxygen. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ammi",
+        "Zara"
+       ],
+       "action": "@Ammi breathes in; every word costs her. @Zara leans in close.",
+       "dialogueText": "@Ammi (slow whisper): \"Go home. Lift the box's bottom plate. Read your Abbu's note.\"",
+       "dialogue": [
+        {
+         "who": "Ammi",
+         "tone": "slow whisper",
+         "line": "Go home. Lift the box's bottom plate. Read your Abbu's note.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Ammi, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "monitor beep. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Close-up | @Ammi, @Zara Action: @Ammi breathes in; every word costs her. @Zara leans in close. Dialogue: @Ammi (slow whisper): \"Go home. Lift the box's bottom plate. Read your Abbu's note.\" Camera: close-up on @Ammi, static. Light: as in SHOT 1.1. Sound: monitor beep. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Rashid house, Ammi’s room | NIGHT",
+     "place": "Rashid house, Ammi’s room",
+     "time": "NIGHT",
+     "loc": "L1",
+     "keyframe": "Close-up of @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) kneeling inside an almost empty grey steel trunk at night, holding a yellowed folded sheet of paper with faded blue handwriting, her other hand at her collar where the top of a thin pale vertical scar shows. The framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours) hangs on the lime-washed blue wall above. Single warm bare bulb overhead, cold blue fog light from a barred window on the left. Devastated, still mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara kneels in the near-empty trunk and prises up its steel bottom plate with a butter knife.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "medium, eye level, steady.",
+       "light": "single warm bare bulb overhead, blue fog light from the left.",
+       "sound": "metal scraping, the plate clanking loose. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Medium | @Zara Action: @Zara kneels in the near-empty trunk and prises up its steel bottom plate with a butter knife. Dialogue: none Camera: medium, eye level, steady. Light: single warm bare bulb overhead, blue fog light from the left. Sound: metal scraping, the plate clanking loose. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Zara"
+       ],
+       "action": "Taped under the plate is a yellowed, folded sheet of paper. @Zara's fingers peel it free and unfold it: handwriting in faded blue ink (text added in editing: \"Nasreen. I asked Ruqayya for her turn, for Zara's heart. She said no. So I took it. Let them call me a thief. Never tell Zara.\").",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "top-down insert, static.",
+       "light": "as in SHOT 2.1.",
+       "sound": "old tape tearing, paper unfolding. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Insert | @Zara Action: Taped under the plate is a yellowed, folded sheet of paper. @Zara's fingers peel it free and unfold it: handwriting in faded blue ink (text added in editing: \"Nasreen. I asked Ruqayya for her turn, for Zara's heart. She said no. So I took it. Let them call me a thief. Never tell Zara.\"). Dialogue: none Camera: top-down insert, static. Light: as in SHOT 2.1. Sound: old tape tearing, paper unfolding. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Abbu",
+        "Zara"
+       ],
+       "action": "@Abbu's framed photo on the wall; slowly @Zara's face rises into the bottom of the frame, looking up at it.",
+       "dialogueText": "@Abbu (voice-over, soft, slightly hoarse male voice): \"Nasreen. I asked Ruqayya for her turn, for Zara's heart. She said no.\"",
+       "dialogue": [
+        {
+         "who": "Abbu",
+         "tone": "voice-over, soft, slightly hoarse male voice",
+         "line": "Nasreen. I asked Ruqayya for her turn, for Zara's heart. She said no.",
+         "off": false
+        }
+       ],
+       "camera": "slow push-in on the photo, steady.",
+       "light": "as in SHOT 2.1.",
+       "sound": "the hush of fog outside; the voice close and intimate. No music. No subtitles.",
+       "prompt": "SHOT 2.3 | 8s | Close-up | @Abbu, @Zara Action: @Abbu's framed photo on the wall; slowly @Zara's face rises into the bottom of the frame, looking up at it. Dialogue: @Abbu (voice-over, soft, slightly hoarse male voice): \"Nasreen. I asked Ruqayya for her turn, for Zara's heart. She said no.\" Camera: slow push-in on the photo, steady. Light: as in SHOT 2.1. Sound: the hush of fog outside; the voice close and intimate. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.4",
+       "dur": 8,
+       "type": "Extreme close-up",
+       "chars": [
+        "Zara",
+        "Abbu"
+       ],
+       "action": "@Zara's fingers find the top of the thin pale scar under her collar and press against it.",
+       "dialogueText": "@Abbu (voice-over, soft, hoarse): \"So I took it. Let them call me a thief Never tell Zara \" me a thief. Never tell Zara.",
+       "dialogue": [
+        {
+         "who": "Abbu",
+         "tone": "voice-over, soft, hoarse",
+         "line": "So I took it. Let them call me a thief Never tell Zara ",
+         "off": false
+        }
+       ],
+       "camera": "extreme close-up on her fingers at the scar, static.",
+       "light": "as in SHOT 2.1.",
+       "sound": "her breath catching. No music. No subtitles.",
+       "prompt": "SHOT 2.4 | 8s | Extreme close-up | @Zara, @Abbu Action: @Zara's fingers find the top of the thin pale scar under her collar and press against it. Dialogue: @Abbu (voice-over, soft, hoarse): \"So I took it. Let them call me a thief Never tell Zara \" me a thief. Never tell Zara. Camera: extreme close-up on her fingers at the scar, static. Light: as in SHOT 2.1. Sound: her breath catching. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.5",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Zara"
+       ],
+       "action": "@Zara folds over the note, shaking, making no sound. Her phone lights up on the floor beside her (text added in editing: \"Dealer: Papers ready. 8 AM. Bring the deed.\").",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "medium close-up, static, then a slow tilt down to the glowing phone.",
+       "light": "as in SHOT 2.1, plus the cold glow of the phone screen.",
+       "sound": "silence, then a phone buzzing on the floor. No music. No subtitles.",
+       "prompt": "SHOT 2.5 | 8s | Medium close-up | @Zara Action: @Zara folds over the note, shaking, making no sound. Her phone lights up on the floor beside her (text added in editing: \"Dealer: Papers ready. 8 AM. Bring the deed.\"). Dialogue: none Camera: medium close-up, static, then a slow tilt down to the glowing phone. Light: as in SHOT 2.1, plus the cold glow of the phone screen. Sound: silence, then a phone buzzing on the floor. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The Line",
+   "card": "COMMITTEE PAYOUT IN 1 HOUR",
+   "screenplay": "Scene 1 | INT. | Rashid house, Ammi's room | DAY\n\nSUPER: COMMITTEE PAYOUT IN 1 HOUR\n\nOn the sewing table: a sale agreement, the house deed, a pen, and Abbu's\nnote.\nINSERT: \"SALE AGREEMENT\"\nBilal holds out the pen.\n\nBILAL\nSign. Fill the box. Khala already thinks it's me. Let her.\n\nZara doesn't take the pen.\n\nBILAL\nSomebody has to carry it. Let it be me.\n\nZara looks from her brother to Abbu's photo.\n\nZARA\nAbbu carried it for me. Nobody carries mine.\n\nShe puts the pen down, folds the deed and the note into her shawl, and\nwalks out. Bilal follows.\n\nScene 2 | EXT. | The lane | DAY\n\nSUPER: 8:55 AM\n\nFog. Zara crosses from the blue door to the green one, Bilal a step\nbehind. She lifts the brass knocker and knocks.\nThe door opens. Ruqayya, phone in hand.\nINSERT: the phone screen: \"15 Police\"\n\nRUQAYYA\nYou're early.\n\nZARA\nIt was me, Khala. I took it.",
+   "scenes": [
+    {
+     "heading": "Scene 1 | INT. | Rashid house, Ammi’s room | DAY",
+     "place": "Rashid house, Ammi’s room",
+     "time": "DAY",
+     "loc": "L1",
+     "keyframe": "Medium shot by day: @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) holds out a pen to @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) across a black sewing-machine table by a barred window; on the table lie a printed sale agreement, an old stamped house deed and a yellowed folded note. The framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours) hangs on the lime-washed blue wall behind. Soft grey winter fog light from the window on the left, bulb off. Decisive, heavy mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [],
+       "action": "On the black sewing-machine table by the window lie a printed sale agreement (text added in editing: \"SALE AGREEMENT\"), an old stamped house deed, a pen and Abbu's yellowed folded note.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "top-down insert, a slow drift across the papers, steady.",
+       "light": "soft grey fog light from the left, bulb off.",
+       "sound": "a wall clock ticking loudly, a rickshaw puttering past in the lane. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Insert | no characters Action: On the black sewing-machine table by the window lie a printed sale agreement (text added in editing: \"SALE AGREEMENT\"), an old stamped house deed, a pen and Abbu's yellowed folded note. Dialogue: none Camera: top-down insert, a slow drift across the papers, steady. Light: soft grey fog light from the left, bulb off. Sound: a wall clock ticking loudly, a rickshaw puttering past in the lane. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Bilal",
+        "Zara"
+       ],
+       "action": "@Bilal (right) holds the pen out to @Zara (left) across the table.",
+       "dialogueText": "@Bilal (steady, low): \"Sign. Fill the box. Khala already thinks it's me. Let her.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "steady, low",
+         "line": "Sign. Fill the box. Khala already thinks it's me. Let her.",
+         "off": false
+        }
+       ],
+       "camera": "medium two-shot, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Medium | @Bilal, @Zara Action: @Bilal (right) holds the pen out to @Zara (left) across the table. Dialogue: @Bilal (steady, low): \"Sign. Fill the box. Khala already thinks it's me. Let her.\" Camera: medium two-shot, eye level, steady. Light: as in SHOT 1.1. Sound: the clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Bilal"
+       ],
+       "action": "@Bilal keeps the pen held out; for the first time he looks calm.",
+       "dialogueText": "@Bilal (gentle, certain): \"Somebody has to carry it. Let it be me.\"",
+       "dialogue": [
+        {
+         "who": "Bilal",
+         "tone": "gentle, certain",
+         "line": "Somebody has to carry it. Let it be me.",
+         "off": false
+        }
+       ],
+       "camera": "close-up, slow push-in, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the clock ticking. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Bilal Action: @Bilal keeps the pen held out; for the first time he looks calm. Dialogue: @Bilal (gentle, certain): \"Somebody has to carry it. Let it be me.\" Camera: close-up, slow push-in, steady. Light: as in SHOT 1.1. Sound: the clock ticking. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.4",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Zara",
+        "Abbu"
+       ],
+       "action": "@Zara looks from her brother to @Abbu's framed photo, then back.",
+       "dialogueText": "@Zara (quiet, final): \"Abbu carried it for me. Nobody carries mine.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "quiet, final",
+         "line": "Abbu carried it for me. Nobody carries mine.",
+         "off": false
+        }
+       ],
+       "camera": "close-up on @Zara, the photo soft over her shoulder; steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the room goes silent. No music. No subtitles.",
+       "prompt": "SHOT 1.4 | 8s | Close-up | @Zara, @Abbu Action: @Zara looks from her brother to @Abbu's framed photo, then back. Dialogue: @Zara (quiet, final): \"Abbu carried it for me. Nobody carries mine.\" Camera: close-up on @Zara, the photo soft over her shoulder; steady. Light: as in SHOT 1.1. Sound: the room goes silent. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.5",
+       "dur": 8,
+       "type": "Medium",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Zara puts the pen down, folds the deed and the note into her grey shawl and walks out of the door; after a beat, @Bilal follows.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "medium, static, letting them leave the frame.",
+       "light": "as in SHOT 1.1.",
+       "sound": "footsteps, the front door opening onto the lane. No music. No subtitles.",
+       "prompt": "SHOT 1.5 | 8s | Medium | @Zara, @Bilal Action: @Zara puts the pen down, folds the deed and the note into her grey shawl and walks out of the door; after a beat, @Bilal follows. Dialogue: none Camera: medium, static, letting them leave the frame. Light: as in SHOT 1.1. Sound: footsteps, the front door opening onto the lane. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | EXT. | The lane | DAY",
+     "place": "The lane",
+     "time": "DAY",
+     "loc": "L3",
+     "keyframe": "Medium close-up at a bottle-green door with a brass knocker in a foggy Lahore lane by day: the door is open and @Ruqayya (56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand) stands in it holding a phone. Facing her are @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat), papers folded in her shawl, and @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) a step behind. Soft grey fog light, no harsh shadows. Breath-held mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Wide",
+       "chars": [
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Zara crosses the foggy lane from the blue door on the left to the bottle-green door on the right, @Bilal a step behind. She lifts the brass knocker and knocks.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "wide, static, from down the lane.",
+       "light": "soft grey fog light, no harsh shadows.",
+       "sound": "the brass knocker striking, a hawker calling far away. No music. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Wide | @Zara, @Bilal Action: @Zara crosses the foggy lane from the blue door on the left to the bottle-green door on the right, @Bilal a step behind. She lifts the brass knocker and knocks. Dialogue: none Camera: wide, static, from down the lane. Light: soft grey fog light, no harsh shadows. Sound: the brass knocker striking, a hawker calling far away. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "2.2",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Ruqayya",
+        "Zara",
+        "Bilal"
+       ],
+       "action": "The green door opens. @Ruqayya stands in it with a phone in her hand, its screen towards camera (text added in editing: \"15 Police\"). @Zara faces her; @Bilal waits behind @Zara's shoulder.",
+       "dialogueText": "@Ruqayya (cold): \"You're early.\" / @Zara (steady, low): \"It was me, Khala. I took it.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "cold",
+         "line": "You're early.",
+         "off": false
+        },
+        {
+         "who": "Zara",
+         "tone": "steady, low",
+         "line": "It was me, Khala. I took it.",
+         "off": false
+        }
+       ],
+       "camera": "over @Zara's shoulder onto @Ruqayya, then a push-in on @Ruqayya's face; steady.",
+       "light": "soft grey fog light, warm light from inside @Ruqayya's house behind her.",
+       "sound": "the door creaking, the lane falling silent. No music. No subtitles.",
+       "prompt": "SHOT 2.2 | 8s | Medium close-up | @Ruqayya, @Zara, @Bilal Action: The green door opens. @Ruqayya stands in it with a phone in her hand, its screen towards camera (text added in editing: \"15 Police\"). @Zara faces her; @Bilal waits behind @Zara's shoulder. Dialogue: @Ruqayya (cold): \"You're early.\" / @Zara (steady, low): \"It was me, Khala. I took it.\" Camera: over @Zara's shoulder onto @Ruqayya, then a push-in on @Ruqayya's face; steady. Light: soft grey fog light, warm light from inside @Ruqayya's house behind her. Sound: the door creaking, the lane falling silent. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Every Rupee",
+   "card": "COMMITTEE PAYOUT DUE NOW",
+   "screenplay": "Scene 1 | EXT. | The lane, Ruqayya's door | DAY\n\nSUPER: COMMITTEE PAYOUT DUE NOW\n\nZara holds out the house deed.\n\nZARA\nOur house. Hold it till every rupee's back. And read this.\n\nShe puts Abbu's note in Ruqayya's hand. The prayer beads stop moving.\n\nRUQAYYA\nHe stood at this door fourteen years ago.\n\nZARA\nAnd you said no.\n\nRUQAYYA\n(a rough whisper)\nI've heard that no every night since.\n\nShe presses the deed back into Zara's hands.\n\nRUQAYYA\nKeep your roof. Take my turn. Hina can marry under a tent.\n\nBehind Zara, Bilal lowers his head.\n\nRUQAYYA\nNeed was never the shame, Zara. Hiding was.\n\nScene 2 | INT. | Rashid house, Ammi's room | NIGHT\n\nZara and Bilal tape two papers inside the open trunk lid: Abbu's\nyellowed note, and a fresh page in Zara's neat hand.\nINSERT: \"We took nine lakh from the committee for Ammi's heart. We will\npay back every rupee. Zara, Bilal.\"\nThey leave the lid open.\nSUPER: What would you have done?",
+   "scenes": [
+    {
+     "heading": "Scene 1 | EXT. | The lane, Ruqayya’s door | DAY",
+     "place": "The lane, Ruqayya’s door",
+     "time": "DAY",
+     "loc": "L3",
+     "keyframe": "Two-shot at a bottle-green door in a foggy Lahore lane by day: @Ruqayya (56-year-old Pakistani woman, heavy-set, square face, sharp eyes behind gold-rimmed glasses, henna-red hair under a bottle-green dupatta, maroon wool shawl, small gold earrings, wooden prayer beads in her right hand) stands in the doorway reading a yellowed handwritten note, the prayer beads still in her hand. @Zara (27-year-old Pakistani woman, slim, oval face, wheat-brown skin, tired dark eyes, black hair in a low bun, faded maroon cotton kurta, grey wool shawl, brass key on a red thread at her throat) holds out an old stamped house deed towards her; @Bilal (22-year-old Pakistani man, lean, sharp jaw, light stubble, messy short black hair, restless eyes, faded black puffer jacket over a grey hoodie, dark jeans, worn white trainers, no logos) stands behind @Zara with his head lowered. Soft grey fog light, warm light from inside the house. Raw, quiet mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "1.1",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Zara",
+        "Ruqayya"
+       ],
+       "action": "@Zara holds out the old stamped house deed to @Ruqayya, then the yellowed note.",
+       "dialogueText": "@Zara (steady, low): \"Our house. Hold it till every rupee's back. And read this.\"",
+       "dialogue": [
+        {
+         "who": "Zara",
+         "tone": "steady, low",
+         "line": "Our house. Hold it till every rupee's back. And read this.",
+         "off": false
+        }
+       ],
+       "camera": "over @Ruqayya's shoulder onto @Zara, eye level, steady.",
+       "light": "soft grey fog light, warm light from inside the house behind @Ruqayya.",
+       "sound": "the lane's morning hush, a pressure cooker whistling somewhere. No music. No subtitles.",
+       "prompt": "SHOT 1.1 | 8s | Medium close-up | @Zara, @Ruqayya Action: @Zara holds out the old stamped house deed to @Ruqayya, then the yellowed note. Dialogue: @Zara (steady, low): \"Our house. Hold it till every rupee's back. And read this.\" Camera: over @Ruqayya's shoulder onto @Zara, eye level, steady. Light: soft grey fog light, warm light from inside the house behind @Ruqayya. Sound: the lane's morning hush, a pressure cooker whistling somewhere. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.2",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya's hand, prayer beads wound round her fingers, holds Abbu's yellowed note. The beads stop moving.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "insert, static.",
+       "light": "as in SHOT 1.1.",
+       "sound": "the click of the beads stops; silence. No music. No subtitles.",
+       "prompt": "SHOT 1.2 | 8s | Insert | @Ruqayya Action: @Ruqayya's hand, prayer beads wound round her fingers, holds Abbu's yellowed note. The beads stop moving. Dialogue: none Camera: insert, static. Light: as in SHOT 1.1. Sound: the click of the beads stops; silence. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.3",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya",
+        "Zara"
+       ],
+       "action": "@Ruqayya looks up from the note, her face changing.",
+       "dialogueText": "@Ruqayya (low): \"He stood at this door fourteen years ago.\" / @Zara (off-screen, quiet): \"And you said no.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "low",
+         "line": "He stood at this door fourteen years ago.",
+         "off": false
+        },
+        {
+         "who": "Zara",
+         "tone": "off-screen, quiet",
+         "line": "And you said no.",
+         "off": true
+        }
+       ],
+       "camera": "close-up on @Ruqayya, slow push-in, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "silence. No music. No subtitles.",
+       "prompt": "SHOT 1.3 | 8s | Close-up | @Ruqayya, @Zara Action: @Ruqayya looks up from the note, her face changing. Dialogue: @Ruqayya (low): \"He stood at this door fourteen years ago.\" / @Zara (off-screen, quiet): \"And you said no.\" Camera: close-up on @Ruqayya, slow push-in, steady. Light: as in SHOT 1.1. Sound: silence. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.4",
+       "dur": 8,
+       "type": "Two-shot",
+       "chars": [
+        "Ruqayya",
+        "Zara"
+       ],
+       "action": "@Ruqayya presses the deed back into @Zara's hands and holds them there a moment.",
+       "dialogueText": "@Ruqayya (a rough whisper): \"I've heard that no every night since.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "a rough whisper",
+         "line": "I've heard that no every night since.",
+         "off": false
+        }
+       ],
+       "camera": "two-shot, eye level, steady.",
+       "light": "as in SHOT 1.1.",
+       "sound": "a pigeon cooing on the wires overhead. No music. No subtitles.",
+       "prompt": "SHOT 1.4 | 8s | Two-shot | @Ruqayya, @Zara Action: @Ruqayya presses the deed back into @Zara's hands and holds them there a moment. Dialogue: @Ruqayya (a rough whisper): \"I've heard that no every night since.\" Camera: two-shot, eye level, steady. Light: as in SHOT 1.1. Sound: a pigeon cooing on the wires overhead. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.5",
+       "dur": 8,
+       "type": "Close-up",
+       "chars": [
+        "Ruqayya"
+       ],
+       "action": "@Ruqayya takes off her gold-rimmed glasses and wipes them on her shawl, not looking at anyone.",
+       "dialogueText": "@Ruqayya (gruff, steady): \"Keep your roof. Take my turn. Hina can marry under a tent.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "gruff, steady",
+         "line": "Keep your roof. Take my turn. Hina can marry under a tent.",
+         "off": false
+        }
+       ],
+       "camera": "close-up, static. p,",
+       "light": "as in SHOT 1.1.",
+       "sound": "soft lane ambience. No music. No subtitles.",
+       "prompt": "SHOT 1.5 | 8s | Close-up | @Ruqayya Action: @Ruqayya takes off her gold-rimmed glasses and wipes them on her shawl, not looking at anyone. Dialogue: @Ruqayya (gruff, steady): \"Keep your roof. Take my turn. Hina can marry under a tent.\" Camera: close-up, static. p, Light: as in SHOT 1.1. Sound: soft lane ambience. No music. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      },
+      {
+       "id": "1.6",
+       "dur": 8,
+       "type": "Medium close-up",
+       "chars": [
+        "Ruqayya",
+        "Zara",
+        "Bilal"
+       ],
+       "action": "@Ruqayya puts her glasses back on and looks @Zara in the eye. Behind @Zara, @Bilal lowers his head.",
+       "dialogueText": "@Ruqayya (quiet, firm): \"Need was never the shame, Zara. Hiding was.\"",
+       "dialogue": [
+        {
+         "who": "Ruqayya",
+         "tone": "quiet, firm",
+         "line": "Need was never the shame, Zara. Hiding was.",
+         "off": false
+        }
+       ],
+       "camera": "over @Zara's shoulder onto @Ruqayya, @Bilal soft in the background; steady.",
+       "light": "as in SHOT 1.1, the fog thinning slightly.",
+       "sound": "soft lane ambience; one soft piano note, very low under the line. No subtitles.",
+       "prompt": "SHOT 1.6 | 8s | Medium close-up | @Ruqayya, @Zara, @Bilal Action: @Ruqayya puts her glasses back on and looks @Zara in the eye. Behind @Zara, @Bilal lowers his head. Dialogue: @Ruqayya (quiet, firm): \"Need was never the shame, Zara. Hiding was.\" Camera: over @Zara's shoulder onto @Ruqayya, @Bilal soft in the background; steady. Light: as in SHOT 1.1, the fog thinning slightly. Sound: soft lane ambience; one soft piano note, very low under the line. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    },
+    {
+     "heading": "Scene 2 | INT. | Rashid house, Ammi’s room | NIGHT",
+     "place": "Rashid house, Ammi’s room",
+     "time": "NIGHT",
+     "loc": "L1",
+     "keyframe": "Close-up of the inside of an open grey steel trunk lid at night: two papers taped side by side, a yellowed folded note with faded blue handwriting and a fresh white page with neat handwriting, as the hands of @Zara (27-year-old Pakistani woman, slim, wheat-brown skin, faded maroon cotton kurta sleeve, grey wool shawl) and @Bilal (22-year-old Pakistani man, faded black puffer jacket sleeve) press down the last strip of tape. The framed photo of @Abbu (man in his late forties in an old framed photo, thick black moustache, kind creased eyes, side-parted black hair, white shalwar kameez, slight smile, faded colours) on the wall above. Single warm bare bulb, cold blue fog light from a barred window on the left. Quiet, resolved mood. Photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade. No text.",
+     "shots": [
+      {
+       "id": "2.1",
+       "dur": 8,
+       "type": "Insert",
+       "chars": [
+        "Zara",
+        "Bilal",
+        "Abbu"
+       ],
+       "action": "@Zara's and @Bilal's hands tape two papers inside the open trunk lid: Abbu's yellowed note and a fresh page in neat handwriting (text added in editing: \"We took nine lakh from the committee for Ammi's heart. We will pay back every rupee. Zara, Bilal.\"). They take their hands away and leave the lid open beneath @Abbu's photo.",
+       "dialogueText": "none",
+       "dialogue": [],
+       "camera": "insert on the two notes, then a slow pull-back to reveal the open trunk under the photo; steady.",
+       "light": "single warm bare bulb overhead, blue fog light from the left.",
+       "sound": "tape tearing, then quiet room tone; the soft piano fades out. No subtitles.",
+       "prompt": "SHOT 2.1 | 8s | Insert | @Zara, @Bilal, @Abbu Action: @Zara's and @Bilal's hands tape two papers inside the open trunk lid: Abbu's yellowed note and a fresh page in neat handwriting (text added in editing: \"We took nine lakh from the committee for Ammi's heart. We will pay back every rupee. Zara, Bilal.\"). They take their hands away and leave the lid open beneath @Abbu's photo. Dialogue: none Camera: insert on the two notes, then a slow pull-back to reveal the open trunk under the photo; steady. Light: single warm bare bulb overhead, blue fog light from the left. Sound: tape tearing, then quiet room tone; the soft piano fades out. No subtitles. Style: photorealistic, cinematic, vertical 9:16, 35mm film look, muted winter colour grade."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "genre": "Family drama with a ticking clock; restrained and tense, warm at the very end",
+ "thumbnail": "@Zara in close-up, a yellowed folded note pressed to her chest, a brass key on a red thread at her throat; behind her, out of focus, the open steel trunk full of banknotes. Text added in editing: “48 HOURS. NINE LAKH.”"
+}
