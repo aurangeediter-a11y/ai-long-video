@@ -11,4 +11,13 @@ Paste a script (English or French) or story code, and get one finished MP4: anim
 
 The voice model (92 MB) and speech reader are loaded from the `reel-maker` repository's site the first time, then the model is kept on the device.
 
-Credits: three.js (MIT), mp4-muxer (MIT), Fredoka font (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, loaded from reel-maker), ONNX Runtime Web (MIT).
+## Installing
+
+It is an installable web app (PWA) with its own icon and window. It works without internet after "Save for offline use" in the Install window. It must be served over https.
+
+- Android: Install app button, or Chrome menu. iPhone and iPad: Safari, Share, Add to Home Screen (iOS 16.4 or newer).
+- Windows: Edge or Chrome. Mac: Chrome, Edge, or Safari on macOS Sonoma or newer (File, Add to Dock).
+- Older Safari has no sound encoder or streaming file writes: `lib/aac-worker.js` and `lib/file-worker.js` stand in.
+- When files change, raise the version names in `sw.js`.
+
+Credits: three.js (MIT), mp4-muxer (MIT), Fredoka font (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, loaded from reel-maker), ONNX Runtime Web (MIT). AAC encoder from @mediabunny/aac-encoder (MPL-2.0, with FFmpeg parts under LGPL-2.1; see `lib/aac-*`).
