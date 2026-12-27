@@ -1,0 +1,46 @@
+TITLE: Et si la montre de ton grand-père arrêtait le temps ?
+LANGUAGE: fr
+MUSIC: tense
+
+[bedroom, night, wide, zoom in]
+hero: center right, hold, sad, holding watch
+SAY: Et si ton grand-père te laissait une vieille montre, capable d'arrêter le temps pendant dix secondes ?
+
+[object watch, night, zoom in]
+EFFECT: freeze middle
+SAY: Tu appuies une seule fois. Et le monde entier se fige.
+
+[kitchen, day, medium, pan right]
+hero: left, reach, smirk
+mum: right, shock, stays frozen
+EFFECT: glass falls, freeze middle
+SAY: Au début, tu l'utilises pour de petites choses.
+hero says (smirk): Je l'ai ! Elle ne saura jamais rien.
+
+[living, night, medium, zoom in]
+mum: left, stand, worried
+hero: right, stand, neutral
+mum says (worried): Où as-tu trouvé cette montre ?
+hero says: C'est papi qui me l'a donnée. Pourquoi ?
+mum says (scared): Écoute-moi bien. N'appuie jamais deux fois.
+hero says (shock): Et si j'appuie deux fois, il se passe quoi ?
+
+[street, day, wide, pan left]
+girl: center left, stand, happy
+hero: right, shock, shock
+EFFECT: truck comes
+SAY: Puis un matin, un camion perd ses freins, juste devant une petite fille.
+hero says (shock): Attention ! Recule !
+
+[street, day, close, zoom in]
+hero: center, press, determined, holding watch
+EFFECT: truck near, freeze start, countdown 10
+SAY: Tu n'as pas le choix. Tu appuies sur le bouton, deux fois.
+
+[street, day, wide, zoom in]
+hero: left, stand, shock
+grandpa: right, walk, smirk, enters right
+EFFECT: frozen
+SAY: Mais dans la rue silencieuse, quelqu'un d'autre bouge.
+hero says (shock): Papi ? Mais, tu es mort !
+grandpa says (smirk): Pas mort, mon garçon. J'attendais simplement, entre deux secondes.

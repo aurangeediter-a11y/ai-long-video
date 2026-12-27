@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story Cartoon Maker</title><meta name="theme-color" content="#2a1d47"><link rel="icon" href="../icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Fredoka;src:url(lib/fredoka.woff2);font-weight:300 700;font-display:swap}
+:root{--ink:#2a1d47;--paper:#f3f1fa;--card:#fff;--line:#d9d3ea;--mute:#665c82;--sun:#ffcf3f;--go:#e8621a;--goh:#cf5210;--sky:#3f73d0;--bad:#b3263a;--field:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#f1edff;--paper:#171126;--card:#221a38;--line:#40345f;--mute:#b5a9d6;--field:#1b142d;--sky:#8fb4ff;--bad:#ff8c9b}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#2a1d47;color:#fff;padding:14px 16px}header div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font:700 clamp(1.05rem,4.6vw,1.4rem)/1.1 Fredoka,sans-serif;margin:0;flex:1 1 0}header .b,header button{padding:8px 12px;white-space:nowrap}header a,header button{color:#fff;background:#ffffff1f;border:0;text-decoration:none}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:940px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}h2{font:600 1.1rem/1.2 Fredoka,sans-serif;margin:0 0 10px}
+button,.b,select,input{font:inherit;min-height:44px;border-radius:10px}button,.b{border:1px solid var(--line);background:transparent;color:inherit;padding:8px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:hover,.b:hover{border-color:var(--sky)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.go{background:var(--go);border-color:var(--go);color:#fff;font:700 1.15rem Fredoka,sans-serif;width:100%;min-height:56px}.go:hover{background:var(--goh)}
+textarea{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--field);color:inherit;padding:12px;font:14.5px/1.55 ui-monospace,Consolas,monospace}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.info{color:var(--mute);font-size:.92rem;margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}label{font-size:.88rem;font-weight:600;display:grid;gap:4px}select{border:1px solid var(--line);background:var(--field);color:inherit;padding:6px 10px;width:100%}
+.warn{border-left:4px solid var(--sun);padding:6px 12px;margin:10px 0;font-size:.92rem;max-height:190px;overflow:auto}.warn p{margin:4px 0}.err{border-left-color:var(--bad);color:var(--bad);font-weight:600}
+#stage{width:100%;aspect-ratio:16/9;background:#1a1230;border-radius:10px;display:block}progress{width:100%;height:14px;accent-color:var(--go)}#say{font-weight:600;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+#board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:560px;overflow:auto;padding:3px}#board button{display:block;text-align:left;padding:0;overflow:hidden;font-weight:400;font-size:.8rem;line-height:1.35;min-height:0}#board img{width:100%;aspect-ratio:16/9;display:block;background:#1a1230}#board span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 8px 8px}#board b{color:var(--sky)}
+video{width:100%;border-radius:10px;background:#000}dialog{border:0;border-radius:14px;padding:0;width:min(820px,94vw);max-height:88vh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#120b22b0}dialog .top{position:sticky;top:0;background:var(--card);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}dialog h2{flex:1;margin:0}#gtext{white-space:pre-wrap;padding:16px;margin:0;font:14px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+</style></head><body>
+<header><div><h1>Story Cartoon Maker</h1><button id="bGuide">Guide</button><a class="b" href="../">Other tools</a></div></header>
+<main>
+<section><h2>Your script or story code</h2>
+<textarea id="src" spellcheck="false" aria-label="Your script or story code" placeholder="Paste a script here, in English or French. Characters speak when you write:
+
+Mum: Where were you last night?
+You: I was training.
+
+Or paste story code written with the Guide."></textarea>
+<p class="info" id="info">Paste a script to begin.</p>
+<div class="row"><button id="bCode" disabled>Turn into story code</button><button id="bEn">English example</button><button id="bFr">French example</button><button id="bClear">Clear</button></div>
+<div id="warn" class="warn" hidden></div>
+<div class="opts"><label>Language<select id="lang"><option value="auto">Automatic</option><option value="en">English</option><option value="fr">French</option></select></label>
+<label>Narrator<select id="voice"></select></label><label>Speaking pace<select id="speed"><option value="0.92">Slow</option><option value="1" selected>Normal</option><option value="1.1">Fast</option></select></label>
+<label>Main character<select id="lead"><option value="hero">Boy hero</option><option value="heroine">Girl hero</option></select></label>
+<label>Video quality<select id="q"><option value="1080">Full HD 1080p</option><option value="720">720p, faster</option></select></label><label>Subtitles<select id="subs"><option value="1">On</option><option value="0">Off</option></select></label><label>Music volume<select id="mus"><option value="0.6">Low</option><option value="1" selected>Normal</option><option value="0">Off</option></select></label></div>
+<button class="go" id="bGo" disabled>Make video</button></section>
+<section><h2 id="rt">Preview</h2><canvas id="stage" width="1280" height="720"></canvas><video id="vid" controls playsinline hidden></video>
+<div id="run" hidden><p id="say" role="status"></p><progress id="bar" max="1" value="0"></progress><p class="info">Keep this page open and on screen. If you stop, finished voices are kept.</p><button id="bStop">Stop</button></div>
+<div class="row" id="done" hidden><a class="b go" id="dl" style="width:auto;flex:1">Save video</a><button id="bShare" hidden>Share</button></div>
+<div class="row"><button id="bPrev" disabled>Show scenes</button></div><div id="board"></div></section></main>
+<dialog id="gd"><div class="top"><h2>Guide</h2><button id="gAI">Copy for ChatGPT</button><button id="gCopy">Copy guide</button><button id="gX">Close</button></div><p class="info" style="padding:0 16px">"Copy for ChatGPT" copies this guide together with your script and asks for finished story code with dialogue.</p><pre id="gtext">Loading</pre></dialog>
+<script src="lib/mp4-muxer.js"></script><script type="module" src="app.js"></script></body></html>

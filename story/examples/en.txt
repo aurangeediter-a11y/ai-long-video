@@ -1,0 +1,46 @@
+TITLE: What if your grandfather's watch could stop time?
+LANGUAGE: en
+MUSIC: tense
+
+[bedroom, night, wide, zoom in]
+hero: center right, hold, sad, holding watch
+SAY: What if your grandfather left you an old watch, that could stop time for ten seconds?
+
+[object watch, night, zoom in]
+EFFECT: freeze middle
+SAY: You press the button once. And the whole world freezes.
+
+[kitchen, day, medium, pan right]
+hero: left, reach, smirk
+mum: right, shock, stays frozen
+EFFECT: glass falls, freeze middle
+SAY: At first, you use it for small things.
+hero says (smirk): Got it! She will never know.
+
+[living, night, medium, zoom in]
+mum: left, stand, worried
+hero: right, stand, neutral
+mum says (worried): Where did you get that watch?
+hero says: Grandpa gave it to me. Why?
+mum says (scared): Listen to me. Never press it twice.
+hero says (shock): What happens if I press it twice?
+
+[street, day, wide, pan left]
+girl: center left, stand, happy
+hero: right, shock, shock
+EFFECT: truck comes
+SAY: Then one morning, a truck loses its brakes, right in front of a little girl.
+hero says (shock): Hey! Watch out!
+
+[street, day, close, zoom in]
+hero: center, press, determined, holding watch
+EFFECT: truck near, freeze start, countdown 10
+SAY: You have no choice. You press the button, twice.
+
+[street, day, wide, zoom in]
+hero: left, stand, shock
+grandpa: right, walk, smirk, enters right
+EFFECT: frozen
+SAY: But in the silent street, someone else is moving.
+hero says (shock): Grandpa? But, you are dead!
+grandpa says (smirk): Not dead, my boy. I was only waiting, between two seconds.

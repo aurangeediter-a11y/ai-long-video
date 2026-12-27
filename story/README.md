@@ -1,18 +1,14 @@
-# Story engine (sample stage)
+# Story Cartoon Maker
 
-Turns a scene file into a 1080p "What if you..." cartoon: outlined 2D characters inside 3D sets, all drawn in code. No AI images are needed.
+Paste a script (English or French) or story code, and get one finished MP4: animated characters who talk to each other with their own voices and moving lips, 3D places, music, effects and subtitles. Everything runs in Chrome or Edge on a phone or Windows computer. No AI images, no paid keys.
 
-- `sample.json`: the scene file (set, camera shot, characters, poses, emotions, English and French narration).
-- `characters.js`: characters, faces and poses. `sets.js`: bedroom, kitchen, street, watch close-up, truck.
-- `engine.js`: `Film.draw(t)` paints the exact frame for time `t`.
-- `tools/voice.mjs`: narration with the Kokoro voice. `tools/mix.py`: music, effects and final sound. `tools/render.mjs`: MP4 frames.
+- `GUIDE.md`: the story code format. It can be given to ChatGPT, Gemini or Claude.
+- `script.js`: reads story code, and turns a plain script into story code.
+- `voice.js`: a separate voice for each character (Kokoro-82M). `lips.js`: mouth shapes from the spoken sounds and their loudness.
+- `characters.js`: faces, poses, gestures. `sets.js`: 3D places. `engine.js`: draws the exact frame for any moment.
+- `audio.js`: original music and effects made in code. `export.js`: writes the MP4.
+- `tools/make.mjs`: runs the app without a window, for tests.
 
-Values a scene can use:
-- `set`: bedroom, kitchen, street, watch. `time`: day, night. `shot`: wide, medium, close, insert. `move`: in, out, left, right.
-- `pose`: stand, hold, press, reach, shock, wave, run, walk.
-- `emotion`: neutral, happy, sad, shock, determined, smirk, worried.
-- `freezeAt` (0 to 1) stops time inside a scene; `frozen` starts it already stopped.
+The voice model (92 MB) and speech reader are loaded from the `reel-maker` repository's site the first time, then the model is kept on the device.
 
-Not built yet: the app page where a plain script is pasted, automatic scene planning, and export in the browser.
-
-Credits: three.js (MIT), Fredoka font (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, used from the reel-maker repository).
+Credits: three.js (MIT), mp4-muxer (MIT), Fredoka font (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, loaded from reel-maker), ONNX Runtime Web (MIT).
