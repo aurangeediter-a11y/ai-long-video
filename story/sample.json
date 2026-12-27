@@ -1,0 +1,36 @@
+{
+ "title": {"en":"What if your grandfather's watch could stop time?","fr":"Et si la montre de ton grand-père arrêtait le temps ?"},
+ "voice": {"en":"am_michael","fr":"ff_siwis"},
+ "cast": {
+  "hero":   {"skin":"#ffd9b0","hair":"tuft","hairCol":"#3b2a58","top":"#f28c28","trim":"#ffe3a8","legs":"#35506e","shoe":"#d94747","scale":1},
+  "mum":    {"skin":"#f6c79b","hair":"bun","hairCol":"#7a3b22","top":"#2fa08a","trim":"#d5f5e6","legs":"#5d3f78","shoe":"#3b2a58","scale":1.08},
+  "girl":   {"skin":"#e9ad7c","hair":"pigtails","hairCol":"#2d1e2f","top":"#e95f8f","trim":"#fff0b8","legs":"#6e62c4","shoe":"#ffffff","scale":0.68},
+  "grandpa":{"skin":"#ffd9b0","hair":"old","hairCol":"#e9ecf2","top":"#7b5a43","trim":"#d8c3a0","legs":"#4b4f5e","shoe":"#2f2734","scale":1.04}
+ },
+ "scenes": [
+  {"set":"bedroom","time":"night","shot":"wide","move":"in","actors":[{"who":"hero","x":0.55,"z":0.6,"pose":"hold","prop":"watch","emotion":"sad","look":0.25}],
+   "en":"What if your grandfather left you an old watch, that could stop time for ten seconds?",
+   "fr":"Et si ton grand-père te laissait une vieille montre, capable d'arrêter le temps pendant dix secondes ?"},
+  {"set":"watch","time":"night","shot":"insert","move":"in","freezeAt":0.55,"sfx":["tick"],
+   "en":"You press the button once. Tick. And the whole world freezes.",
+   "fr":"Tu appuies une seule fois. Tic. Et le monde entier se fige."},
+  {"set":"kitchen","time":"day","shot":"medium","move":"right","freezeAt":0.5,"glass":true,"actors":[{"who":"mum","x":1.15,"z":0.1,"pose":"shock","emotion":"shock","look":-0.8,"still":true},{"who":"hero","x":-0.75,"z":0.5,"pose":"reach","emotion":"smirk","look":0.8}],
+   "en":"At first, you use it for small things. You catch a glass before your mother sees it break.",
+   "fr":"Au début, tu l'utilises pour de petites choses. Tu rattrapes un verre avant que ta mère ne le voie se briser."},
+  {"set":"street","time":"day","shot":"wide","move":"left","truck":"drive","sfx":["horn"],"actors":[{"who":"girl","x":1.7,"z":2.1,"pose":"stand","emotion":"happy","look":0.5},{"who":"hero","x":3.6,"z":2.9,"pose":"shock","emotion":"shock","look":-0.8}],
+   "en":"Then one morning, a truck loses its brakes, right in front of a little girl.",
+   "fr":"Puis un matin, un camion perd ses freins, juste devant une petite fille."},
+  {"set":"street","time":"day","shot":"close","move":"in","focus":[0,1.35,3.2],"freezeAt":0.3,"truck":"near","count":[10,9,8],"actors":[{"who":"hero","x":0,"z":3.2,"pose":"press","prop":"watch","emotion":"determined","look":-0.3}],
+   "en":"You press the button. Ten seconds. Nine. Eight.",
+   "fr":"Tu appuies sur le bouton. Dix secondes. Neuf. Huit."},
+  {"set":"street","time":"day","shot":"medium","move":"right","focus":[2.5,1.0,3],"frozen":true,"truck":"near","actors":[{"who":"girl","x":3.3,"z":3.15,"pose":"stand","emotion":"shock","look":-0.5,"still":true,"slide":[-1.2,0]},{"who":"hero","x":2.3,"z":3.2,"pose":"run","emotion":"determined","look":0.9,"slide":[-1.2,0]}],
+   "en":"You push her to safety, just in time. But the watch does not start again.",
+   "fr":"Tu la mets à l'abri, juste à temps. Mais la montre ne repart pas."},
+  {"set":"street","time":"day","shot":"wide","move":"in","focus":[3.3,1.2,1],"frozen":true,"truck":"near","actors":[{"who":"grandpa","x":4.3,"z":0.2,"pose":"walk","emotion":"smirk","look":-0.5,"slide":[1.6,-1.2]},{"who":"hero","x":2.7,"z":3.2,"pose":"stand","emotion":"shock","look":0.9}],
+   "en":"And in the silent street, someone else is moving.",
+   "fr":"Et dans la rue silencieuse, quelqu'un d'autre bouge."},
+  {"set":"street","time":"day","shot":"close","move":"in","focus":[0,1.4,2.4],"frozen":true,"tail":1.6,"sfx":["hit"],"actors":[{"who":"grandpa","x":0,"z":2.4,"pose":"wave","emotion":"smirk","look":0.1}],
+   "en":"It is your grandfather.",
+   "fr":"C'est ton grand-père."}
+ ]
+}
