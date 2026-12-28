@@ -46,5 +46,5 @@ async function attempt(film,voices,{fps=24,bitrate,music=1,progress,stopped},n){
     const f=new VideoFrame(film.c.canvas,{timestamp:Math.round(i/fps*1e6),duration:Math.round(1e6/fps)});try{ve.encode(f,{keyFrame:i%(fps*2)===0})}finally{f.close()}
     if(i%fps===0)sound(Math.min(tot,(i/fps+1)*SR));if(ve.encodeQueueSize>6)await until(()=>ve.encodeQueueSize<=3);if(ao.busy())await until(()=>!ao.busy());if(i%4===0){tell(i+1);await tick()}}
    sound(tot);await ve.flush()}
-  await ao.flush();if(err)throw err;if(stopped())throw Object.assign(new Error('Stopped'),{stopped:1});mux.finalize();await chain;if(err)throw err;const x={codec:vc[0],audio:ao.kind,helpers:n,seconds:(performance.now()-t0)/1e3};if(fh){await fh.close();return{blob:await fh.file(),file:fh.name,...x}}return{blob:new Blob([target.buffer],{type:'video/mp4'}),...x}}
+  await ao.flush();if(err)throw err;if(stopped())throw Object.assign(new Error('Stopped'),{stopped:1});mux.finalize();await chain;if(err)throw err;const x={length:TL.total,codec:vc[0],audio:ao.kind,helpers:n,seconds:(performance.now()-t0)/1e3};if(fh){await fh.close();return{blob:await fh.file(),file:fh.name,...x}}return{blob:new Blob([target.buffer],{type:'video/mp4'}),...x}}
  catch(e){over=true;if(fh)await fh.drop();throw e}finally{over=true;if(ve&&ve.state!=='closed')ve.close();if(ao)ao.close()}}
