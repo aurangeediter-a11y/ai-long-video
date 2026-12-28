@@ -3,9 +3,9 @@ import {OUTDOOR} from './sets.js';
 const sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},DT=1/60,WALK=1.12,RUN=2.5;
 export const zone=s=>s.vehicle?2.9:s.set==='street'?4.3:OUTDOOR.includes(s.set)?1.3:.5;
 // how far the camera stands: close enough for large characters, far enough that everybody fits
-export const reach=d=>{if(d.vehicle)return d.shot==='wide'?6.5:4.7;const A=d.actors,c=mid(d),w=A.length?Math.max(...A.map(a=>Math.max(Math.abs(a.x-c),a.go==='to'?Math.abs(a.to-c):0,a.go==='pace'?Math.abs(a.x-c)+.75:0)))+.72:0;const walks=A.some(a=>a.enter||a.leave||a.go||a.pose==='walk'||a.pose==='run'||a.pose==='sit'||a.pose==='cheer');return Math.max(d.shot==='wide'?4.7:walks?3.9:3.05,w/.5777)};
+export const reach=d=>{if(d.actors.some(a=>a.pose==='hang'))return 4.9;if(d.vehicle)return d.shot==='wide'?5.7:4.3;const A=d.actors,c=mid(d),w=A.length?Math.max(...A.map(a=>Math.max(Math.abs(a.x-c),a.go==='to'?Math.abs(a.to-c):0,a.go==='pace'?Math.abs(a.x-c)+.75:0)))+.72:0;const walks=A.some(a=>a.enter||a.leave||a.go||a.pose==='walk'||a.pose==='run'||a.pose==='sit'||a.pose==='cheer'||a.pose==='hang');return Math.max(d.shot==='wide'?3.95:walks?3.5:2.75,w/.5777)};
 // how high the camera looks: at the chest when it is close, lower for children
-export const aim=(d,P)=>{const r=reach(d),A=d.actors,h=A.length?Math.max(...A.map(a=>P.cast[a.who].scale||1)):1;return ['control','library'].includes(d.set)?1.32:Math.max(.75,Math.min(1.3,1.98*h-(r+.5)*.27))};
+export const aim=(d,P)=>{const r=reach(d),A=d.actors,h=A.length?Math.max(...A.map(a=>P.cast[a.who].scale||1)):1;return d.actors.some(a=>a.pose==='hang')?1.36:['control','library'].includes(d.set)?1.32:Math.max(.75,Math.min(1.3,1.98*h-(r+.5)*.27))};
 // half the visible width at an actor's depth, and the middle of the picture
 const half=(d,a)=>Math.tan(Math.PI/10)*16/9*(reach(d)+zone(d)-a.z);const mid=d=>d.actors.length?d.actors.reduce((s,a)=>s+a.x,0)/d.actors.length*.6:0;
 const speed=(run,s)=>(run?RUN:WALK)*(.55+.45*s),cycle=(run,s)=>(run?1.886:1.1)*s;

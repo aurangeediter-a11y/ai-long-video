@@ -48,7 +48,7 @@ Ready to use, each with their own voice: hero, heroine, mum, dad, grandma, grand
 Character line: `name: position, pose, feeling, extras`
 
 - **Position:** far left, left, center left, center, center right, right, far right. Add `back` to stand further away.
-- **Pose:** stand, hold, press, reach, point, shock, wave, cheer, think, lift, push, fall, sit, talk, run, walk
+- **Pose:** stand, hold, press, reach, point, shock, wave, cheer, think, lift, push, fall, sit, talk, run, walk, hang (pull-ups on a bar)
 - **Feeling:** neutral, happy, laugh, sad, cry, angry, scared, worried, shock, determined, smirk, tired
 - **Object in hand:** `holding phone`. Objects: watch, phone, money, box, gift, cup, book, letter, key, weight, bag, ball, trophy, food, pill, heart, bulb, clock
 - **Movement:** enters left, enters right, leaves left, leaves right, walk (or walks left, walks right), run (or runs left, runs right), walks to center (any position), comes forward, walks away, steps back, paces
@@ -90,9 +90,11 @@ CHARACTER marc: like=man, hair=curly black, top=green, skin=dark, size=teen
 ```
 
 - **like:** any ready character. The new one starts from that look and gets a different voice.
-- **hair:** tuft, bun, pigtails, long, short, curly, cap, old, granny, bald, plus a colour (black, brown, blonde, ginger, red, grey, white, purple, blue, pink)
+- **hair:** tuft, bun, pigtails, long, short, curly, cap, old, granny, bald, ball (round white head like the hero), plus a colour (black, brown, blonde, ginger, red, grey, white, purple, blue, pink)
 - **top, legs, shoes:** red, orange, yellow, green, teal, blue, navy, purple, pink, brown, black, white, grey, beige, or a code like #ff8800
 - **skin:** light, tan, brown, dark. **size:** child, teen, adult, tall
+- **body:** man, woman, big, old, thin, strong. **wear:** shirt, jacket, suit, dress, tee, polo, tank, coat, uniform
+- **beard, moustache, glasses:** yes or no
 
 Then use `marc:` and `marc says:` in your scenes.
 
