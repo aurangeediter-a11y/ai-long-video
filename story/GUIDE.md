@@ -49,6 +49,7 @@ Character line: `name: position, pose, feeling, extras`
 
 - **Position:** far left, left, center left, center, center right, right, far right. Add `back` to stand further away.
 - **Pose:** stand, hold, press, reach, point, shock, wave, cheer, think, lift, push, fall, sit, talk, run, walk, hang (pull-ups on a bar)
+  - Doing something: sleep (lies in bed under a cover), eat, drink, call (on the phone), read, write, cook, pray, dance, jump, clap, knock, fight, hide, hug, yawn, search, listen, shiver, weep, pick, faint
 - **Feeling:** neutral, happy, laugh, sad, cry, angry, scared, worried, shock, determined, smirk, tired
 - **Object in hand:** `holding phone`. Objects: watch, phone, money, box, gift, cup, book, letter, key, weight, bag, ball, trophy, food, pill, heart, bulb, clock
 - **Movement:** enters left, enters right, leaves left, leaves right, walk (or walks left, walks right), run (or runs left, runs right), walks to center (any position), comes forward, walks away, steps back, paces
@@ -56,6 +57,17 @@ Character line: `name: position, pose, feeling, extras`
   - `steps back` suits fear or surprise, `paces` suits worry, `walks away` turns the back to the viewer.
 - **Looking:** looks left, looks right, looks front. Characters already turn to whoever is speaking.
 - **When time stops:** `stays frozen` turns that character grey and still.
+
+## People do what the words say
+
+You do not have to write an action for every scene. When a line says it, the character does it at that very word, in all four languages:
+
+- `SAY: You lie down and fall asleep.` The hero walks to the bed, lies down and is covered.
+- `mum says: Wake up!` The hero starts the scene in bed and sits up.
+- `mum says: Sit down and eat.` The hero sits and eats.
+- `hero says: I will call the police.` The hero takes the phone to the ear.
+
+It works best when the sentence names who does it ("you", "I", "mum") and is short. "You do **not** sleep" and questions such as "Did you sleep?" are not acted out. There is a bed in the bedroom and the hospital, and a sofa in the living room. Outdoors the person lies on the ground, elsewhere they doze on a chair. To choose the action yourself, write it in the character line: `hero: left, sleep`.
 
 ## Speaking
 

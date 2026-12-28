@@ -27,7 +27,7 @@ function hand(c,[x,y],col,ang=0,kind=0,side=1,size=1){c.save();c.translate(x,y);
   inked(c,T,O*.82);flat(c,T,col);patch(c,c=>c.ellipse(side*2.6,-5,2.6,5,0,0,TAU),shade(col,-.14));for(const[a,b,d,e]of L)line(c,c=>{c.moveTo(a,b);c.lineTo(d,e)},.85);c.restore()}
 export const EMO={
  angry:{brow:[4,.5],lid:.2,mouth:'grit'},scared:{brow:[-6,-.4],lid:0,mouth:'wavy',eye:1.2},tired:{brow:[1,-.2],lid:.48,mouth:'flat'},cry:{brow:[-1,-.45],lid:.3,mouth:'sad',tear:1},laugh:{brow:[-5,-.1],lid:.92,mouth:'smile'},
- neutral:{brow:[0,0],lid:.08,mouth:'flat'},happy:{brow:[-3,-.12],lid:0,mouth:'smile'},sad:{brow:[-1,-.38],lid:.28,mouth:'sad'},
+ asleep:{brow:[1,-.1],lid:1,mouth:'flat'},neutral:{brow:[0,0],lid:.08,mouth:'flat'},happy:{brow:[-3,-.12],lid:0,mouth:'smile'},sad:{brow:[-1,-.38],lid:.28,mouth:'sad'},
  shock:{brow:[-8,-.15],lid:0,mouth:'o',eye:1.15},determined:{brow:[3,.34],lid:.16,mouth:'firm'},smirk:{brow:[0,.12],lid:.34,mouth:'smirk'},worried:{brow:[-3,-.3],lid:0,mouth:'wavy'}};
 /* ---------- head ---------- units: chin at 22, top of the skull at -24, half width 17. l: -1 looks left .. 1 looks right */
 const JAW={m:[12.6,15,8],f:[10.8,14,4.6],w:[14.6,14.5,10],k:[12.4,14,6.5],o:[11.8,15.5,6.4]};
@@ -154,6 +154,32 @@ function pose(name,tt,dir,br,prop){const P={fl:[-13,-4],fr:[13,-4],hl:[-31,-55+b
    case'shock':P.hl=[-43+Math.sin(tt*17)*.8,-127+br*2];P.hr=[43+Math.sin(tt*19)*.8,-127-br*2];P.ol=P.or=1;P.al=-.35;P.ar=.35;P.lean=-dir*.06;break;
    case'wave':{const w=Math.sin(tt*8.5)*.34;P.hr=[60+w*17,-124-Math.abs(w)*4];P.or=1;P.ar=.15+w;P.lean=-.03;break}
    case'hang':{const u=.5-.5*Math.cos(tt*2.1),k=u*u*(3-2*u);P.bob=-32-k*26;P.fl=[-7,-34-k*24+Math.sin(tt*1.7)*2];P.fr=[7,-32-k*24-Math.sin(tt*1.7)*2];P.lean=Math.sin(tt*1.05)*.02;break}
+   case'i0':P.hl=[13,-85+br];P.hr=[-13,-80+br];P.bob=1;break;
+   case'i1':P.hl=[-21,-68];P.al=-.4;P.lean=.03;P.fr=[17,-4];break;
+   case'i2':P.hl=[-3,-60+br];P.hr=[5,-61+br];break;
+   case'i3':P.hr=[21,-103+Math.sin(tt*7)*1.5];P.lean=-.03;break;
+   case'sleep':case'faint':case'drop':P.hl=[-29,-54];P.hr=[29,-54];P.fl=[-9,-4];P.fr=[9,-4];if(name==='drop')P.hr=[16,-104],P.ar=-.3;break;
+   case'doze':P.hl=[-20,-58+br];P.hr=[20,-58+br];P.lean=.05*Math.sin(tt*.9);break;
+   case'eat':{const q=Math.sin(tt*2.4),u=sm(q*1.4+.5);P.hr=[13-u*2,-80-u*27];P.hl=[-13,-76+br];break}
+   case'drink':{const u=sm(Math.sin(tt*1.5-.6)*1.8+.7);P.hr=[14-u*2,-84-u*22];P.ar=-.2*u;P.hl=[-28,-58];P.lean=-.03*u;break}
+   case'call':P.hr=[23,-117+br*.5];P.hl=[-15,-74+br];P.lean=.025*Math.sin(tt*1.1);break;
+   case'read':P.hl=[-9,-84+br];P.hr=[14,-86+br];break;
+   case'write':P.hl=[-9,-78+br*.5];P.hr=[12+Math.sin(tt*9)*3+Math.sin(tt*1.1)*3,-82+Math.cos(tt*11)*1.6];break;
+   case'weep':{const u=Math.sin(tt*9)*1.4;P.hl=[-12,-113+u];P.hr=[12,-113+u];P.lean=.07;P.bob=4+Math.abs(Math.sin(tt*4.5))*2.4;break}
+   case'pray':P.hl=[-20,-86+br*.5];P.hr=[20,-86+br*.5];P.ol=P.or=1;P.al=-.25;P.ar=.25;P.lean=.02*Math.sin(tt*.8);break;
+   case'dance':{const q=tt*6.4,s=Math.sin(q/2),b=Math.abs(Math.sin(q/2));P.bob=-b*7;P.lean=s*.12;P.hl=[-40-s*8,-92-s*34];P.hr=[40-s*8,-92+s*34];P.ol=P.or=1;P.al=-.5;P.ar=.5;P.fl=[-14-s*4,-4-Math.max(0,s)*12];P.fr=[14-s*4,-4-Math.max(0,-s)*12];break}
+   case'jump':{const u=(tt*1.5)%1,h=u<.22?0:Math.sin(Math.PI*(u-.22)/.78),q=u<.22?Math.sin(Math.PI*u/.22):0;P.bob=-h*30+q*10;P.fl=[-11,-4-h*36];P.fr=[11,-4-h*30];P.hl=[-34-h*8,-62-h*62];P.hr=[34+h*8,-62-h*62];P.ol=P.or=1;P.al=-.4;P.ar=.4;break}
+   case'clap':{const u=Math.abs(Math.sin(tt*9));P.hl=[-4-u*15,-92];P.hr=[4+u*15,-92];P.ol=P.or=3;P.al=.3;P.ar=-.3;P.bob=-u*1.5;break}
+   case'knock':{const u=Math.max(0,Math.sin(tt*11))*(tt*1.1%1<.62?1:0);side(q=>[q*(42+u*9),-108],0,0);P.ol=P.or=0;P.lean=dir*.05;if(dir>0)P.hl=[-29,-58];else P.hr=[29,-58];break}
+   case'fight':{const q=(tt*2.3)%2,j=q<1?Math.sin(Math.PI*q)**3:0,z=q>=1?Math.sin(Math.PI*(q-1))**3:0,A=[dir*(17+j*46),-98-j*5],B=[dir*(9+z*52),-92-z*8];if(dir>0){P.hr=A;P.hl=B}else{P.hl=A;P.hr=B}P.lean=dir*(.06+.1*Math.max(j,z));P.bob=2-Math.abs(Math.sin(tt*7))*2.5;P.fl[0]-=5;P.fr[0]+=5;break}
+   case'hide':P.bob=30;P.lean=dir*.06;P.fl=[-17,-4];P.fr=[17,-4];P.hl=[-17,-121+Math.sin(tt*23)*.6];P.hr=[17,-121-Math.sin(tt*21)*.6];break;
+   case'hug':P.lean=dir*.07;P.hl=[dir*40-6,-92];P.hr=[dir*40+6,-100];P.bL=P.bR=dir;break;
+   case'yawn':{const u=sm(Math.sin(tt*1.3-.4)*1.6+.6);P.hl=[-34-u*4,-60-u*78];P.hr=[14-u*2,-66-u*41];P.ol=u>.6?1:0;P.al=-.2;P.lean=-.05*u;P.bob=-u*2;break}
+   case'search':P.hr=[17,-124+br*.4];P.ar=-1.2;P.hl=[-30,-60];P.lean=.05*Math.sin(tt*1.5);break;
+   case'listen':P.hr=[25,-114+br*.4];P.or=1;P.ar=-.2;P.hl=[-29,-58];P.lean=.09;break;
+   case'shiver':{const u=Math.sin(tt*38)*.9;P.hl=[13+u,-88];P.hr=[-13+u,-82];P.bob=4+Math.sin(tt*31)*.6;P.fl[0]=-8;P.fr[0]=8;break}
+   case'cook':P.hl=[-20,-74];P.hr=[14+Math.cos(tt*4.5)*8,-78+Math.sin(tt*4.5)*3];P.lean=.03;break;
+   case'pick':{const u=sm(Math.sin(Math.min(tt,1.9)*1.65)*1.5);P.bob=u*26;P.lean=dir*.5*u;P.fl=[-15,-4];P.fr=[15,-4];side(q=>[q*(30+u*8),-55+u*12],0,0);P.ol=P.or=0;break}
    case'cheer':{const j=Math.abs(Math.sin(tt*5.4));P.bob=-j*15;P.hl=[-41+Math.sin(tt*10)*3,-140+j*9];P.hr=[41+Math.sin(tt*10)*3,-140+j*9];P.ol=P.or=1;P.al=-.3;P.ar=.3;P.fl[1]-=j*4;P.fr[1]-=j*4;break}
    case'think':P.hr=[22,-101+Math.sin(tt*2.6)*2];P.ar=-.3;P.hl=[-18,-68];P.lean=.03*Math.sin(tt*.9);break;
    case'lift':{const q=(1-Math.cos(tt*2.2))/2;P.hl=[-24,-108-q*46];P.hr=[24,-108-q*46];P.bob=(1-q)*4;break}
@@ -170,7 +196,7 @@ function pose(name,tt,dir,br,prop){const P={fl:[-13,-4],fr:[13,-4],hl:[-31,-55+b
    case'g3':P.hl=[-44,-98];P.hr=[44,-98];P.ol=P.or=1;P.al=-1.1;P.ar=1.1;P.bob=-2;break;
    case'g4':side(q=>[q*50,-92],0,1.2);P.lean=dir*.05;break}
   return P}
-const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mixP=(A,B,k)=>{if(k<=0)return A;const o={};for(const q in A)o[q]=Array.isArray(A[q])?[A[q][0]+(B[q][0]-A[q][0])*k,A[q][1]+(B[q][1]-A[q][1])*k]:q==='ol'||q==='or'||q==='bL'||q==='bR'?(k>.5?B[q]:A[q]):A[q]+(B[q]-A[q])*k;return o};
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},bow=(p,q,k)=>k>0&&k<1?Math.sin(Math.PI*k)*Math.min(13,Math.abs(p[1]-q[1])*.2):0,mixP=(A,B,k)=>{if(k<=0)return A;const o={};for(const q in A)o[q]=Array.isArray(A[q])?[A[q][0]+(B[q][0]-A[q][0])*k+(q==='hl'?-1:q==='hr'?1:0)*bow(A[q],B[q],k),A[q][1]+(B[q][1]-A[q][1])*k]:q==='ol'||q==='or'||q==='bL'||q==='bR'?(k>.5?B[q]:A[q]):A[q]+(B[q]-A[q])*k;return o};
 // gestures for speech. d: side of the listener (-1 left, 1 right). near = hand on that side, far = the other one
 function act(kind,d,tt,e){const near=(x,y,o=1,a=0)=>({h:[d*x,y],o,a:d*a}),far=(x,y,o=0,a=0)=>({h:[-d*x,y],o,a:-d*a});let N=near(30,-58,0),F=far(30,-58),head={},bob=0,lean=0;const b=e*4;
  switch(kind){
@@ -201,9 +227,9 @@ const BAR=204;const WARM='rgba(255,226,150,.62)';
    a.talk: null or {t,left,e loudness,mo mouth,G gestures}. a.nod: 0..1 while listening. a.from/a.k: pose to blend out of.
    a.puff 0..1: out of breath. a.lis: feeling of the one who is speaking to this character. a.rim: colour of the light on the edge. */
 export function drawCharacter(c,L,a,t,seed=0){
-  const st=a.still,tt=st?0:t,look0=a.look||0,yaw=a.yaw||0,sy=Math.sin(yaw),cy=Math.cos(yaw),cw=Math.abs(cy),away=cy<-.3,W=a.gait?a.gait.w:0,run=W>0&&a.gait.run,dir=W>.3&&Math.abs(sy)>.3?(sy<0?-1:1):look0<0?-1:1,br=st?0:Math.sin(t*2.1+seed)*1.2,kid=L.scale<.8,T=a.talk,emo=a.emotion,name=a.pose==='walk'||a.pose==='run'?'stand':a.pose,B=BODY[kid?'k':L.body]||BODY.m,sit=name==='sit'?(a.from&&a.k<1?over(a.k):1):0;
-  let P=pose(name,tt,dir,br,a.prop);if(a.from&&a.k<1)P=mixP(pose(a.from,tt,dir,br,a.prop),P,over(a.k));
-  let head={},shake=0,tilt=0,brow=0,lift=0;const both=name==='hold'||name==='press'||name==='lift'||name==='push',busy=['lift','fall','push'].includes(name);
+  const st=a.still,tt=st?0:t,look0=a.look||0,yaw=a.yaw||0,sy=Math.sin(yaw),cy=Math.cos(yaw),cw=Math.abs(cy),away=cy<-.3,W=a.gait?a.gait.w:0,run=W>0&&a.gait.run,dir=W>.3&&Math.abs(sy)>.3?(sy<0?-1:1):look0<0?-1:1,br=st?0:Math.sin(t*2.1+seed)*1.2,kid=L.scale<.8,T=a.talk,emo=a.emotion,name=a.pose==='walk'||a.pose==='run'?'stand':a.pose,B=BODY[kid?'k':L.body]||BODY.m,sit=Math.max(a.seated||0,name==='sit'?(a.from&&a.k<1?over(a.k):1):0),lie=a.lie||0;
+  let P=pose(name,tt,dir,br,a.prop);if(a.from&&a.k<1)P=mixP(pose(a.from,tt,dir,br,a.prop),P,over(a.k));if(a.seated&&name!=='sit'){const S=pose('sit',tt,dir,br);P={...P,bob:P.bob+(S.bob-P.bob)*a.seated,fl:S.fl,fr:S.fr}}
+  let head={},shake=0,tilt=0,brow=0,lift=0;const both=name==='read'||name==='write'||name==='hold'||name==='press'||name==='lift'||name==='push',busy=['lift','fall','push','hang','weep','sleep','faint','drop','hide','hug','shiver','fight','pray','clap','jump','dance','pick'].includes(name)||lie>0;
   // arms swing against the legs, bent when running
   const swing=(s,p)=>{const f=-Math.cos(TAU*(p-.04))*(a.gait.amp||1)*(run?27:19),bent=run?1:0,x=s*(23*cw+3)+sy*(f+(run?5:0))+(cw>.6?-s*Math.abs(f)*.12:0),y=(run?-80-Math.max(0,f)*.7+Math.max(0,-f)*.15:-57-Math.abs(f)*.16)-cy*f*(.12+.2*bent);return[x,y]};
   if(W>0&&!both){const g=a.gait,q=mixP(P,{...P,hl:swing(-1,g.ph),hr:swing(1,g.ph+.5),ol:0,or:0,al:0,ar:0,lean:0,bob:0},W);if(a.prop){q.hr=[P.hr[0]*(1-W)+(sy*14+17*cw)*W,P.hr[1]*(1-W)+(-68+Math.sin(TAU*2*g.ph)*1.5)*W]}P=q}
@@ -211,16 +237,16 @@ export function drawCharacter(c,L,a,t,seed=0){
     let S=R;for(const g of G){if(T.t<g.a)break;S=M(S,act(g.kind,dir,T.t-g.a,T.e),over((T.t-g.a)/.34));if(T.t>g.b)S=M(S,R,sm((T.t-g.b)/.35))}
     const k=sm(T.t/.22)*sm(T.left/.3+.1),free=1-W*.45,keep=both||!!a.prop&&name!=='reach'&&name!=='point';head=S.head;const q={...P,bob:P.bob+S.bob,lean:P.lean*.6+S.lean};
     if(!both){q.hl=S.L.h;q.ol=S.L.o;q.al=S.L.a;if(!keep){q.hr=S.R.h;q.or=S.R.o;q.ar=S.R.a}}
-    if(name==='sit'){q.bob=P.bob;q.fl=P.fl;q.fr=P.fr;q.hl=[q.hl[0],q.hl[1]-3];if(!keep)q.hr=[q.hr[0],q.hr[1]-3]}
+    if(sit>.5){q.bob=P.bob;q.fl=P.fl;q.fr=P.fr;q.hl=[q.hl[0],q.hl[1]-3];if(!keep)q.hr=[q.hr[0],q.hr[1]-3]}
     P=mixP(P,q,k*free);shake=(head.shake||0)*k;tilt=(head.tilt||0)*k*dir*.1;brow=(head.brow||0)*k;lift=((head.up||0)*-1.5+(head.nod||0)*Math.max(0,Math.sin(T.t*6))*2.6)*k}
   // the feeling shows in the whole body
   let jx=0,drop=0,lb=0,hb=0;if(!st){if(emo==='scared'){jx=Math.sin(t*41)*.55;lb-=dir*.03}else if(emo==='angry'){lb+=dir*.035;jx=T?Math.sin(t*33)*.35*T.e:0}else if(emo==='sad'||emo==='cry'||emo==='tired'){drop=2.6;lb+=dir*.02;if(emo==='cry')hb=Math.max(0,Math.sin(t*9.5))*1.6}else if(emo==='laugh'){hb=-Math.abs(Math.sin(t*9))*2.4;tilt-=dir*.05}else if(emo==='happy'&&T)hb=-T.e*2;
     if(a.lis==='angry')lb-=dir*.05*(a.lk||0);else if(a.lis&&!T)lb+=dir*.025*(a.lk||0);if(a.jump)hb-=a.jump*7}
   let{fl,fr,hl,hr,ol,or,al,ar,bL,bR}=P,lean=P.lean+lb+(st?0:Math.sin(t*1.05+seed)*.01)+(T?dir*.02*T.e:0),bob=P.bob+hb*.6-(T?T.e*1.6:0),puff=a.puff||0;if(st)bob=P.bob;if(sit)bob+=16*sit;
-  const shift=st||W>.5||sit?0:Math.sin(t*.55+seed*2)*2;let sway=shift+jx;
+  const shift=st||W>.5||sit||lie?0:Math.sin(t*.55+seed*2)*2;let sway=shift+jx;
   if(puff>0){const q=Math.sin(t*8.5);lean+=dir*.17*puff;bob+=(4+q*2.2)*puff;if(!T&&!a.prop&&!both){hl=[hl[0]+(-15-hl[0])*puff,hl[1]+(-46-hl[1])*puff];hr=[hr[0]+(15-hr[0])*puff,hr[1]+(-46-hr[1])*puff]}}
   // the gestures are written for a small body: move their hands onto this one, never further than an arm reaches
-  const wide=B.s/21,to=([x,y],s)=>{const low=cl((y+80)/22),X=x*(.72+.34*wide)*(1-.2*low*(W>.3?0:1)),Y=-78+(y+55)*1.25,S=[s*B.s*(.42+.58*cw),SH+9],d=Math.hypot(X-S[0],Y-S[1]),k=d>54?54/d:1;return[S[0]+(X-S[0])*k,S[1]+(Y-S[1])*k]};hl=to(hl,-1);hr=to(hr,1);const hang=name==='hang'&&!W;if(hang){const y=-BAR-bob;hl=[-B.s-5,y];hr=[B.s+5,y]}
+  const wide=B.s/21,to=([x,y],s)=>{const low=cl((y+80)/22),X=x*(.72+.34*wide)*(1-.2*low*(W>.3?0:1)),Y=-78+(y+55)*1.25,S=[s*B.s*(.42+.58*cw),SH+9],d=Math.hypot(X-S[0],Y-S[1]),k=d>54?54/d:1;return[S[0]+(X-S[0])*k,S[1]+(Y-S[1])*k]};if(L.hair==='ball'&&(name==='call'||name==='listen'||name==='i3'))hr=[hr[0]+9,hr[1]+3];hl=to(hl,-1);hr=to(hr,1);const hang=name==='hang'&&!W;if(hang){const y=-BAR-bob;hl=[-B.s-5,y];hr=[B.s+5,y]}
   // legs: each foot rests on one spot of the ground, then swings to the next one
   let feet=null;if(W>0){const g=a.gait,A=(g.amp||1)*(run?33:33),duty=run?.35:.6,f=p=>{p=((p%1)+1)%1;if(p<duty){const u=p/duty;return{x:A-2*A*u,y:0,r:(u<.22?-.38*(1-u/.22):u>.62?(u-.62)/.38*.75:0)*(g.rev?.4:1)}}const u=(p-duty)/(1-duty),e=u*u*(3-2*u);return{x:-A+2*A*e,y:-Math.sin(Math.PI*Math.min(1,u*1.08))*(run?30:12)*(run?1-u*.35:1),r:.75*(1-u)*(1-u*.5)-.38*Math.max(0,u-.5)*2}},l=f(g.ph),r=f(g.ph+.5);feet=[l,r];
     const q=TAU*2;bob=bob*(1-W)+W*(run?Math.cos(q*(g.ph-.175))*5-3:-Math.cos(q*(g.ph-.3))*2.2+3);sway=sway*(1-W)+W*Math.sin(TAU*(g.ph-.05))*-2*cw;lean=lean*(1-W*.5)+W*sy*(run?.15:.04)*(g.rev?-1:1)}
@@ -229,7 +255,7 @@ export function drawCharacter(c,L,a,t,seed=0){
   c.save();c.translate(sway*.3,bob);c.scale(2-sq,sq);
   const wear=L.wear||(L.apron?'dress':L.tie?'suit':kid?'tee':'shirt'),short=wear==='tee'||wear==='polo'||wear==='tank',skirt=wear==='dress',nearS=sy>0?-1:1,skin2=shade(L.skin,-.42),bare=skirt||L.shorts;
   // a plain wooden chair
-  if(sit>.4){const y=-42-bob,w='#8a5a34';c.globalAlpha=cl((sit-.4)*4);for(const s of[-1,1])form(c,c=>c.rect(s*(B.s+6)-2.4,y-54,4.8,54),w);for(const q of[-44,-31])form(c,c=>c.roundRect(-B.s-6,y+q-8,B.s*2+12,8,2),w);for(const s of[-1,1])form(c,c=>c.rect(s*(B.s+4)-2.4,y,4.8,40),w,c=>patch(c,c=>c.rect(s*(B.s+4),y,5,40)));form(c,c=>c.roundRect(-B.s-8,y-2,B.s*2+16,7,2),w);c.globalAlpha=1}
+  if(sit>.4&&!a.noseat){const y=-42-bob,w='#8a5a34';c.globalAlpha=cl((sit-.4)*4);for(const s of[-1,1])form(c,c=>c.rect(s*(B.s+6)-2.4,y-54,4.8,54),w);for(const q of[-44,-31])form(c,c=>c.roundRect(-B.s-6,y+q-8,B.s*2+12,8,2),w);for(const s of[-1,1])form(c,c=>c.rect(s*(B.s+4)-2.4,y,4.8,40),w,c=>patch(c,c=>c.rect(s*(B.s+4),y,5,40)));form(c,c=>c.roundRect(-B.s-8,y-2,B.s*2+16,7,2),w);c.globalAlpha=1}
   const legs=[-1,1].map(s=>{const b=s<0?fl:fr,k=s*(B.h-B.g*.98)*(.35+.65*cw),q=feet?feet[s<0?0:1]:null;let x=b[0]*(1-W)*(.6+.4*cw),y=b[1],rot=0,up=0;if(sit){x=x*(1-sit)+(s*15*(.5+.5*cw)+sy*20)*sit;y=y*(1-sit)-4*sit}if(q){x+=W*(k*1.05+Math.max(-1,Math.min(1,sy*1.09))*q.x);y=y*(1-W)+W*(-4+q.y-cy*-q.x*.2);rot=q.r*W;up=q.y}return{s,hip:[k+sway,HIP],f:[x,y-bob],rot,up,z:q?q.x*cy:0}});
   legs.sort((p,q)=>Math.abs(sy)>.3?(p.s===nearS?1:-1):p.z-q.z);const knees=[];
   for(const g of legs){const sd=Math.abs(sy)*(sy<0?-1:1),toe=W*sd+(1-W)*(sd*.8+g.s*.3*cw),ank=[g.f[0]-toe*1.5,g.f[1]-5-Math.max(0,g.rot)*6],dx=ank[0]-g.hip[0],dy=ank[1]-g.hip[1],D=Math.hypot(dx,dy)||1,far=D>82?82/D:1,an=[g.hip[0]+dx*far,g.hip[1]+dy*far],bend=Math.abs(sd)>.25?-sd*1.05:-g.s*.22-(W>0?-g.s*.08:0);
@@ -246,15 +272,15 @@ export function drawCharacter(c,L,a,t,seed=0){
    const kind=grip?4:o;if(sleeve===1){limb(c,[[S,E,r,r*.86],[E,h,r*.88,r*.72]],top);hand(c,h,sk,an,kind,th,hz);const u=[(h[0]-E[0]),(h[1]-E[1])],n=Math.hypot(...u)||1;u[0]/=n;u[1]/=n;const cf=[[h[0]-u[0]*4.4,h[1]-u[1]*4.4],[h[0]-u[0]*1,h[1]-u[1]*1],r*.8,r*.78];band(c,cf,wear==='jacket'||wear==='suit'||wear==='coat'?(L.cuff||L.trim):shade(top,-.12));
      line(c,c=>{const b=k>=0?1:-1;c.moveTo(E[0]-u[1]*r*.5*b,E[1]+u[0]*r*.5*b);c.quadraticCurveTo(E[0]+u[0]*2,E[1]+u[1]*2,E[0]+u[1]*r*.4*b+u[0]*3,E[1]-u[0]*r*.4*b+u[1]*3)},1,shade(L.top,-.42))}
    else{const m=[S[0]+(E[0]-S[0])*.72,S[1]+(E[1]-S[1])*.72],big=B===BODY.x||B===BODY.r;limb(c,[[S,E,r*(big?1.05:.9),r*(big?.86:.7)],[E,h,r*(big?.92:.74),r*.6]],sk);if(big)line(c,c=>{c.moveTo(S[0]+(E[0]-S[0])*.45+s*r*.5,S[1]+(E[1]-S[1])*.45);c.quadraticCurveTo(S[0]+(E[0]-S[0])*.7,S[1]+(E[1]-S[1])*.72,E[0]+s*r*.1,E[1]-3)},1,skin2);hand(c,h,sk,an,kind,th,hz);if(short&&wear!=='tank')limb(c,[[S,m,r*1.04,r*1.1]],top)}};
-  const front=name==='hold'||name==='press',held=()=>drawProp(c,a.prop,hr[0]+(a.prop==='bag'?0:3*Math.sign(hr[0]||1)),hr[1]+(a.prop==='bag'?25:-1),.86),stretch=(name==='reach'||name==='point')&&W<.3&&!T;
+  const front=name==='hold'||name==='press'||name==='read'||name==='write',held=()=>drawProp(c,a.prop,hr[0]+(a.prop==='bag'?0:3*Math.sign(hr[0]||1)),hr[1]+(a.prop==='bag'?25:-1),.86),stretch=(name==='reach'||name==='point')&&W<.3&&!T;
   const arms=[[-1,hl,ol,al],[1,hr,or,ar]],show=([s,h,o,g])=>{const own=s>0&&a.prop&&!front&&name!=='lift'&&!stretch;if(own)held();arm(s,h,o,g,own)};
   if(name==='lift')drawProp(c,a.prop||'weight',0,Math.min(hl[1]-10,-150),1.6);
   // an arm goes in front of the body when the hand is over it, or when it is the near arm of someone seen from the side
   const ahead=([s,h])=>!front&&(stretch&&s===dir||(sit>.5&&!away?true:away?false:Math.abs(sy)>.55?s===nearS:Math.abs(h[0])<B.s*tw+2&&h[1]<-88));
   if(!front)arms.filter(q=>!ahead(q)).forEach(show);if(front&&away){arm(-1,hl,0,0);arm(1,hr,0,0)}
   // head: turns with the body, but never further than a neck allows
-  const lo=Math.max(-.95,sy*1.02-.95),hi=Math.min(.95,sy*1.02+.95),look=Math.max(lo,Math.min(hi,look0+(shake?Math.sin(t*11)*.3*shake:0))),nod=(a.nod||0)*Math.max(0,Math.sin(t*5.2+seed))*2.2,hs=kid?1.36:L.body==='x'?.94:1.04;
-  const onHead=()=>{c.save();c.translate(look*1.6+sy*3,SH-5);c.rotate((st?0:Math.sin(t*1.3+seed)*.018)+look*.02-lean*.55+tilt+(T?Math.sin(T.t*2.3+seed)*.03+dir*T.e*.03:0)+(a.nod?.03*dir:0)+(drop?dir*.05:0));c.scale(hs,hs);c.translate(0,HY-SH+4+br*.3+nod+drop+lift+hb*.5-(T?T.e*1.4:0)-(W?Math.cos(TAU*2*(a.gait.ph-.38))*.9*W:0))};
+  const lo=Math.max(-.95,sy*1.02-.95),hi=Math.min(.95,sy*1.02+.95),look=Math.max(lo,Math.min(hi,look0+(shake?Math.sin(t*11)*.3*shake:0)+(name==='search'?Math.sin(tt*1.5)*.8:0))),nod=(a.nod||0)*Math.max(0,Math.sin(t*5.2+seed))*2.2,hs=kid?1.36:L.body==='x'?.94:1.04;
+  const onHead=()=>{c.save();c.translate(look*1.6+sy*3,SH-5);c.rotate((st?0:Math.sin(t*1.3+seed)*.018)+look*.02-lean*.55+tilt+(T?Math.sin(T.t*2.3+seed)*.03+dir*T.e*.03:0)+(a.nod?.03*dir:0)+(drop?dir*.05:0));c.scale(hs,hs);c.translate(0,HY-SH+4+br*.3+nod+drop+lift+(['read','write','eat','cook','pray','weep','doze'].includes(name)&&!T?2.6+(name==='doze'?Math.max(0,Math.sin(t*1.1))*3:0):0)+hb*.5-(T?T.e*1.4:0)-(W?Math.cos(TAU*2*(a.gait.ph-.38))*.9*W:0))};
   if(L.hair==='long'&&!away){onHead();hairBack(c,'long',L.hairCol,look);c.restore()}
   // neck
   const nk=L.body==='f'||kid?4.9:B===BODY.x?9:6.6;form(c,c=>{c.moveTo(-nk+sy*2.4,-146);c.lineTo(-nk-1.4,SH);c.lineTo(nk+1.4,SH);c.lineTo(nk+sy*2.4,-146);c.closePath()},L.skin,c=>patch(c,c=>c.ellipse(sy*3+2,-141,nk+4,7.4,0,0,TAU),'rgba(60,18,40,.34)'));
@@ -284,16 +310,17 @@ export function drawCharacter(c,L,a,t,seed=0){
   if(L.scarf){const S=L.trim;if(!away){c.save();c.translate(9*cy-sy*4,SH+4);c.rotate((st?0:Math.sin(t*2.6+seed)*.05)-lean*1.4+W*sy*(run?.75:.35)+(W?Math.sin(TAU*2*a.gait.ph)*.1*W:0));form(c,c=>{c.moveTo(-4.4,-2);c.lineTo(5,-2);c.lineTo(6,25);c.lineTo(-5,25);c.closePath()},S,c=>{patch(c,c=>c.rect(1.4,-4,9,40));for(const x of[-3,0,3])line(c,c=>{c.moveTo(x,20);c.lineTo(x,25)},.9,shade(S,-.4))},O*.8);c.restore()}form(c,c=>{c.moveTo(-nk-5,SH-7);c.quadraticCurveTo(0,SH-1,nk+5,SH-7);c.quadraticCurveTo(nk+10,SH+1,nk+3,SH+7);c.quadraticCurveTo(0,SH+12,-nk-3,SH+7);c.quadraticCurveTo(-nk-10,SH+1,-nk-5,SH-7);c.closePath()},S,c=>{patch(c,c=>c.rect(3,SH-10,30,30));for(const q of[-6,0,6])line(c,c=>{c.moveTo(q-3,SH-4);c.quadraticCurveTo(q,SH+3,q-1,SH+9)},.95,shade(S,-.38))},O*.85)}
   // warm light along one edge
   if(a.rim)line(c,c=>{c.moveTo(-B.s+3,SH+5);c.quadraticCurveTo(-B.s+2,SH+12,-B.w+1.4,-108)},1.5,a.rim);c.restore();
-  if(front&&!away){const q=sy*13;arm(-1,[hl[0]+q-3,hl[1]],0,0,true);if(a.prop)drawProp(c,a.prop,3+q,hl[1]-8+br*.4,.98);arm(1,[hr[0]+q+3,hr[1]],name==='press'?2:0,name==='press'?-.7:0,name!=='press')}
+  if(front&&!away){const q=sy*13;arm(-1,[hl[0]+q-3,hl[1]],0,0,true);if(a.prop)drawProp(c,a.prop,3+q,hl[1]-8+br*.4,.98);arm(1,[hr[0]+q+3,hr[1]],name==='press'?2:0,name==='press'?-.7:0,name!=='press'&&name!=='write')}
   const fore=front?[]:arms.filter(ahead),drawFore=()=>fore.forEach(q=>{if(stretch&&q[0]===dir&&a.prop){drawProp(c,a.prop,q[1][0]+dir*8,q[1][1]-6,.9);arm(...q,true)}else show(q)});const top=fore.some(q=>q[1][1]<-131&&!stretch);if(!top)drawFore();
+  const mo=T&&T.mo&&T.mo.v>.02?T.mo:name==='eat'?{o:.05+.3*Math.abs(Math.sin(t*7)),w:.1,te:0,to:0,v:1}:name==='yawn'&&Math.sin(tt*1.3-.4)>-.1?{o:.75*sm(Math.sin(tt*1.3-.4)*1.6+.4),w:-.7,te:0,to:.5,v:1}:T&&T.mo;
   onHead();
-  if(L.hair==='ball')ballHead(c,L,emo,look,t,st,seed,T&&T.mo,(st?0:Math.sin(Math.floor(t/1.7+seed*.6)*12.9)*.5*(T?.3:.6))+look*.5,{blink:a.blink,brow},a.rim,away);
+  if(L.hair==='ball')ballHead(c,L,emo,look,t,st,seed,mo,(st?0:Math.sin(Math.floor(t/1.7+seed*.6)*12.9)*.5*(T?.3:.6))+look*.5,{blink:a.blink,brow},a.rim,away);
   else if(away)form(c,c=>c.ellipse(0,-1,17,21,0,0,TAU),L.skin),nape(c,L.hair,L.hairCol,L.skin);
   else{const J=JAW[kid?'k':L.body==='x'?'w':L.body]||JAW.m,l=look,A=[sideOf(l,-1),sideOf(l,1)],cover=L.hair==='long'||L.hair==='curly'&&L.body==='f',jaw=T&&T.mo&&T.mo.v>.02?T.mo.o*2.6:0;
    if(L.hair!=='long')hairBack(c,L.hair,L.hairCol,l);for(const S of A)if(!cover&&S.m<.12&&S.f<.35)ear(c,S,L.skin,L.ears||1);
    form(c,skull(l,J,jaw),L.skin,c=>{patch(c,c=>{const x=l*5;c.moveTo(12+x,-30);c.quadraticCurveTo(15+x*.8,-4,11.6+x*.8,8);c.quadraticCurveTo(8+x,18,1+x,24+jaw);c.lineTo(40,30);c.lineTo(40,-30);c.closePath()},'rgba(96,30,50,.2)');if(L.hair!=='bald')patch(c,c=>{c.rect(-30,-30,60,20.5);c.ellipse(l*5,-10,17,4.6,0,0,TAU)},'rgba(70,20,46,.2)')});
    hairFront(c,L.hair,L.hairCol,l);for(const S of A)if(!cover&&S.m>=.12)ear(c,S,L.skin,L.ears||1);
-   const gz=st?0:(Math.sin(Math.floor(t/1.7+seed*.6)*12.9)*.5)*(T?.3:a.lis?.15:.6)+look*.5;face(c,L,emo,l,t,st,seed,T&&T.mo,gz,{blink:a.blink,brow});
+   const gz=st?0:(Math.sin(Math.floor(t/1.7+seed*.6)*12.9)*.5)*(T?.3:a.lis?.15:.6)+look*.5;face(c,L,emo,l,t,st,seed,mo,gz,{blink:a.blink,brow});
    if(a.rim){const k=l*2.6,S=A[0];line(c,c=>{L.hair==='cap'||L.hair==='old'?0:L.hair==='bald'?(c.moveTo(S.E+1.6,-4),c.bezierCurveTo(S.E+1.8,-15,-11-k,-22,-3-k,-22.4)):(c.moveTo(S.E*1.09,-9),c.bezierCurveTo(S.E*1.07,-17,-13-k,-25,-5-k,-28))},1.4,a.rim)}}
   c.restore();if(top)drawFore();c.restore()}
-export const POSES=['stand','hold','press','reach','point','shock','wave','cheer','hang','think','lift','push','fall','sit','talk','sad','run','walk'];
+export const POSES=['stand','hold','press','reach','point','shock','wave','cheer','hang','sleep','faint','doze','eat','drink','call','read','write','weep','pray','dance','jump','clap','knock','fight','hide','hug','yawn','search','listen','shiver','cook','pick','think','lift','push','fall','sit','talk','sad','run','walk'];
