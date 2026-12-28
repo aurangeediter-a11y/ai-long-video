@@ -2,8 +2,10 @@
 import {OUTDOOR} from './sets.js';
 const sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},DT=1/60,WALK=1.12,RUN=2.5;
 export const zone=s=>s.vehicle?2.9:s.set==='street'?4.3:OUTDOOR.includes(s.set)?1.3:.5;
+// how far the camera stands: close enough for large characters, far enough that everybody fits
+export const reach=d=>{if(d.vehicle)return d.shot==='wide'?6.5:4.7;const A=d.actors,c=mid(d),w=A.length?Math.max(...A.map(a=>Math.max(Math.abs(a.x-c),a.go==='to'?Math.abs(a.to-c):0,a.go==='pace'?Math.abs(a.x-c)+.75:0)))+.72:0;return Math.max(d.shot==='wide'?4.9:3.9,w/.5777)};
 // half the visible width at an actor's depth, and the middle of the picture
-const half=(d,a)=>Math.tan(Math.PI/10)*16/9*((d.shot==='wide'?6.5:4.7)+zone(d)-a.z),mid=d=>d.actors.length?d.actors.reduce((s,a)=>s+a.x,0)/d.actors.length*.6:0;
+const half=(d,a)=>Math.tan(Math.PI/10)*16/9*(reach(d)+zone(d)-a.z);const mid=d=>d.actors.length?d.actors.reduce((s,a)=>s+a.x,0)/d.actors.length*.6:0;
 const speed=(run,s)=>(run?RUN:WALK)*(.55+.45*s),cycle=(run,s)=>(run?1.5:.9)*s;
 const runs=a=>a.pose==='run',strolls=a=>!a.enter&&!a.leave&&!a.go&&(a.pose==='walk'||a.pose==='run');
 const seg=(t,x0,z0,x1,z1,v,o={})=>{const D=Math.hypot(x1-x0,z1-z0),ta=o.fly?0:.28,td=o.out?0:.32;return{t,x0,z0,x1,z1,D,v,ta,td,T:D/v+(ta+td)/2,...o}};
@@ -12,7 +14,7 @@ const along=(g,u)=>{if(u<=0)return 0;if(u>=g.T)return g.D;const{v,ta,td,T}=g;if(
 function plan(d,a,dur,size,pace=size){const run=runs(a),v=speed(run,strolls(a)?pace:size),W=half(d,a),c=mid(d),G=[];let x=a.x,z=a.z;const push=(...q)=>{const g=seg(...q);G.push(g);x=g.x1;z=g.z1;return g};
  if(d.frozen&&a.still)return G;
  if(a.enter)push(0,c+a.enter*(W+.45),z,x,z,v*1.08,{run,fly:1});
- else if(strolls(a)){const team=d.actors.filter(strolls),dir=team.length>1?(d.move==='left'?-1:1):a.look<0?-1:1,big=(d.shot==='wide'?4.6:3)*(team.length>1?.66:1),D=Math.min(v*(dur+.2),big);const all=D<big-.01,x1=all?x+dir*D*.45:x,x0=x1-dir*D,lim=W+.45;push(0,team.length>1?x0:Math.max(c-lim,Math.min(c+lim,x0)),z,x1,z,v,{run,fly:1,out:all})}
+ else if(strolls(a)){const team=d.actors.filter(strolls),dir=team.length>1?(d.move==='left'?-1:1):a.look<0?-1:1,big=(d.shot==='wide'?3.9:2.7)*(team.length>1?.66:1),D=Math.min(v*(dur+.2),big);const all=D<big-.01,x1=all?x+dir*D*.45:x,x0=x1-dir*D,lim=W+.45;push(0,team.length>1?x0:Math.max(c-lim,Math.min(c+lim,x0)),z,x1,z,v,{run,fly:1,out:all})}
  let t=G.length?G[0].T+.1:.3;
  if(a.go==='to')push(t,x,z,a.to,z,v,{run});
  else if(a.go==='forward'){const z1=z+.55;G.length||(z-=1.05);push(G.length?t:0,x,z,x,z1,v*.85,{run,fly:!G.length})}
