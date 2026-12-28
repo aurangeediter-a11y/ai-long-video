@@ -43,6 +43,8 @@ const ME=/(?<!\p{L})(?:i|i'm|i'll|i've|je|j'|میں|زه|زۀ)(?!\p{L})|(?<!\p{L
 const ORDER_RTL=/(?:و|ؤ|جاؤ|جائیں|جائیے|لو|لیں|ئیں|یں|یے|ه|شه|شئ|کړه|ئ)$/u;
 const ORDER_FR=/^(?:dors|mange|bois|cours|lis|danse|saute|sors|cache|couche|assieds|asseyez|lève|levez|réveille|mangez|buvez|courez|dormez|sortez|va|écris|ouvre|cherche|viens|tiens|prends)/iu;
 const last=(re,s)=>{let m,r=-1;re.lastIndex=0;while(m=re.exec(s)){r=m.index;if(!m[0])re.lastIndex++}return r};
+// a name followed by one of these is not the one who acts: "to your friend", "mum's"
+const OBJ=/^(?:'s|\s+(?:کو|سے|کی|کے|کا|پر|میں|ته|سره|نه|لپاره|دپاره)(?!\p{L}))/u;
 const isWord=w=>/[\p{L}\p{N}]/u.test(w);
 // WHO: [name, pattern] pairs for people named in a text. Lasting acts go on until the next one.
 export const LASTING=['sleep','sit','weep','faint','drop','hide','hug','pray','read','write','call','eat','dance','cook','search','shiver','listen','think'];
@@ -55,8 +57,8 @@ export function doing(d,WHO,lang){const out=[],A=d.actors;if(!A.length)return ou
    let hit=null;for(const[act,re]of T){re.lastIndex=0;const m=re.exec(low);if(m&&(!hit||m.index<hit.at-(rtl?0:1)))hit={act,at:m.index,len:m[0].length,m:m[0]}}
    const pre=hit?low.slice(0,hit.at):low;
    // who does it
-   let who=null,said=false;const iMe=last(ME,pre),iYou=last(YOU,pre),iThey=last(THEY,pre);let named=-1,ni=-1,absent=false;for(const[name,re]of WHO){const g=new RegExp(re.source,'giu');let m;while(m=g.exec(pre)){if(m.index>=ni){const x=A.findIndex(b=>b.who===name);if(m.index>ni||x>=0){named=x;ni=m.index;absent=x<0}}if(!m[0])g.lastIndex++}}
-   A.forEach((b,x)=>{const i=pre.lastIndexOf(b.who);if(i>=ni&&i>=0&&b.who.length>2){named=x;ni=i;absent=false}});
+   let who=null,said=false;const iMe=last(ME,pre),iYou=last(YOU,pre),iThey=last(THEY,pre);let named=-1,ni=-1,absent=false;for(const[name,re]of WHO){const g=new RegExp(re.source,'giu');let m;while(m=g.exec(pre)){if(!OBJ.test(pre.slice(m.index+m[0].length))&&m.index>=ni){const x=A.findIndex(b=>b.who===name);if(m.index>ni||x>=0){named=x;ni=m.index;absent=x<0}}if(!m[0])g.lastIndex++}}
+   A.forEach((b,x)=>{const i=pre.lastIndexOf(b.who);if(i>=0&&OBJ.test(pre.slice(i+b.who.length)))return;if(i>=ni&&i>=0&&b.who.length>2){named=x;ni=i;absent=false}});
    // "your mum": the person named wins over "you"
    const top=Math.max(iMe,iYou,iThey,ni);
    if(l.who){if(me<0)continue;if(top>=0&&top===ni){who=named;said=true;if(absent)who=null}else if(top>=0&&top===iMe){who=me;said=true}else if(top>=0&&top===iYou){who=A.length>1?(prev!=null&&prev!==me?prev:me?0:1):null;said=true}else if(top<0&&hit){const vocative=low.split(' ').length,early=pre.trim().split(' ').filter(Boolean).length<=2;const order=rtl?ORDER_RTL.test(hit.m.trim()):lang==='fr'?ORDER_FR.test(hit.m):!/(?:ing|ed|s)$/.test(hit.m.split(' ')[0]);if(order&&early||order&&rtl)who=A.length>1?(prev!=null&&prev!==me?prev:me?0:1):null;else if(rtl&&/(?:ہوں|یم|م)$/u.test(low))who=me}}
