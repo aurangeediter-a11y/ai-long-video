@@ -51,7 +51,9 @@ Character line: `name: position, pose, feeling, extras`
 - **Pose:** stand, hold, press, reach, point, shock, wave, cheer, think, lift, push, fall, sit, talk, run, walk
 - **Feeling:** neutral, happy, laugh, sad, cry, angry, scared, worried, shock, determined, smirk, tired
 - **Object in hand:** `holding phone`. Objects: watch, phone, money, box, gift, cup, book, letter, key, weight, bag, ball, trophy, food, pill, heart, bulb, clock
-- **Movement:** enters left, enters right, leaves left, leaves right
+- **Movement:** enters left, enters right, leaves left, leaves right, walk (or walks left, walks right), run (or runs left, runs right), walks to center (any position), comes forward, walks away, steps back, paces
+  - Someone who enters starts to speak when almost in place. Someone who leaves goes after the last line of the scene.
+  - `steps back` suits fear or surprise, `paces` suits worry, `walks away` turns the back to the viewer.
 - **Looking:** looks left, looks right, looks front. Characters already turn to whoever is speaking.
 - **When time stops:** `stays frozen` turns that character grey and still.
 
@@ -62,7 +64,9 @@ mum says: Come here, please.
 mum says (angry): Where were you?
 ```
 
-Use any feeling in the brackets. The other characters react to it.
+Use any feeling in the brackets. It changes the voice, the face and the body, and the other characters react to it.
+
+Hands follow the words and the punctuation: a question opens the hands, "no" shakes the head, "please" folds the hands, "you" points at the other person. So write real questions with `?`, strong lines with `!`, and an unfinished thought with `...`. Short lines of 3 to 12 words look and sound best.
 
 For French, Urdu or Pashto, write only the spoken text, TITLE and TEXT in that language. Everything else stays in English:
 

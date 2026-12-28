@@ -9,6 +9,9 @@ Paste a script (English, French, Urdu or Pashto) or story code, and get one fini
 - `audio.js`: original music and effects made in code. `export.js`: writes the MP4. It splits the film into pieces for several `render.js` helpers that work side by side, and falls back to the page itself where helpers are not available.
 - Graphics card voices: on computers with WebGPU, `voices/gpu.part*` (Kokoro weights stored in 8 bits) runs next to the normal voice helpers. It is used only after a test line matches the normal voice and is quick enough, and is dropped if it fails. Phones never use it.
 - The clock shows time passed, time left and the finish time. Speeds measured on the device are kept for the next estimate.
+- `motion.js`: where every character is at any moment. Steps are counted from the distance walked, so feet do not slide. The scene timing and the footstep sounds use the same plan.
+- `acting.js`: picks hand and head gestures from the words, punctuation and feeling of each line, in all four languages.
+- Lips and coloured subtitles use the length of every sound as given by the voice model itself (a second output added when the model is loaded).
 - `pashto.js`: Pashto letters to sounds. Add words that are read wrongly to its list. Urdu uses eSpeak NG. Both are spoken by the Hindi voices of Kokoro.
 - `tools/make.mjs`: runs the app without a window, for tests.
 
