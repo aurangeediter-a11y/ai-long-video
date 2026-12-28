@@ -3,7 +3,7 @@ import * as T from './lib/three.module.js';import {RoundedBoxGeometry} from './l
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...o});
 export const add=(g,geo,mat,x,y,z,o={})=>{const m=new T.Mesh(geo,typeof mat==='string'?M(mat):mat);m.position.set(x,y,z);if(o.r)m.rotation.set(...o.r);m.castShadow=o.cast!==false;m.receiveShadow=true;g.add(m);return m};
 const B=(w,h,d,r=.04)=>Math.min(w,h,d)<.13?new T.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2.01,h/2.01,d/2.01)),C=(a,b,h,n=28)=>new T.CylinderGeometry(a,b,h,n),S=r=>r<.13?new T.SphereGeometry(r,9,7):new T.SphereGeometry(r,22,16);
-export function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+export function tex(w,h,f){const c=typeof document==='undefined'?new OffscreenCanvas(w,h):Object.assign(document.createElement('canvas'),{width:w,height:h});f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 const wood=(a,b,nx=1,ny=1)=>{const t=tex(512,512,(c,w,h)=>{c.fillStyle=a;c.fillRect(0,0,w,h);for(let i=0;i<8;i++){c.fillStyle=i%2?b:a;c.globalAlpha=.5;c.fillRect(0,i*64,w,64);c.globalAlpha=1;c.fillStyle='rgba(0,0,0,.28)';c.fillRect(0,i*64,w,3);c.fillRect((i*197)%w,i*64,3,64)}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(nx,ny);return t};
 function room(g,wall,trim,fl,pat){add(g,new T.PlaneGeometry(14,10),M('#ffffff',{map:wood(...fl,3,2.4)}),0,0,1,{r:[-Math.PI/2,0,0]});
   const wt=tex(512,512,(c,w,h)=>{c.fillStyle=wall;c.fillRect(0,0,w,h);pat&&pat(c,w,h)});wt.wrapS=wt.wrapT=T.RepeatWrapping;wt.repeat.set(6,2);

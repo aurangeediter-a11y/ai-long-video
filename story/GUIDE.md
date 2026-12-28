@@ -27,7 +27,7 @@ hero says (worried): Mum, whose watch is this?
 | Line | Choices |
 |---|---|
 | `TITLE:` | any text |
-| `LANGUAGE:` | `en` or `fr` |
+| `LANGUAGE:` | `en`, `fr`, `ur` (Urdu) or `ps` (Pashto) |
 | `MUSIC:` | `calm`, `tense`, `happy`, `off` |
 | `CHARACTER name:` | makes your own character, see below |
 
@@ -63,6 +63,16 @@ mum says (angry): Where were you?
 ```
 
 Use any feeling in the brackets. The other characters react to it.
+
+For French, Urdu or Pashto, write only the spoken text, TITLE and TEXT in that language. Everything else stays in English:
+
+```
+LANGUAGE: ur
+mum says (angry): تم کل رات کہاں تھے؟
+hero says (scared): معاف کر دو امی۔
+```
+
+Write Urdu and Pashto in their own script, not in Latin letters. Pashto needs its own letters (ټ ډ ړ ښ ږ ې ۍ) so that it is read correctly.
 
 ## Extras inside a scene
 

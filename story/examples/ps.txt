@@ -1,0 +1,46 @@
+TITLE: که د نیکه ساعت وخت درولی شي؟
+LANGUAGE: ps
+MUSIC: tense
+
+[bedroom, night, wide, zoom in]
+hero: center right, hold, sad, holding watch
+SAY: که ستا نیکه تا ته یو زوړ ساعت پرېښی وي، چې د لسو ثانیو لپاره وخت درولی شي؟
+
+[object watch, night, zoom in]
+EFFECT: freeze middle
+SAY: ته یو ځل تڼۍ وهې. او ټوله دنیا ودرېږي.
+
+[kitchen, day, medium, pan right]
+hero: left, reach, smirk
+mum: right, shock, stays frozen
+EFFECT: glass falls, freeze middle
+SAY: په پیل کې، ته دا د وړو کارونو لپاره کاروې.
+hero says (smirk): پیدا مې کړ! مور به هېڅ خبره نه شي.
+
+[living, night, medium, zoom in]
+mum: left, stand, worried
+hero: right, stand, neutral
+mum says (worried): دا ساعت دې له کومه کړی دی؟
+hero says: نیکه راکړی دی. ولې؟
+mum says (scared): زما خبره واوره. هېڅکله یې دوه ځله مه وهه.
+hero says (shock): که دوه ځله یې ووهم، نو څه به کېږي؟
+
+[street, day, wide, pan left]
+girl: center left, stand, happy
+hero: right, shock, shock
+EFFECT: truck comes
+SAY: بیا یوه ورځ، د یوې لارۍ برېکونه کار پرېږدي، او مخې ته یې یوه وړه نجلۍ ولاړه ده.
+hero says (shock): هلکه! لرې شه!
+
+[street, day, close, zoom in]
+hero: center, press, determined, holding watch
+EFFECT: truck near, freeze start, countdown 10
+SAY: ته بله لاره نه لرې. ته تڼۍ وهې، دوه ځله.
+
+[street, day, wide, zoom in]
+hero: left, stand, shock
+grandpa: right, walk, smirk, enters right
+EFFECT: frozen
+SAY: خو په چوپ سړک کې، یو بل څوک هم روان دی.
+hero says (shock): نیکه؟ خو ته خو مړ یې!
+grandpa says (smirk): نه زویه. زه یوازې د دوو ثانیو په منځ کې انتظار وم.

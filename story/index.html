@@ -25,7 +25,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(820px,94vw);max-height:86
 <header><div><img src="icons/icon-192.png" alt=""><h1>Story Cartoon Maker</h1><button id="bInst" hidden>Install app</button><button id="bGuide">Guide</button></div></header>
 <main>
 <section id="edit"><h2>Your script or story code</h2>
-<textarea id="src" spellcheck="false" autocapitalize="sentences" aria-label="Your script or story code" placeholder="Paste a script here, in English or French. Characters speak when you write:
+<textarea id="src" dir="auto" spellcheck="false" autocapitalize="sentences" aria-label="Your script or story code" placeholder="Paste a script here, in English, French, Urdu or Pashto. Characters speak when you write:
 
 Mum: Where were you last night?
 You: I was training.
@@ -33,8 +33,8 @@ You: I was training.
 Or paste story code written with the Guide."></textarea>
 <p class="info" id="info" role="status">Paste a script to begin.</p>
 <div id="warn" class="warn" role="alert" hidden></div>
-<div class="row"><button id="bOpen">Open file</button><button id="bEn">English example</button><button id="bFr">French example</button><button id="bCode" disabled>Turn into story code</button><button id="bClear">Clear</button><input id="file" type="file" accept=".txt,.md,text/plain" hidden></div>
-<details id="set"><summary>Voice, quality and music</summary><div class="opts"><label>Language<select id="lang"><option value="auto">Automatic</option><option value="en">English</option><option value="fr">French</option></select></label>
+<div class="row"><button id="bOpen">Open file</button><button id="bEn">English example</button><button id="bFr">French example</button><button id="bUr">Urdu example</button><button id="bPs">Pashto example</button><button id="bCode" disabled>Turn into story code</button><button id="bClear">Clear</button><input id="file" type="file" accept=".txt,.md,text/plain" hidden></div>
+<details id="set"><summary>Voice, quality and music</summary><div class="opts"><label>Language<select id="lang"><option value="auto">Automatic</option><option value="en">English</option><option value="fr">French</option><option value="ur">Urdu اردو</option><option value="ps">Pashto پښتو</option></select></label>
 <label>Narrator<select id="voice"></select></label><label>Speaking pace<select id="speed"><option value="0.92">Slow</option><option value="1" selected>Normal</option><option value="1.1">Fast</option></select></label>
 <label>Main character<select id="lead"><option value="hero">Boy hero</option><option value="heroine">Girl hero</option></select></label>
 <label>Video quality<select id="q"><option value="1080">Full HD 1080p</option><option value="720">720p, faster</option></select></label><label>Subtitles<select id="subs"><option value="1">On</option><option value="0">Off</option></select></label><label>Music volume<select id="mus"><option value="0.6">Low</option><option value="1" selected>Normal</option><option value="0">Off</option></select></label></div></details>

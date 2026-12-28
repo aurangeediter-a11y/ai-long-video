@@ -1,0 +1,46 @@
+TITLE: اگر دادا کی گھڑی وقت روک سکتی؟
+LANGUAGE: ur
+MUSIC: tense
+
+[bedroom, night, wide, zoom in]
+hero: center right, hold, sad, holding watch
+SAY: اگر تمہارے دادا تمہارے لیے ایک پرانی گھڑی چھوڑ جاتے، جو دس سیکنڈ کے لیے وقت روک سکتی؟
+
+[object watch, night, zoom in]
+EFFECT: freeze middle
+SAY: تم ایک بار بٹن دباتے ہو۔ اور ساری دنیا رک جاتی ہے۔
+
+[kitchen, day, medium, pan right]
+hero: left, reach, smirk
+mum: right, shock, stays frozen
+EFFECT: glass falls, freeze middle
+SAY: شروع میں تم اسے چھوٹے کاموں کے لیے استعمال کرتے ہو۔
+hero says (smirk): مل گیا! امی کو کبھی پتہ نہیں چلے گا۔
+
+[living, night, medium, zoom in]
+mum: left, stand, worried
+hero: right, stand, neutral
+mum says (worried): یہ گھڑی تمہیں کہاں سے ملی؟
+hero says: دادا نے دی تھی۔ کیوں؟
+mum says (scared): میری بات سنو۔ اسے کبھی دو بار مت دبانا۔
+hero says (shock): اگر دو بار دبا دوں تو کیا ہوگا؟
+
+[street, day, wide, pan left]
+girl: center left, stand, happy
+hero: right, shock, shock
+EFFECT: truck comes
+SAY: پھر ایک دن، ایک ٹرک کے بریک فیل ہو گئے، اور سامنے ایک چھوٹی لڑکی کھڑی تھی۔
+hero says (shock): ارے! ہٹ جاؤ!
+
+[street, day, close, zoom in]
+hero: center, press, determined, holding watch
+EFFECT: truck near, freeze start, countdown 10
+SAY: تمہارے پاس کوئی راستہ نہیں۔ تم بٹن دباتے ہو، دو بار۔
+
+[street, day, wide, zoom in]
+hero: left, stand, shock
+grandpa: right, walk, smirk, enters right
+EFFECT: frozen
+SAY: لیکن خاموش سڑک پر، کوئی اور بھی چل رہا ہے۔
+hero says (shock): دادا؟ لیکن آپ تو مر چکے ہیں!
+grandpa says (smirk): نہیں بیٹا۔ میں تو بس دو سیکنڈ کے بیچ انتظار کر رہا تھا۔

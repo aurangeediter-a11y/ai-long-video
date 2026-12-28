@@ -1,12 +1,13 @@
 # Story Cartoon Maker
 
-Paste a script (English or French) or story code, and get one finished MP4: animated characters who talk to each other with their own voices and moving lips, 3D places, music, effects and subtitles. Everything runs in Chrome or Edge on a phone or Windows computer. No AI images, no paid keys.
+Paste a script (English, French, Urdu or Pashto) or story code, and get one finished MP4: animated characters who talk to each other with their own voices and moving lips, 3D places, music, effects and subtitles. Everything runs in Chrome or Edge on a phone or computer. No AI images, no paid keys.
 
 - `GUIDE.md`: the story code format. It can be given to ChatGPT, Gemini or Claude.
 - `script.js`: reads story code, and turns a plain script into story code.
 - `voice.js`: a separate voice for each character (Kokoro-82M). `lips.js`: mouth shapes from the spoken sounds and their loudness.
-- `characters.js`: faces, poses, gestures. `sets.js`: 3D places. `engine.js`: draws the exact frame for any moment.
-- `audio.js`: original music and effects made in code. `export.js`: writes the MP4.
+- `characters.js`: faces, poses, gestures. `sets.js`: 3D places. `engine.js`: draws the exact frame for any moment. Each place is drawn in 3D once per shot, then the camera moves over that picture and characters are drawn on top, which is about 18 times faster than drawing the place for every frame.
+- `audio.js`: original music and effects made in code. `export.js`: writes the MP4. It splits the film into pieces for several `render.js` helpers that work side by side, and falls back to the page itself where helpers are not available.
+- `pashto.js`: Pashto letters to sounds. Add words that are read wrongly to its list. Urdu uses eSpeak NG. Both are spoken by the Hindi voices of Kokoro.
 - `tools/make.mjs`: runs the app without a window, for tests.
 
 The voice model (92 MB) and speech reader are loaded from the `reel-maker` repository's site the first time, then the model is kept on the device.
@@ -20,4 +21,4 @@ It is an installable web app (PWA) with its own icon and window. It works withou
 - Older Safari has no sound encoder or streaming file writes: `lib/aac-worker.js` and `lib/file-worker.js` stand in.
 - When files change, raise the version names in `sw.js`.
 
-Credits: three.js (MIT), mp4-muxer (MIT), Fredoka font (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, loaded from reel-maker), ONNX Runtime Web (MIT). AAC encoder from @mediabunny/aac-encoder (MPL-2.0, with FFmpeg parts under LGPL-2.1; see `lib/aac-*`).
+Credits: three.js (MIT), mp4-muxer (MIT), Fredoka, Noto Nastaliq Urdu and Noto Naskh Arabic fonts (OFL), Kokoro-82M voices (Apache-2.0), eSpeak NG (GPL-3.0-or-later, loaded from reel-maker), ONNX Runtime Web (MIT). AAC encoder from @mediabunny/aac-encoder (MPL-2.0, with FFmpeg parts under LGPL-2.1; see `lib/aac-*`).
