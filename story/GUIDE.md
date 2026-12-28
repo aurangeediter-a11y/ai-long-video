@@ -35,7 +35,7 @@ hero says (worried): Mum, whose watch is this?
 
 `[place, time, shot, camera]`. Only the place is needed.
 
-- **Place:** bedroom, kitchen, living, classroom, office, shop, hospital, gym, street, park, forest, beach, studio
+- **Place:** bedroom, kitchen, living, classroom, office, shop, hospital, gym, street, park, forest, beach, stadium, desert, control (control room with many desks), library (also: archive, post office), studio
 - **Time:** day, night, sunset
 - **Shot:** wide, medium, close
 - **Camera:** zoom in, zoom out, pan left, pan right, move up
@@ -43,7 +43,7 @@ hero says (worried): Mum, whose watch is this?
 
 ## Characters
 
-Ready to use, each with their own voice: hero, heroine, mum, dad, grandma, grandpa, girl, boy, baby, man, woman, friend, teacher, boss, doctor, police, thief.
+Ready to use, each with their own voice: hero, heroine, mum, dad, grandma, grandpa, girl, boy, baby, man, woman, friend, teacher, boss, doctor, police, thief, athlete.
 
 Character line: `name: position, pose, feeling, extras`
 
