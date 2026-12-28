@@ -72,7 +72,7 @@ mum says (angry): تم کل رات کہاں تھے؟
 hero says (scared): معاف کر دو امی۔
 ```
 
-Write Urdu and Pashto in their own script, not in Latin letters. Pashto needs its own letters (ټ ډ ړ ښ ږ ې ۍ) so that it is read correctly.
+Write Urdu and Pashto in their own script, not in Latin letters. Pashto is Pakistani Pashto, as spoken in Peshawar, Mardan and Swat: use everyday Pakistani words and spelling (مونږ، کښې، دے، دپاره، سکول، ټرک), not Afghan news style. Keep the Pashto letters (ټ ډ ړ ښ ږ ې ۍ) so that it is read correctly.
 
 ## Extras inside a scene
 

@@ -1,46 +1,46 @@
-TITLE: که د نیکه ساعت وخت درولی شي؟
+TITLE: که د نیکه ګړۍ وخت اودرولے شي؟
 LANGUAGE: ps
 MUSIC: tense
 
 [bedroom, night, wide, zoom in]
 hero: center right, hold, sad, holding watch
-SAY: که ستا نیکه تا ته یو زوړ ساعت پرېښی وي، چې د لسو ثانیو لپاره وخت درولی شي؟
+SAY: که ستا نیکه تا له یوه پخوانۍ ګړۍ پرېښې وې، چې د لسو سېکنډو دپاره وخت اودرولے شي؟
 
 [object watch, night, zoom in]
 EFFECT: freeze middle
-SAY: ته یو ځل تڼۍ وهې. او ټوله دنیا ودرېږي.
+SAY: ته یو ځل بټن اووهې. او ټوله دنیا اودرېږي.
 
 [kitchen, day, medium, pan right]
 hero: left, reach, smirk
 mum: right, shock, stays frozen
 EFFECT: glass falls, freeze middle
-SAY: په پیل کې، ته دا د وړو کارونو لپاره کاروې.
-hero says (smirk): پیدا مې کړ! مور به هېڅ خبره نه شي.
+SAY: په شروع کښې ته دا د وړو کارونو دپاره استعمالوې.
+hero says (smirk): ملاؤ شوه! مور ته به هېڅ پته اونۀ لګي.
 
 [living, night, medium, zoom in]
 mum: left, stand, worried
 hero: right, stand, neutral
-mum says (worried): دا ساعت دې له کومه کړی دی؟
-hero says: نیکه راکړی دی. ولې؟
-mum says (scared): زما خبره واوره. هېڅکله یې دوه ځله مه وهه.
-hero says (shock): که دوه ځله یې ووهم، نو څه به کېږي؟
+mum says (worried): دا ګړۍ دې د کومه راوړې ده؟
+hero says: نیکه راکړې ده. ولې؟
+mum says (scared): زما خبره واوره. دا چرې هم دوه ځله مه وهه.
+hero says (shock): که دوه ځله مې اووهله، نو څۀ به اوشي؟
 
 [street, day, wide, pan left]
 girl: center left, stand, happy
 hero: right, shock, shock
 EFFECT: truck comes
-SAY: بیا یوه ورځ، د یوې لارۍ برېکونه کار پرېږدي، او مخې ته یې یوه وړه نجلۍ ولاړه ده.
-hero says (shock): هلکه! لرې شه!
+SAY: بیا یوه ورځ، د یو ټرک برېک فېل شو، او مخې ته ئې یوه وړه جینۍ ولاړه وه.
+hero says (shock): اوئ! لرې شه!
 
 [street, day, close, zoom in]
 hero: center, press, determined, holding watch
 EFFECT: truck near, freeze start, countdown 10
-SAY: ته بله لاره نه لرې. ته تڼۍ وهې، دوه ځله.
+SAY: ستا سره بله لار نشته. ته بټن وهې، دوه ځله.
 
 [street, day, wide, zoom in]
 hero: left, stand, shock
 grandpa: right, walk, smirk, enters right
 EFFECT: frozen
-SAY: خو په چوپ سړک کې، یو بل څوک هم روان دی.
+SAY: خو په خاموش سړک باندې، یو بل څوک هم روان دے.
 hero says (shock): نیکه؟ خو ته خو مړ یې!
-grandpa says (smirk): نه زویه. زه یوازې د دوو ثانیو په منځ کې انتظار وم.
+grandpa says (smirk): نه بچیه. ما خو صرف د دوو سېکنډو په مینځ کښې انتظار کولو.
